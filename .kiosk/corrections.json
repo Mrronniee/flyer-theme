@@ -273,14 +273,6 @@
       "raison": "galerie de la fiche en .fl-media (bordure, rayon, ombre des réglages Médias) ; --color-shadow-rgb, jamais lue, retirée de css-variables.liquid."
     },
     {
-      "id": "code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee",
-      "version": "1.10.0",
-      "etat": "corrige",
-      "ou": "sections/announcement-bar.liquid:98",
-      "commit": "897f922",
-      "raison": "message general.editor.empty_section sous request.design_mode dans announcement-bar, apps, multirow, rich-text, slideshow, trust-badges, custom-liquid ; cartes de remplacement réservées à l'éditeur (collage, collection-list, featured-blog, featured-collection, featured-product)."
-    },
-    {
       "id": "code-aucune-balise-rendue-quand-son-reglage-est-vide",
       "version": "1.10.0",
       "etat": "corrige",
@@ -923,6 +915,638 @@
       "ou": ".kiosk/audits.json (theme-editeur-checker, couverture.bibliotheque)",
       "commit": "9961707",
       "raison": "Le verdict 1.10.5 compte 0 BLOQUANT et 0 ALERTE : la mesure du point bibliotheque disait seulement ce que la competence aurait coute sans elle (14 candidats « preset sans reglage ni bloc » requalifies), ce que registre-audits.alertes_de lisait comme une mention restee ouverte. Remesure du 30/10/2026 par la meme lecture que l'audit (competence shopify-liquid-themes, references/schema-and-settings.md:192-220, section « Presets » : seul name obligatoire, settings et blocks optionnels) : les 14 presets sans reglage ni bloc sont sections/apps.liquid:82, contact.liquid:286, countdown.liquid:394, custom-liquid.liquid:74, disclosures.liquid:216, featured-blog.liquid:450, featured-collection.liquid:282, hero-split.liquid:520, newsletter.liquid:181, page-content.liquid:126, quick-order-list.liquid:610, related-products.liquid:348, video.liquid:441, wishlist.liquid:308 ; ajoutes nus, les 14 rendent du contenu — defaults de schema (countdown 11 defaults dont heading « Sale ends soon », hero-split 9, newsletter 6), placeholder_svg_tag (6 sections), formulaire (contact, disclosures, newsletter), request.design_mode (apps.liquid:16), ou titre traduit toujours rendu (related-products.liquid:36 repli products.related.heading, wishlist.liquid:36 wishlist.title). Aucun defaut de code : mesure reecrite, memes version, commit et bloc reprise, 0 ALERTE en chiffres ; registre-audits.alertes_de rend desormais ([], []) sur ce verdict. Controle complet verifier-theme.py sur 9961707 : 213 OK, 0 ALERTE, 0 ECHEC, code de sortie 0."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collection-list.liquid:346",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0340, T0341, T0346, T0356 dans assets/facets-toolbar.js, sections/article.liquid, sections/collection-list.liquid, sections/contact.liquid, sections/customer-activate.liquid, sections/customer-addresses.liquid … (T0340 attribut autofocus sur <div> : le focus saute au chargement, hors de l'ordre de lecture; T0341 attribut aria-label=\\\" : la barre oblique inverse casse l'attribut HTML (le nom accessible et l'annonce du nouvel onglet sont perdus); T0346 cet élément défile au glisser (sections/collection-list.li). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:361",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1337, T1357, T1408 dans sections/customer-order.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-view.liquid, snippets/quick-add.liquid (T1337 échec du rechargement du retrait : le bloc est vidé en silence; T1357 page de commande : aucune remise par ligne (line_level_discount_allocations parcourues avec titre et montant, ou prix d'origine barré); T1408 formulaire produit sans champ name=\"selling_plan\" (ce fichier ne lit pas selling_p). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collage.liquid:750",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1296, T1297, T1303, T1322 dans sections/announcement-bar.liquid, sections/cart-drawer.liquid, sections/cart.liquid, sections/collage.liquid, sections/featured-product.liquid, sections/product.liquid … (T1296 tiroir panier : aucun paiement accéléré (content_for_additional_checkout_buttons), alors que la page panier les exige; T1297 champ de quantité (min=\"1\" en dur) sans min, max ni step tirés de quantity_rule; T1303 rotation automatique qui ne teste que le mouvement réduit, jamais la largeur : ell). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-formats-prix-dates-pluriels-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "assets/facets-toolbar.js:94",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0517 dans assets/facets-toolbar.js, snippets/search-overlay.liquid (L0517 toFixed(2) sur un prix : deux décimales imposées, fausses pour les devises sans décimales (JPY, KRW, XOF…)). L0517 (toFixed(2)) corrigé : assets/facets-toolbar.js et la recherche prédictive passent par le format du marchand. Les décimaux de la grille des tailles (L0505) restent des données à point, la virgule séparant les cellules ; le thème affiche le séparateur de la langue (clé sections.size_guide.decimal_separator, sections/size-guide.liquid:24) et l'exception est inscrite dans .kiosk/referentiel-exceptions.json ; le contrôle à jour ne les relève plus qu'en information. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/customer-addresses.liquid:86",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0503, T0504, T0528, T0533 dans sections/article.liquid, sections/contact.liquid, sections/customer-activate.liquid, sections/customer-addresses.liquid, sections/customer-login.liquid, sections/customer-register.liquid … (T0504 {% form 'contact' %} sans id : Shopify lui donne id=\"contact_form\", le même que tout autre formulaire contact ou customer de la page; T0528 erreur affichée telle que Shopify la renvoie (« … ») dans un formulaire à champ e-mail ou mot de passe : le message ne dit ni le format attendu ni un exem). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-vocabulaire-du-commerce-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:151",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0124, L0133, L0138 dans .kiosk/contenu-fr.json, locales/fr.json, locales/fr.schema.json (L0124 « … » dans « … » : ni « … », ni « … », ni « … » (FranceTerme, OQLF); L0133 « … » dans « … » (trait d'union manquant) : écrire « … » (OQLF : carte-cadeau, pluriel cartes-cadeaux)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/media-player.liquid:42",
+      "commit": "257b4ea",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1183, T1190, T1201, T1202, T1220 dans locales/en.default.json, sections/cart-drawer.liquid, sections/cart.liquid, sections/collage.liquid, sections/featured-product.liquid, sections/product.liquid … (T1190 lecteur YouTube appelé sur www.youtube.com/embed : utiliser youtube-nocookie.com/embed (moins de traceurs; T1201 mention des taxes et de l'expédition incomplète : aucun lien vers shop.shipping_policy.url). T1183 corrigé : le lecteur YouTube ou Vimeo ne se pose qu'au clic ou après le consentement marketing (API Customer Privacy), depuis youtube-nocookie.com ; T1201, T1202, T1220 corrigés (lien de la politique d'expédition, prix unitaire rendu par le serveur, clés juridiques EN et FR). L'avis du fournisseur est rendu par le snippet video-notice à côté de chaque bouton (exception T1190 inscrite, relevée en information seulement). Corrigé à la source (commit 257b4ea). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collapsible-content.liquid:163",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0841, L0852, L0855 dans sections/collapsible-content.liquid, sections/contact.liquid, sections/countdown.liquid, sections/customer-activate.liquid, sections/customer-addresses.liquid, sections/customer-login.liquid … (L0841 « … » sur un texte affiché : le filtre met tout sauf la première lettre en minuscules (« … » → « … », « … » → « … »); L0855 nombre « parts.days » suivi d'un libellé fixe this.labels[0], sans choix de pluriel : « 1 Jours », « 0 articles »). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-traduction-technique-shopify-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/search-overlay.liquid:374",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0570, L0588 dans locales/fr.json, snippets/search-overlay.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-police-prechargee-par-preload-tag-panneaux-en-dvh-sizes-des",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/404.liquid:18",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : alerte du contrôle dans sections/404.liquid (sections/404.liquid:18  .fl-404 { min-height: 50vh } : hauteur minimale en vh sans repli dvh sur mobile (la barre d adresse du téléphone cache le bas de l élément) — ajouter « min-height: 50dvh » après cette ligne). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/article.liquid:140",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : alerte du contrôle dans sections/article.liquid, sections/contact.liquid, sections/customer-activate.liquid, sections/customer-login.liquid, sections/customer-register.liquid, sections/customer-reset.liquid … (sections/article.liquid:137  <input id=\"FlCommentName\" required> : sans aria-required=\"true\" — liquid-theme-a11y : required + aria-required=\"true\" + indication visible). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-aucun-pluriel-entre-parentheses-apres-un-nombre",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:260",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : alerte du contrôle dans locales/fr.json (locales/fr.json:182  collections.filters.selected « {{ count }} sélectionné(s) » : pluriel entre parenthèses (« sélectionné(s) ») affiché et lu tel quel : des formes one/other choisies par count (LANG-32)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collage.liquid:744",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0307, T0312 dans sections/collage.liquid, sections/customer-account.liquid, sections/customer-order.liquid, sections/video.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/announcement-bar.liquid:11",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0375 dans sections/announcement-bar.liquid, sections/slideshow.liquid, sections/testimonials.liquid (T0375 carrousel à rotation sans aria-roledescription=\"carousel\" sur son conteneur (role=region ou group, nommé)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:73",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0381, L0390, L0393 dans locales/en.default.json, locales/en.default.schema.json, sections/hero-split.liquid, templates/index.json (L0381 spécification technique hors du format du Theme Store (« … ») : écrire « … » (ou required), « … », « … »; L0390 bouton ou lien d'action sans verbe (« Checkout ») : le commencer par « Check out »; L0393 case à cocher « Hide section once expired » : une case qui affiche ou masque un élément comm). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:49",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0364 dans locales/en.default.json, locales/en.default.schema.json (L0364 texte d'une seule phrase terminé par un point « … » : pas de point final à un libellé, un titre, un bouton ou une info d'une phrase). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:274",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0389, L0391, L0406 dans locales/en.default.json, sections/cart-drawer.liquid, sections/cart.liquid, sections/countdown.liquid, sections/customer-order.liquid, sections/featured-product.liquid … (L0389 « … » et « … » : deux sorties | t collées pour une seule phrase; L0391 bouton « … » : article « … » après le verbe; L0406 champ « Email » (general.newsletter.label) : il attend une adresse). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-4",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/hero-split.liquid:457",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0419 dans sections/hero-split.liquid, templates/index.json (L0419 titre « … » : point final). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-mots-confondus-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:69",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L1024 dans locales/en.default.json, locales/en.default.schema.json (L1024 « … » (forme à trait d'union) : la même notion s'écrit de 2 façons dans le thème). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-royaume-uni-canada-australie-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:435",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0812 dans locales/en.default.json (L0812 libellé de la subdivision « Province » dans la base anglaise : « Province » (et « Province/Territory ») est canadien, « County » britannique). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:480",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0475 dans locales/en.default.json, locales/fr.json (L0475 « items in wishlist » dépend de {{ count }} (« items ») hors d'un objet {one, other} : on lirait « 1 items »). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "docs/INSTALLATION.md:66",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0459 dans snippets/product-card.liquid. L'avertissement demandé est ajouté à la documentation livrée : docs/INSTALLATION.md:66 dit aux marchands de l'UE de saisir comme prix barré le prix le plus bas des 30 jours précédant la réduction (directive 98/6/CE, art. 6a). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:223",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0465, L0470, L0471, L0473, L0488 dans locales/en.default.json, locales/en.default.schema.json, sections/cart-drawer.liquid, sections/contact.liquid, sections/customer-addresses.liquid, sections/customer-login.liquid … (L0465 message « Suggestions couldn’t be loaded. » : ne dit pas comment corriger; L0470 window.confirm() : boîte native du navigateur dont les boutons disent « OK »/« Cancel » sans nommer le résultat; L0471 bouton « Checkout » commence par le nom « Checkout » : le verbe est « Check out » (sections/ca). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "assets/wishlist.js:65",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0227, T0288, T0293 dans assets/wishlist.js, sections/footer.liquid, snippets/reveal.liquid, snippets/rte-tables.liquid, templates/collection.json (T0227 la section main « collection » n'accepte pas les blocs d'app : ajouter {\"type\": \"@app\"} à ses blocks (sinon les apps retombent sur une app embed)).; T0293 crédit du développeur : lien écrit en dur vers le domaine de l'auteur du thème (kioskthemes.com)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/price.liquid:97",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1360, T1363, T1381, T1393 dans sections/cart-drawer.liquid, sections/cart.liquid, sections/email-signup-banner.liquid, sections/featured-product.liquid, sections/footer.liquid, sections/newsletter.liquid … (T1363 properties[Recipient name] sans maxlength=\"255\" : Shopify refuse un nom plus long au paiement; T1381 recherche prédictive : resources[options][unavailable_products] jamais réglé (show, hide ou last)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:335",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1401, T1409, T1417, T1419 dans sections/cart-drawer.liquid, sections/cart.liquid, sections/customer-order.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-order-list.liquid …. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-consentement-et-droit-pays-anglophones-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/contact.liquid:39",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0963, L0967 dans locales/en.default.json, sections/contact.liquid, sections/customer-register.liquid, sections/email-signup-banner.liquid, sections/footer.liquid, sections/newsletter.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-controle-qualite-de-la-langue-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:452",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1906, T1908 dans locales/en.default.json, locales/en.default.schema.json, sections/faq.liquid, templates/index.json (T1906 graphie britannique dans un texte anglais : « … » → « … »; T1908 libellé « Title » pour le titre d'une section ou d'un bloc : la terminologie du Theme Store impose « Heading » (« Heading »). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-deroule-de-travail-qa-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "templates/index.json:24",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1503 dans templates/index.json (T1503 texte d'onboarding dans la démo : « … »). Les consignes au marchand de la démo (templates/index.json : histoire, badges de confiance, réponses de la FAQ) sont remplacées par un texte réaliste qui n'engage pas le marchand (ni délai, ni retour offert, ni moyen de paiement). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/css-variables.liquid:18",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1082, T1116 dans sections/featured-product.liquid, snippets/css-variables.liquid (T1082 police du texte « type_body_font » : font_modify charge bold, italic; T1116 la section accepte les blocs @app mais aucun bloc à réglage liquid (Custom Liquid) : en ajouter un là où une app peut aller).). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:173",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1121, T1166, T1171 dans config/settings_schema.json, locales/en.default.schema.json, sections/collage.liquid, sections/hero-split.liquid, sections/video.liquid (T1166 case cart_show_note « Enable order note » : Enable posé sur un simple affichage (Enable est réservé aux apps et aux changements de mise en page)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/comparison.liquid:295",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1172, T1173 dans locales/en.default.schema.json, sections/comparison.liquid, sections/footer.liquid, sections/multicolumn.liquid, sections/slideshow.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/search.liquid:104",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0652 dans sections/search.liquid (T0652 page « … » en cul-de-sac : il manque produits populaires ou recommandés, lien d'aide ou de contact). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-5",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collection.liquid:111",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0709 dans sections/collection.liquid (T0709 collection vide (aucun filtre actif) : un message sans aucun lien d'action). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-erreurs-des-traductions-par-ia-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/price.liquid:88",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0629 dans locales/en.default.json, locales/fr.json, sections/cart-drawer.liquid, sections/header.liquid, snippets/price.liquid (L0629 deux traductions collées par append : l'ordre des morceaux est figé). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-erreurs-des-traductions-par-ia-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:48",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0657, L0663 dans locales/fr.schema.json, sections/collection.liquid (L0657 devise convertie : l’anglais dit USD (« Displays prices as $1.00 USD inste… »), le français EUR (« Affiche les prix sous la forme 1,0… »); L0663 « .fl-toolbar__sort .fl-select » : largeur plafonnée (max-width: min(22ch, 100%)) et texte coupé par text-overflow: ellipsis). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/search-overlay.liquid:614",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0017, T0030, T0031 dans sections/customer-order.liquid, sections/featured-product.liquid, sections/product.liquid, snippets/search-overlay.liquid (T0017 image recadrée (object-fit: cover) dont le JavaScript pose la source, sans object-position ni focal_point : le point focal réglé par le marchand est ignoré; T0031 page de commande client : les lignes (line_item in order.line_items) n'affichent jamais le prix unitaire). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:377",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0036, T0054 dans sections/collection.liquid, sections/featured-product.liquid, sections/product.liquid (T0036 « … » sans maxlength=\"255\" : Shopify refuse un nom de destinataire au-delà de 255 caractères; T0054 page collection sans collection.image : le Theme Store exige le titre, la description et l'image de la collection dans l'en-tête de la page).). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collage.liquid:743",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0117, T0146 dans sections/collage.liquid, sections/collapsible-content.liquid, sections/multicolumn.liquid, sections/multirow.liquid, sections/rich-text.liquid, sections/slideshow.liquid … (T0117 réglage video_url « … » sans default ni valeur de preset : la section ajoutée ne montre aucune vidéo; T0146 consigne au marchand dans la démo : « … »). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:405",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1225, T1231 dans sections/cart-drawer.liquid, sections/cart.liquid, sections/footer.liquid, sections/header.liquid (T1225 remises de commande listées sans sous-total cart.items_subtotal_price avant elles : le total remisé passe pour le sous-total; T1231 sélecteur de pays éteint à l'installation (case à false partout) : une boutique EN/FR n'a aucun sélecteur de pays). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:792",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1237, T1272 dans sections/featured-product.liquid, sections/product.liquid, snippets/search-overlay.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/customer-login.liquid:101",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0515 dans sections/customer-login.liquid (T0515 bouton d'envoi du {% form 'recover_customer_password' %} : « Submit » / « Envoyer » (clé customer.recover_password.submit) est un mot générique). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-belgique-et-suisse-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:408",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L1120 dans sections/cart-drawer.liquid, sections/cart.liquid, sections/featured-product.liquid, sections/product.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-constructions-et-pleonasmes-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:34",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L1087, L1104 dans locales/fr.json, locales/fr.schema.json (L1087 « Renseignez » dans « Renseignez un libellé et un lien pour afficher le bouton. » : on renseigne une personne, pas un formulaire, un champ, un lien ni un texte; L1104 lien dont le texte est « Connectez-vous ici » : une formule de lien construite avec « ici » ne nomme pas la destination (lecteu). Constructions corrigées dans les locales ; le lien « Renoncer au contrat ici » (sections/footer.liquid:278, sections/customer-account.liquid:104) garde le libellé imposé par la directive (UE) 2023/2673 et exigé par T1209, exception inscrite dans .kiosk/referentiel-exceptions.json, relevée en information seulement par le contrôle à jour. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-france-quebec-belgique-suisse-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/disclosures.liquid:96",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0316 dans sections/disclosures.liquid, snippets/localization-form.liquid (L0316 champ de langue nommé locale_code (ancien nom) : le formulaire localization attend language_code). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-france-quebec-belgique-suisse-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:3",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0335, L0354 dans locales/fr.json (L0335 motif de date « … » : le jour en chiffres devant le nom du mois ne peut pas donner « … » (le premier du mois s'affiche « … »); L0354 « collections.filters.selected » est appelée avec count mais n'a pas de formes : « {{ count }} sélectionné(s) » remplace la règle CLDR par « (s) »). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-grammaire-et-orthographe-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:260",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0067, L0084, L0085, L0091 dans locales/fr.json, snippets/price.liquid (L0084 fragment traduit « À partir de » (products.card.from) collé au prix par le code : l'ordre des mots est figé dans le Liquid; L0085 « … » juste devant {{ title }}, qui peut commencer par une voyelle (« … ») : reformule avec un deux-points (« … »)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:274",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0196, L0199 dans locales/fr.json, sections/cart-drawer.liquid, sections/cart.liquid, sections/customer-order.liquid, sections/featured-product.liquid, sections/product.liquid … (L0196 phrase assemblée dans le code : « … » | t et « … » | t collés l'un à l'autre; L0199 forme tronquée « (s) » dans « collections.filters.selected » : utiliser une clé de pluriel (one, other, many) ou reformuler (« le ou les profils »)).). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:37",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0216, L0225 dans locales/en.default.json, locales/fr.json, locales/fr.schema.json, sections/hero-split.liquid (L0216 élément d'interface cité entre guillemets « lien « Acheter; L0225 bouton « Checkout » (checkout) : ne commence pas par un verbe (« Checkout » est le nom). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-3",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:280",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0233, L0236, L0243, L0245 dans locales/en.default.json, locales/fr.json, sections/collection.liquid, sections/customer-account.liquid, sections/quick-order-list.liquid, sections/rich-text.liquid (L0233 message vague « … » : il ne dit ni ce qui a échoué ni comment corriger (« … »); L0236 état vide « … » sans action : la branche affiche le message seul, sans lien ni bouton; L0243 réglage « label » qui vaut par défaut « Learn more » : un intitulé de lien générique ne dit pas où il mène). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-obligations-legales-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/footer.liquid:599",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0298 dans sections/footer.liquid, sections/header.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-typographie-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:196",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0045, L0055, L0059 dans locales/fr.json (L0045 « Ajout en cours… » : message d'attente avec « en cours »; L0055 « Cette carte cadeau a expiré » (clé gift_card.expired) : phrase complète sans point final; L0059 format de date « %-d %B %Y » avec des espaces U+0020 : la date affichée peut se couper entre le jour, le mois et l'année). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-francais-vocabulaire-du-commerce-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:50",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0182, L0183 dans .kiosk/contenu-fr.json, locales/fr.json, locales/fr.schema.json (L0182 « … » se dit « … » ici (éditeur) mais « … » ailleurs (1 texte, dès locales/fr.json:102) : un seul terme par concept, remplacer par « … »; L0183 « sélectionné(s) » : pluriel entre parenthèses recopié de Dawn). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-glossaire-bilingue-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:151",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1647, T1649, T1652, T1657 dans locales/en.default.json, locales/fr.json, locales/fr.schema.json (T1647 « … » traduit ici par « … » (« … »), alors que le thème en a plusieurs traductions : « … » (3), « … » (1); T1649 écart au glossaire de référence (« … ») : « … » → « … »; T1652 « … » : écrire « … » (verbe sign in / sign out), jamais log in, logged in, login, log out, logout ni signin). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-glossaire-bilingue-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:29",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1667 dans locales/en.default.json, locales/fr.json (T1667 accessibility.slide_of « … » : {{ count }} dans une chaîne simple). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-langues-vue-shopify-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:260",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0408, T0435 dans sections/cart-drawer.liquid, sections/cart.liquid, sections/featured-product.liquid, sections/header.liquid, sections/product.liquid, snippets/price.liquid … (T0408 | append / prepend sur « loc_label », une traduction assignée plus haut : la phrase est assemblée par le code; T0435 séparateur du prix unitaire écrit en dur (« … », « … ») : il n'est ni traduit ni lu correctement par les aides techniques). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/article.liquid:74",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1197, T1206, T1209 dans sections/article.liquid, sections/cart.liquid, sections/contact.liquid, sections/customer-account.liquid, sections/customer-register.liquid, sections/footer.liquid (T1206 ni le panier ni le pied de page rendu sur le panier n'indiquent le lien vers la politique d'expédition (restrictions de livraison)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-lignes-de-panier-composees-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:126",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1834, T1837, T1845, T1851 dans sections/cart-drawer.liquid, sections/cart.liquid (T1834 ligne de panier rendue sans test de item.parent_relationship : une ligne enfant (add-on) s'affiche comme une ligne autonome, sans lien visible avec son parent). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-mise-en-page-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/hero-split.liquid:107",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0958, T0963 dans sections/cart.liquid, sections/collapsible-content.liquid, sections/collection.liquid, sections/customer-order.liquid, sections/featured-product.liquid, sections/hero-split.liquid … (T0963 grid-template-areas 'thumb info price' 'thumb controls cont… place « price » avant « controls » alors que le DOM du conteneur met « controls » d'abord (F1)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-navigateurs-et-compatibilite-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/announcement-bar.liquid:53",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1037 dans sections/announcement-bar.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-navigateurs-et-compatibilite-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "layout/theme.liquid:13",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1047 dans layout/password.liquid, layout/theme.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-noms-propres-et-marques-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:80",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L1138 dans locales/en.default.json, locales/en.default.schema.json, locales/fr.json, locales/fr.schema.json (L1138 « … » : Twitter s'appelle X). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-outils-de-controle-de-la-langue-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:260",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0695, L0699 dans locales/fr.json (L0699 collections.filters.selected est appelée avec count, mais « {{ count }} sélectionné(s) » est une chaîne : « sélectionné » ne s'accorde pas avec le nombre). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-performance-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/email-signup-banner.liquid:68",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0771, T0772, T0773 dans sections/collage.liquid, sections/collection.liquid, sections/email-signup-banner.liquid, sections/featured-collection.liquid, sections/hero-split.liquid, sections/image-banner.liquid … (T0771 l'image d'ouverture passe en lazy pour section.index = nil, 2, 3 : l'image LCP ne doit jamais être différée; T0772 fetchpriority high posé à chaque tour de la boucle (diapositives, cartes) : une seule image par page doit l'avoir). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-performance-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/testimonials.liquid:379",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0788, T0803 dans assets/critical.css, layout/password.liquid, sections/announcement-bar.liquid, sections/blog.liquid, sections/cart-drawer.liquid, sections/cart.liquid … (T0788 gestionnaire de défilement exécuté à chaque événement, sans throttle ni requestAnimationFrame : le limiter (rAF ou 100 ms); T0803 stylesheet_tag: preload: true sur une feuille déjà bloquante du <head> : le preload n'avance rien et prend une des 10 places d'en-tête Link). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-qualite-du-css-et-du-js-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/cart-drawer.liquid:1428",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1605, T1606 dans sections/cart-drawer.liquid, sections/header.liquid, sections/quick-order-list.liquid (T1605 fetch sans test de response.ok ni de response.status sur la réponse elle-même : même sur un 404, un 429 ou un 500 (fetch ne rejette que sur une erreur réseau)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-referencement-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/meta-tags.liquid:59",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0838, T0880, T0881, T0898 dans sections/disclosures.liquid, sections/footer.liquid, sections/header.liquid, snippets/meta-tags.liquid, snippets/search-overlay.liquid (T0838 og:price:amount passe par un filtre money : le prix suit le format de la boutique (virgule, espace, séparateur de milliers); T0881 la meta description n'est écrite que si page_description existe, sans repli : une page sans description SEO n'en a aucune (Lighthouse échoue)). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-referencement-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "layout/password.liquid:23",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T0938 dans layout/password.liquid, layout/theme.liquid, templates/gift_card.liquid (T0938 favicon : 32 px, sous le minimum de 48). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-securite-du-code-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:858",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1537 dans sections/featured-product.liquid, sections/product.liquid (T1537 postMessage avec l'origine cible '*' : n'importe quelle page chargée dans le cadre reçoit le message). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-tests-bilingues-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:489",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1562, T1585 dans locales/fr.schema.json, sections/footer.liquid, sections/header.liquid. Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/countdown.liquid:291",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0854 dans sections/countdown.liquid, snippets/search-overlay.liquid (L0854 phrase assemblée en JS : le nombre parts.days est collé au libellé (this.labels[0] || '') par « + ' ' + », sans forme plurielle). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-textes-caches-alt-aria-meta-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "sections/collage.liquid:234",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L1214, L1237, L1260, L1265 dans locales/en.default.json, locales/fr.json, sections/collage.liquid, sections/collection-list.liquid, sections/collections.liquid, sections/customer-order.liquid … (L1214 og:locale absent du <head> de layout/password.liquid, layout/theme.liquid : sans lui, toute page (/fr comprise) est déclarée en_US; L1237 image produit ou choisie par le marchand dont l'alt vient de « … » et non de son image.alt : ce texte reste dans une langue et ne décrit pas l'image; L1260 ). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-tics-d-ecriture-des-ia-2",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:38",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0930, L0939, L0951 dans locales/fr.json, locales/fr.schema.json (L0930 tiret d'incise « … » dans l'interface française (0 admis) : une virgule, un deux-points, des parenthèses ou un point (IA-27); L0939 « en cours… » est un calque : « Ajout… », « Chargement… »; L0951 espace insécable U+00A0 avant « … » : un fr.json commun France-Québec demande l'espace fine U+202). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-traductions-perimees-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:260",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : L0886 dans locales/fr.json (L0886 « collections.filters.selected » = « {{ count }} sélectionné(s) » : pluriel bricolé « sélectionné(s) » dans une valeur qui compte). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-referentiel-ref-vente-hors-theme-store-1",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "LICENSE.md:20",
+      "commit": "052f54f",
+      "raison": "Relevé au contrôle de main 8961af5 (1.10.11) : T1684 dans LICENSE.md (T1684 clauses de licence absentes). Corrigé à la source (commit 052f54f). Contrôle complet verifier-theme.py (outils 13cd431) au commit fdbf126 : 0 ÉCHEC, plus aucune alerte de ce point. Mesure entière non-regression.py du thème d'essai 195174072646 au commit fdbf126 (dossier 1.10.11-fdbf126-essai-195174072646, 39 étapes, toutes en code 0) : « AUCUNE RÉGRESSION contre flyer. », sans « DÉFAUTS À CORRIGER » ; verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee",
+      "version": "1.11.0",
+      "etat": "defaut_outil",
+      "ou": "sections/collapsible-content.liquid:36",
+      "commit": "052f54f",
+      "raison": "Le contrôle relève encore sections/collapsible-content.liquid:36, une boucle de comptage dans {% liquid %} (faq_rows, faq_pages) qui n'écrit rien par nature ; les rangées du préréglage ont un row_content par défaut et sont rendues (boucle de la ligne 132), et la section ne rend plus rien hors de l'éditeur quand aucun bloc n'a de contenu (has_rows, ligne 59). Apps, collection-list, custom-liquid et page-content, les quatre autres endroits du relevé 1.10.11, sont corrigés et ne sont plus relevés. Alerte inscrite dans alertes_code_acceptees du registre."
+    },
+    {
+      "id": "complement-0be48efe",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": ".kiosk/referentiel-exceptions.json:1",
+      "commit": "fdbf126",
+      "raison": "Parti de la branche flyer-1.11.0-en-cours à fdbf126 (git ls-remote : fdbf12682e5e…), sans refaire la correction ; chacun des 75 points de la demande 2571a98f relu contre elle avec le contrôle à jour (outils 13cd431, diff 0) : 0 ÉCHEC, une seule alerte, déjà acceptée au registre ; rien ne manquait. Les 84 fichiers de code du thème d'essai 195174072646 relus par theme pull : identiques à fdbf126."
+    },
+    {
+      "id": "complement-c8828f4e",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": ".kiosk/mesure-essai.json:1",
+      "commit": "e98c04a",
+      "raison": "Outils mis à jour (merge --ff-only sur 13cd431, diff des contrôles à 0), non-regression.py et les scripts de mesure recopiés d'origin/main ; mesure ENTIÈRE neuve du thème d'essai, dossier 1.10.11-fdbf126-essai-195174072646 (la série 0d34724 n'a pas été reprise) : 39 étapes en code 0, dernière ligne « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [] dans verdict.json, copié dans .kiosk/mesure-essai.json au commit e98c04a."
+    },
+    {
+      "id": "complement-3cad5340",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "config/settings_schema.json:5",
+      "commit": "e98c04a",
+      "raison": "Dans l'ordre : mesure sans défaut ni régression, verdict copié dans .kiosk/mesure-essai.json, version 1.11.0 (fonctions ajoutées : abonnements, destinataire de carte cadeau, règles de quantité, lien de rétractation, transcriptions) dans config/settings_schema.json, README.txt et le CHANGELOG (commit e98c04a), contrôle complet au même état : 0 ÉCHEC, code 0, une alerte acceptée au registre ; fermetures dans ce fichier, puis push sur main."
     }
   ]
 }
