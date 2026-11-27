@@ -1046,6 +1046,9 @@
 
     handleKeydown(event) {
       if (!this.classList.contains('is-open') || !this.panel) return;
+      // A modal <dialog> opened above the drawer owns the keyboard until it
+      // closes: the drawer cannot pull the focus back out of the top layer.
+      if (this.coveredByDialog()) return;
       if (event.key === 'Escape' || event.key === 'Esc') {
         event.preventDefault();
         event.stopPropagation();
@@ -1089,6 +1092,7 @@
       if (!this.classList.contains('is-open')) return;
       if (this.isRestoringFocus) return;
       if (!this.panel) return;
+      if (this.coveredByDialog()) return;
       const target = event.target;
       if (target === this.panel || this.panel.contains(target)) return;
       this.isRestoringFocus = true;
@@ -1096,6 +1100,20 @@
       const fallback = focusable[0] || this.panel;
       if (fallback) fallback.focus();
       this.isRestoringFocus = false;
+    }
+
+    // Only a modal dialog sits in the top layer, out of reach of focus(); a
+    // non-modal one (a third-party banner) leaves the trap armed.
+    coveredByDialog() {
+      for (const dialog of document.querySelectorAll('dialog[open]')) {
+        if (this.contains(dialog)) continue;
+        try {
+          if (dialog.matches(':modal')) return true;
+        } catch {
+          return true;
+        }
+      }
+      return false;
     }
 
     getFocusable() {

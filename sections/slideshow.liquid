@@ -73,7 +73,8 @@
   >
     {%- comment -%}
       The controls (rotation button first) come before the slides in the tab
-      order; they are positioned over the bottom of the slides.
+      order; they are positioned over the top of the slides, so the focus
+      moves down the slideshow: controls, slide, then the arrows.
     {%- endcomment -%}
     {%- if show_bar -%}
       <div class="fl-slideshow__controls{% unless show_dots %} fl-slideshow__controls--toggle-only{% endunless %}">
@@ -429,7 +430,7 @@
 
   .fl-slideshow__controls {
     position: absolute;
-    bottom: 12px;
+    top: 12px;
     left: 50%;
     z-index: 2;
     display: none;

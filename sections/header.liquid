@@ -67,36 +67,13 @@
       No-JS fallback: the burger only calls FlHeader.openDrawer(), so without
       JS it is an inert control and the mobile drawer can never open. Hide it
       and show the inline nav instead — its dropdowns are native <details>,
-      which work without JS. Same pattern as the <noscript> players/buttons
-      in video.liquid and collection.liquid. <shopify-account> is a script
-      too: it is hidden and a plain account link stands in (see the icons).
-      On phones the country / language globe comes back to the bar as well:
-      with JS its forms live in the drawer, which cannot open here.
+      which work without JS. <shopify-account> is a script too: it is hidden
+      and a plain account link stands in (see the icons). On phones the
+      country / language globe comes back to the bar as well: with JS its
+      forms live in the drawer, which cannot open here. These rules sit in the
+      stylesheet below under html:not(.js) (the layout swaps no-js for js
+      before first paint): a <style> inside <noscript> is invalid in <body>.
     {%- endcomment -%}
-    <noscript>
-      <style>
-        shopify-account.fl-header__account,
-        .fl-header__js-only {
-          display: none;
-        }
-
-        @media (max-width: 989px) {
-          .fl-header__burger {
-            display: none;
-          }
-
-          .fl-header__nav {
-            display: flex;
-          }
-        }
-
-        @media (max-width: 749px) {
-          .fl-header__loc {
-            display: block;
-          }
-        }
-      </style>
-    </noscript>
 
     <a class="fl-header__logo" href="{{ routes.root_url }}">
       {%- if settings.logo != blank -%}
@@ -1178,6 +1155,29 @@
     .fl-header__loc-panel {
       top: 100%;
       right: var(--page-margin);
+    }
+  }
+
+  /* No-JS fallback (see the comment in the markup). <html> gets .js only when
+     scripts run; html:not(.js) outweighs the rules above. */
+  html:not(.js) shopify-account.fl-header__account,
+  html:not(.js) .fl-header__js-only {
+    display: none;
+  }
+
+  @media (max-width: 989px) {
+    html:not(.js) .fl-header__burger {
+      display: none;
+    }
+
+    html:not(.js) .fl-header__nav {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 749px) {
+    html:not(.js) .fl-header__loc {
+      display: block;
     }
   }
 {% endstylesheet %}

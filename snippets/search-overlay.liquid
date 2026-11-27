@@ -406,6 +406,10 @@
       // ESC and Tab entirely.
       this._onKeydown = (event) => {
         if (!this.isOpen()) return;
+        // A modal <dialog> opened above the search (quick view, menu) owns the
+        // keyboard until it closes: pulling the focus back here from the top
+        // layer cannot work, so Tab would be cancelled with nowhere to go.
+        if (this.coveredByDialog()) return;
         if (event.key === 'Escape') {
           event.preventDefault();
           this.close();
@@ -483,6 +487,20 @@
         if (!this.overlay.classList.contains('is-open')) this.overlay.hidden = true;
       }, 400);
       if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
+    }
+
+    // Only a modal dialog sits in the top layer, out of reach of focus(); a
+    // non-modal one (a third-party banner) leaves the trap armed.
+    coveredByDialog() {
+      for (const dialog of document.querySelectorAll('dialog[open]')) {
+        if (this.overlay.contains(dialog)) continue;
+        try {
+          if (dialog.matches(':modal')) return true;
+        } catch {
+          return true;
+        }
+      }
+      return false;
     }
 
     trapFocus(event) {
