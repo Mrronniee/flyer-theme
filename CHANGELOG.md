@@ -1,5 +1,72 @@
 # Changelog
 
+## 1.11.0 - 2026-11-27
+
+### Added
+- **Subscriptions**: products sold with selling plans show a plan picker on
+  the product page, the featured product, the quick view and the quick add,
+  and a product that can only be bought on subscription asks for a plan.
+- **Gift card recipient**: a gift card can be sent to someone else, with
+  their name, email address, a message and a send date.
+- **Quantity rules**: the minimum, maximum and step a product is sold in are
+  shown next to the quantity and applied by the selector.
+- **Right of withdrawal**: a "Withdraw from contract here" link in the footer
+  and the customer account (EU rule since 19 June 2026), plus optional links
+  to an accessibility statement and to cookie preferences.
+- **Collection page**: an option to show the collection image, and a Custom
+  Liquid block next to app blocks.
+- **Video transcripts**: the Video and Collage sections accept a transcript,
+  shown under the video in a disclosure.
+- **No dead end on search**: a search that finds nothing offers products from
+  a collection you choose, and a link to your help or contact page.
+- **Swipe row with buttons**: on phones the collection list row gets
+  previous and next buttons, so it scrolls without a swipe.
+- **New settings**: autoplay for the announcement bar, and a choice to keep
+  the countdown on screen once it ends.
+
+### Changed
+- **YouTube and Vimeo load on demand**: an embedded player loads only after
+  a click, or once marketing cookies are accepted, from youtube-nocookie.com,
+  with a notice that names the provider and links to its privacy policy.
+- **Filters apply when you ask**: collection and search filters apply with an
+  Apply button instead of reloading the page on every change.
+- **Search suggestions from the store**: predictive search results are
+  rendered by the theme on the server, in the visitor's language and
+  currency format.
+- **Lookbook on phones**: the looks sit in two columns instead of a sideways
+  strip, so every look is visible and the keyboard focus no longer scrolls
+  the row.
+- **Product videos load on Play**: a Shopify-hosted product video shows its
+  poster and fetches nothing until the visitor presses Play.
+- **Editor**: settings are grouped under headings, settings that only work
+  with another one appear only when it is on, and the home page demo text no
+  longer promises delivery times, free returns or payment methods.
+
+### Fixed
+- **Forms**: Shopify's own error messages are shown, required fields carry an
+  asterisk and are announced as required, optional address fields say so,
+  and deleting an address asks for confirmation in the theme's own dialog.
+- **Keyboard and screen readers**: focus moves to the message after a form is
+  sent without the autofocus attribute, social links keep their names, the
+  slideshow's pause button comes first, a paused carousel stays paused,
+  order history and order details are tables with column headings, the
+  wishlist heart on product cards has a two-tone focus ring that shows on
+  any photo, and the privacy policy link under each form sits on its own
+  line.
+- **Motion**: the countdown stops ticking every second when reduced motion is
+  on, and the split hero shows its whole text and its title from the first
+  paint.
+- **Images**: one image per page is fetched at high priority, and the opening
+  image of the first three sections is never lazy-loaded.
+- **Prices**: no price is forced to two decimals, so currencies without cents
+  display correctly.
+- **French storefront**: "promotion" replaces "soldes" outside legal sale
+  periods, "expédition" is used for shipping throughout, and the size guide
+  shows decimals with a comma.
+- **Empty sections**: Apps, Collection list, Custom Liquid, Page and
+  Collapsible content render nothing on the storefront when they have
+  nothing to show.
+
 ## 1.10.11 - 2026-10-31
 
 ### Fixed

@@ -1,15 +1,16 @@
 {
  "slug": "flyer",
- "version": "1.10.4",
- "commit": "827f7a2",
+ "version": "1.10.11",
+ "commit": "fdbf126",
  "demo": "195174072646",
  "essai": true,
- "date": "2026-10-29T23:16:43",
+ "date": "2026-11-27T19:41:52",
  "pages": [
   "accueil",
   "collections/all",
   "collections",
   "products/field-jacket",
+  "products/canvas-market-bag",
   "cart",
   "blogs/journal",
   "blogs/journal/the-two-minute-morning",
@@ -22,6 +23,7 @@
   "collections/all",
   "collections",
   "products/field-jacket",
+  "products/canvas-market-bag",
   "cart",
   "search?q=*&type=product",
   "blogs/journal",
@@ -37,11 +39,11 @@
  ],
  "complet": true,
  "incomplets": [],
- "reference": null,
+ "reference": "flyer",
  "regressions": [],
  "absolus": [],
  "variantes": {
-  "mesurees": 122,
+  "mesurees": 120,
   "non_reproductibles": 0,
   "refusees": 0
  }
