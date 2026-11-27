@@ -29,7 +29,7 @@
     "networks_and_blogs": "Réseaux et blogs"
   },
   "info": {
-    "24_hour_format_hh_mm_in_the": "Format 24 heures HH:MM, à l’heure locale du visiteur.",
+    "24_hour_format_hh_mm_in_the": "Format 24 heures HH:MM, à l’heure locale du visiteur.",
     "accepts_a_youtube_or_vimeo_link": "Accepte un lien YouTube ou Vimeo.",
     "add_a_label_and_a_link_to": "Indiquez un libellé et un lien pour afficher le bouton.",
     "add_app_snippets_or_other_liquid_code": "Ajoutez des extraits d’application ou tout autre code Liquid.",

@@ -151,7 +151,7 @@
       "sale_price": "Prix promotionnel",
       "quick_view": "Ouvrir l’aperçu",
       "from_price_html": "À partir de {{ price }}",
-      "prior_price_html": "Prix le plus bas des 30 jours avant la réduction : {{ price }}"
+      "prior_price_html": "Prix le plus bas des 30 jours avant la réduction : {{ price }}"
     },
     "product": {
       "add_to_cart": "Ajouter au panier",
@@ -498,16 +498,16 @@
       "seconds": "Secondes",
       "ends_on": "L’offre se termine le {{ date }}",
       "day_count": {
-        "one": "{{ count }} jour",
-        "other": "{{ count }} jours"
+        "one": "{{ count }} jour",
+        "other": "{{ count }} jours"
       },
       "hour_count": {
-        "one": "{{ count }} heure",
-        "other": "{{ count }} heures"
+        "one": "{{ count }} heure",
+        "other": "{{ count }} heures"
       },
       "minute_count": {
-        "one": "{{ count }} minute",
-        "other": "{{ count }} minutes"
+        "one": "{{ count }} minute",
+        "other": "{{ count }} minutes"
       },
       "time_left": "Il reste {{ days }}, {{ hours }} et {{ minutes }}"
     },
