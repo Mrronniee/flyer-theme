@@ -1,0 +1,51 @@
+{% doc %}
+  Taxes, duties and shipping note, one full sentence per case so that each
+  language keeps its own word order. Used by the cart page, the cart drawer and
+  the product price blocks. The shipping link only appears when the store has
+  a shipping policy.
+
+  @param {boolean} taxes_included - cart.taxes_included
+  @param {boolean} [duties_included] - cart.duties_included
+  @param {string} [shipping_policy_url] - shop.shipping_policy.url; read here when not given
+  @param {string} [class] - class of the paragraph
+
+  @example
+  {% render 'tax-note', taxes_included: cart.taxes_included, duties_included: cart.duties_included, shipping_policy_url: shipping_policy_url, class: 'fl-cart__taxes' %}
+{% enddoc %}
+
+{%- liquid
+  if shipping_policy_url == blank and shop.shipping_policy.body != blank
+    assign shipping_policy_url = shop.shipping_policy.url
+  endif
+-%}
+<p class="fl-tax-note{% if class != blank %} {{ class }}{% endif %}">
+  {%- if shipping_policy_url != blank -%}
+    {%- if duties_included and taxes_included -%}
+      {{ 'general.tax_note.duties_taxes_included_html' | t: link: shipping_policy_url }}
+    {%- elsif taxes_included -%}
+      {{ 'general.tax_note.included_html' | t: link: shipping_policy_url }}
+    {%- elsif duties_included -%}
+      {{ 'general.tax_note.duties_included_html' | t: link: shipping_policy_url }}
+    {%- else -%}
+      {{ 'general.tax_note.excluded_html' | t: link: shipping_policy_url }}
+    {%- endif -%}
+  {%- else -%}
+    {%- if duties_included and taxes_included -%}
+      {{ 'general.tax_note.duties_taxes_included' | t }}
+    {%- elsif taxes_included -%}
+      {{ 'general.tax_note.included' | t }}
+    {%- elsif duties_included -%}
+      {{ 'general.tax_note.duties_included' | t }}
+    {%- else -%}
+      {{ 'general.tax_note.excluded' | t }}
+    {%- endif -%}
+  {%- endif -%}
+</p>
+
+{% stylesheet %}
+  .fl-tax-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+{% endstylesheet %}

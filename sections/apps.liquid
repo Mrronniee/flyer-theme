@@ -5,6 +5,8 @@
   Turn “Add side margins” off to let an app run edge to edge.
 {% endcomment %}
 
+{%- comment -%} Nothing at all outside the editor while no app block is placed. {%- endcomment -%}
+{%- if section.blocks.size > 0 or request.design_mode -%}
 <section
   class="fl-apps full-width color-{{ section.settings.color_scheme }}"
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
@@ -19,6 +21,7 @@
     {%- endfor -%}
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .fl-apps__inner {

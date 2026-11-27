@@ -17,6 +17,7 @@
   {{ settings.type_body_font | font_face: font_display: 'swap' }}
   {{ settings.type_body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.type_body_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_heading_font | font_face: font_display: 'swap' }}
 
   {% for scheme in settings.color_schemes -%}
@@ -30,9 +31,17 @@
       # including the light-warm one where lower weights failed.
       assign muted = ink | color_mix: bg, 70
       assign control_border = ink | color_mix: bg, 58
+      # Native fields and scrollbars follow the scheme: dark on a dark
+      # background, light otherwise.
+      assign bg_brightness = bg | color_brightness
+      assign native_scheme = 'light'
+      if bg_brightness < 128
+        assign native_scheme = 'dark'
+      endif
     -%}
     {% if forloop.first %}:root,{% endif %}
     .color-{{ scheme.id }} {
+      color-scheme: {{ native_scheme }};
       --color-bg: {{ bg }};
       --color-bg-rgb: {{ bg.red }}, {{ bg.green }}, {{ bg.blue }};
       {% if scheme.settings.background_gradient != empty %}

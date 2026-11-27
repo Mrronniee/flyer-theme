@@ -82,6 +82,14 @@
     document.addEventListener('shopify:section:load', function (event) {
       init(event.target);
     });
+
+    // A section removed in the editor stops being watched.
+    document.addEventListener('shopify:section:unload', function (event) {
+      if (!observer || !event.target) return;
+      event.target.querySelectorAll('[data-fl-reveal]').forEach(function (el) {
+        observer.unobserve(el);
+      });
+    });
   })();
 {% endjavascript %}
 

@@ -5,7 +5,7 @@
 
   - Sold out: disabled button.
   - Single variant: instant add form.
-  - Multiple variants: link to the product page.
+  - Multiple variants or selling plans: link to the product page.
 
   @param {object} product - product object
 
@@ -18,7 +18,11 @@
     <button type="button" class="fl-btn fl-btn--secondary fl-quick" disabled>
       {{ 'products.card.sold_out' | t }}
     </button>
-  {%- elsif product.variants.size == 1 -%}
+  {%- elsif product.variants.size == 1 and product.selling_plan_groups.size == 0 -%}
+    {%- comment -%}
+      Direct add only for a single variant sold without selling plans: a
+      subscription product goes to its page, where the plan is chosen.
+    {%- endcomment -%}
     <form
       action="{{ routes.cart_add_url }}"
       method="post"
@@ -26,7 +30,7 @@
       class="fl-quick"
       data-quick-add
     >
-      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="quantity" value="{{ product.selected_or_first_available_variant.quantity_rule.min }}">
       <button
         type="submit"
         name="id"

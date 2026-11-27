@@ -60,7 +60,7 @@
       {%- endif -%}
 
       {%- if product.description != blank -%}
-        <p class="fl-qv__desc">{{ product.description | strip_html | truncatewords: 40 }}</p>
+        <p class="fl-qv__desc">{{ product.description | strip_html | truncatewords: 40, '…' }}</p>
       {%- endif -%}
 
       <form
@@ -90,9 +90,25 @@
           <input type="hidden" name="id" value="{{ current_variant.id }}">
         {%- endif -%}
 
+        {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+
         <div class="fl-field">
           <label class="fl-label" for="{{ qv_id }}-qty">{{ 'products.product.quantity' | t }}</label>
-          <input id="{{ qv_id }}-qty" type="number" name="quantity" min="1" value="1" class="fl-input fl-qv__qty">
+          {%- assign qv_rules_id = qv_id | append: '-rules' -%}
+          <input
+            id="{{ qv_id }}-qty"
+            type="number"
+            name="quantity"
+            value="{{ current_variant.quantity_rule.min }}"
+            min="{{ current_variant.quantity_rule.min }}"
+            step="{{ current_variant.quantity_rule.increment }}"
+            {% if current_variant.quantity_rule.max != nil %}
+              max="{{ current_variant.quantity_rule.max }}"
+            {% endif %}
+            aria-describedby="{{ qv_rules_id }}"
+            class="fl-input fl-qv__qty"
+          >
+          {% render 'quantity-rules', variant: current_variant, id: qv_rules_id %}
         </div>
 
         <button type="submit" class="fl-btn fl-qv__submit"{% unless product.available %} disabled{% endunless %}>

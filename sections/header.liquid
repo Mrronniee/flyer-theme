@@ -236,10 +236,12 @@
             # contain it: speech users say what they read (WCAG 2.5.3). Only
             # the button's name takes the code — loc_label is also the visible
             # title of the drawer group below, where no code is shown.
-            assign loc_button_label = loc_label
-            if header_country
-              assign loc_colon = 'general.colon' | t
-              assign loc_button_label = loc_label | append: loc_colon | append: ' ' | append: localization.country.iso_code
+            if header_country and header_language
+              assign loc_button_label = 'general.localization.country_language_label_code' | t: code: localization.country.iso_code
+            elsif header_country
+              assign loc_button_label = 'general.localization.country_label_code' | t: code: localization.country.iso_code
+            else
+              assign loc_button_label = loc_label
             endif
           -%}
           <summary class="fl-header__icon-btn fl-header__loc-toggle" aria-label="{{ loc_button_label }}">
@@ -610,10 +612,15 @@
     transition: transform 0.2s ease;
   }
 
-  .fl-header__link:hover::after,
   .fl-header__link.is-active::after,
   .fl-header__dropdown[open] > .fl-header__summary::after {
     transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .fl-header__link:hover::after {
+      transform: scaleX(1);
+    }
   }
 
   .fl-header__summary {
@@ -701,9 +708,14 @@
     transition: transform 0.2s ease;
   }
 
-  .fl-header__sublink:hover::after,
   .fl-header__sublink:focus-visible::after {
     transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .fl-header__sublink:hover::after {
+      transform: scaleX(1);
+    }
   }
 
   .fl-header__sublink.is-active {
@@ -752,8 +764,10 @@
     transition: background 0.15s ease;
   }
 
-  .fl-header__icon-btn:hover {
-    background: var(--color-surface);
+  @media (hover: hover) {
+    .fl-header__icon-btn:hover {
+      background: var(--color-surface);
+    }
   }
 
   .fl-header__cart-count {
@@ -822,8 +836,10 @@
     transition: background 0.15s ease;
   }
 
-  .fl-header__account::part(signed-out-avatar):hover {
-    background: var(--color-surface);
+  @media (hover: hover) {
+    .fl-header__account::part(signed-out-avatar):hover {
+      background: var(--color-surface);
+    }
   }
 
   .fl-header__account::part(signed-out-avatar):focus-visible {
@@ -976,8 +992,10 @@
     text-decoration: none;
   }
 
-  .fl-header__drawer-sublink:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-header__drawer-sublink:hover {
+      color: var(--color-ink);
+    }
   }
 
   /* The page in view is underlined, as on desktop: the shift from muted to
@@ -1021,9 +1039,11 @@
     text-decoration: none;
   }
 
-  .fl-header__drawer-account:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    .fl-header__drawer-account:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 
   /* Country / language in the drawer: phones only, where the globe leaves
@@ -1174,7 +1194,7 @@
         // labels, measured 29/10/2026: 12px over at 1440): measure it again.
         this._resizeObserver.observe(this.menu);
         this.fitMenu();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.fitMenu());
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.fitMenu()).catch(() => {});
       }
       this.drawer = this.querySelector('[data-menu-drawer]');
       this.burger = this.querySelector('[data-menu-open]');
@@ -1288,7 +1308,10 @@
     resyncCount() {
       if (document.querySelector('fl-cart-drawer') || !this.dataset.cartUrl || !window.fetch) return;
       fetch(this.dataset.cartUrl + '.js', { cache: 'no-store', headers: { Accept: 'application/json' } })
-        .then((response) => response.json())
+        .then((response) => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
         .then((cart) => {
           if (cart && typeof cart.item_count === 'number') {
             document.dispatchEvent(new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: cart.item_count } }));

@@ -52,6 +52,13 @@
   endif
 
   assign slider_id = 'Slideshow-' | append: section.id
+
+  # Named by its content (the first slide's heading), not by the word
+  # "carousel", which aria-roledescription already says.
+  assign slideshow_label = section.blocks.first.settings.heading | strip_newlines
+  if slideshow_label == blank
+    assign slideshow_label = 'sections.slideshow.label' | t
+  endif
 -%}
 
 {%- if count > 0 -%}
@@ -59,11 +66,64 @@
     class="fl-slideshow fl-slideshow--{{ section.settings.slide_height }} color-{{ section.settings.color_scheme }}{% if section.settings.layout == 'full_bleed' %} full-width{% else %} fl-slideshow--boxed{% endif %}"
     role="region"
     aria-roledescription="{{ 'accessibility.carousel_role' | t }}"
-    aria-label="{{ 'accessibility.carousel' | t }}"
+    aria-label="{{ slideshow_label | escape_once }}"
     data-autoplay="{{ section.settings.autorotate }}"
     data-speed="{{ section.settings.autorotate_speed }}"
     style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;{% if ratio > 0 %} --fl-slide-ratio: {{ ratio }};{% endif %}"
   >
+    {%- comment -%}
+      The controls (rotation button first) come before the slides in the tab
+      order; they are positioned over the bottom of the slides.
+    {%- endcomment -%}
+    {%- if show_bar -%}
+      <div class="fl-slideshow__controls{% unless show_dots %} fl-slideshow__controls--toggle-only{% endunless %}">
+        {%- if show_toggle -%}
+          <button
+            type="button"
+            class="fl-slideshow__toggle"
+            data-toggle
+            aria-controls="{{ slider_id }}"
+            aria-label="{{ 'accessibility.pause_slideshow' | t }}"
+            data-label-pause="{{ 'accessibility.pause_slideshow' | t }}"
+            data-label-play="{{ 'accessibility.play_slideshow' | t }}"
+          >
+            <svg
+              class="fl-slideshow__icon fl-slideshow__icon--pause"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
+            </svg>
+            <svg
+              class="fl-slideshow__icon fl-slideshow__icon--play"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M8 5.5 18 12 8 18.5z" fill="currentColor"/>
+            </svg>
+          </button>
+        {%- endif -%}
+
+        {%- if show_dots -%}
+          <div class="fl-slideshow__dots">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="fl-slideshow__dot"
+                data-dot
+                aria-controls="{{ slider_id }}"
+                aria-label="{{ 'accessibility.go_to_slide' | t: index: forloop.index }}"
+                {% if forloop.first %}
+                  aria-current="true"
+                {% endif %}
+              ></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
     <div class="fl-slideshow__viewport{% if section.settings.layout == 'grid' %} fl-media{% endif %}">
       <div
         class="fl-slideshow__track"
@@ -103,7 +163,9 @@
             assign fetch_priority = 'auto'
             if forloop.first
               assign loading = 'eager'
-              assign fetch_priority = 'high'
+              if section.index == 1 or section.index == nil
+                assign fetch_priority = 'high'
+              endif
             endif
 
             assign show_button = false
@@ -195,55 +257,6 @@
         </button>
       {%- endif -%}
 
-      {%- if show_bar -%}
-        <div class="fl-slideshow__controls{% unless show_dots %} fl-slideshow__controls--toggle-only{% endunless %}">
-          {%- if show_dots -%}
-            <div class="fl-slideshow__dots">
-              {%- for block in section.blocks -%}
-                <button
-                  type="button"
-                  class="fl-slideshow__dot"
-                  data-dot
-                  aria-controls="{{ slider_id }}"
-                  aria-label="{{ 'accessibility.go_to_slide' | t: index: forloop.index }}"
-                  {% if forloop.first %}
-                    aria-current="true"
-                  {% endif %}
-                ></button>
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-
-          {%- if show_toggle -%}
-            <button
-              type="button"
-              class="fl-slideshow__toggle"
-              data-toggle
-              aria-controls="{{ slider_id }}"
-              aria-label="{{ 'accessibility.pause_slideshow' | t }}"
-              data-label-pause="{{ 'accessibility.pause_slideshow' | t }}"
-              data-label-play="{{ 'accessibility.play_slideshow' | t }}"
-            >
-              <svg
-                class="fl-slideshow__icon fl-slideshow__icon--pause"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
-              </svg>
-              <svg
-                class="fl-slideshow__icon fl-slideshow__icon--play"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M8 5.5 18 12 8 18.5z" fill="currentColor"/>
-              </svg>
-            </button>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
     </div>
   </fl-slideshow>
 {%- elsif request.design_mode -%}
@@ -395,8 +408,10 @@
     display: inline-flex;
   }
 
-  .fl-slideshow__arrow:hover {
-    background-color: var(--color-bg);
+  @media (hover: hover) {
+    .fl-slideshow__arrow:hover {
+      background-color: var(--color-bg);
+    }
   }
 
   .fl-slideshow__arrow--prev {
@@ -531,6 +546,8 @@
           const seconds = parseInt(this.dataset.speed, 10);
           if (seconds > 0) this.delay = seconds * 1000;
           this.autoplay = this.dataset.autoplay === 'true';
+          // Rotation runs on a computer only (wide screen, hovering pointer).
+          this.desktop = window.matchMedia('(min-width: 750px) and (hover: hover)');
 
           this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
           this.onMotionChange = () => {
@@ -575,13 +592,12 @@
           };
           this.addEventListener('keydown', this.onKeydown);
 
-          this.addEventListener('mouseenter', () => this.stop());
-          this.addEventListener('mouseleave', () => {
-            if (!this.contains(document.activeElement)) this.start();
-          });
-          this.addEventListener('focusin', () => this.stop());
-          this.addEventListener('focusout', (event) => {
-            if (!this.contains(event.relatedTarget)) this.start();
+          // Hover, focus or a step stops the rotation for good: only the
+          // rotation button starts it again.
+          this.addEventListener('mouseenter', () => this.stopForGood());
+          this.addEventListener('focusin', (event) => {
+            if (this.toggle && event.target === this.toggle) return;
+            this.stopForGood();
           });
 
           if (window.Shopify && window.Shopify.designMode) {
@@ -649,8 +665,16 @@
           this.restart();
         }
 
+        stopForGood() {
+          if (this.paused) return;
+          this.paused = true;
+          this.stop();
+          this.syncToggle();
+        }
+
         start() {
           if (!this.autoplay) return;
+          if (!this.desktop.matches) return;
           if (this.paused) return;
           if (document.hidden) return;
           if (this.motion.matches) return;
@@ -677,7 +701,7 @@
 
         syncToggle() {
           if (!this.toggle) return;
-          const isPaused = this.paused || this.motion.matches;
+          const isPaused = this.paused || this.motion.matches || !this.desktop.matches;
           this.toggle.classList.toggle('is-paused', isPaused);
           const label = isPaused ? this.toggle.dataset.labelPlay : this.toggle.dataset.labelPause;
           if (label) this.toggle.setAttribute('aria-label', label);
@@ -741,6 +765,7 @@
     {
       "type": "range",
       "id": "autorotate_speed",
+      "visible_if": "{{ section.settings.autorotate }}",
       "min": 5,
       "max": 9,
       "step": 1,
@@ -811,7 +836,7 @@
           "type": "text",
           "id": "subheading",
           "label": "t:labels.subheading",
-          "default": "Tell your brand’s story in a sentence or two."
+          "default": "Everyday pieces cut from honest fabrics"
         },
         {
           "type": "text",

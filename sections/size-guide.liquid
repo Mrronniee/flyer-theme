@@ -19,6 +19,10 @@
     assign unit_b = 'in'
   endif
 
+  # Cells are typed with a decimal point (the comma separates the cells): the
+  # visitor sees the separator of their language (34,5 in French).
+  assign decimal_sep = 'sections.size_guide.decimal_separator' | t
+
   assign caption = section.settings.heading | escape
   if caption == blank
     assign caption = 'sections.size_guide.size' | t
@@ -85,11 +89,11 @@
                     -%}
                     <td class="fl-size-guide__cell">
                       {%- if unit_toggle and parts.size > 1 -%}
-                        <span data-unit="a">{{ parts[0] | strip | escape }}</span>
+                        <span data-unit="a">{{ parts[0] | strip | escape | replace: '.', decimal_sep }}</span>
                         <span class="fl-size-guide__sep" aria-hidden="true">/</span>
-                        <span data-unit="b">{{ parts[1] | strip | escape }}</span>
+                        <span data-unit="b">{{ parts[1] | strip | escape | replace: '.', decimal_sep }}</span>
                       {%- else -%}
-                        {{ cell | escape }}
+                        {{ cell | escape | replace: '.', decimal_sep }}
                       {%- endif -%}
                     </td>
                   {%- endfor -%}

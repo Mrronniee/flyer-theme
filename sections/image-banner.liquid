@@ -31,12 +31,15 @@
   <div class="fl-banner__media">
     {%- if section.settings.image -%}
       {%- liquid
-        # Only the first section of the page holds the largest paint: lower
-        # down, a high priority would compete with the real LCP image.
-        assign banner_load = 'lazy'
+        # Up to the 3rd section (and outside the template order) this image
+        # may be the largest paint: it is never lazy there. High priority is
+        # kept for the first section, so it does not compete lower down.
+        assign banner_load = 'eager'
         assign banner_priority = 'auto'
-        if section.index == 1
-          assign banner_load = 'eager'
+        if section.index > 3
+          assign banner_load = 'lazy'
+        endif
+        if section.index == 1 or section.index == nil
           assign banner_priority = 'high'
         endif
       -%}
@@ -238,8 +241,10 @@
     transition: opacity 0.15s ease;
   }
 
-  .fl-banner__btn:hover {
-    opacity: 0.85;
+  @media (hover: hover) {
+    .fl-banner__btn:hover {
+      opacity: 0.85;
+    }
   }
 
   .fl-banner__btn:focus-visible {

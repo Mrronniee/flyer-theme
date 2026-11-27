@@ -36,7 +36,8 @@
       {%- endif -%}
     </div>
 
-    {%- form 'contact', class: 'fl-contact__form' -%}
+    {%- assign contact_form_id = 'ContactForm-' | append: section.id -%}
+    {%- form 'contact', id: contact_form_id, class: 'fl-contact__form' -%}
       {%- liquid
         assign errors_id = 'FlContactErrors-' | append: section.id
         assign name_id = 'FlContactName-' | append: section.id
@@ -54,7 +55,7 @@
         invalid field carries aria-invalid and points to its own message.
       {%- endcomment -%}
       {%- if form.errors -%}
-        <div id="{{ errors_id }}" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" autofocus>
+        <div id="{{ errors_id }}" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
           <p>{{ 'contact.form.error' | t }}</p>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
@@ -75,7 +76,7 @@
               <li>
                 {%- if field_target != blank -%}
                   <a href="#{{ field_target }}">
-                    {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                    {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                   </a>
                 {%- else -%}
                   {{ form.errors.messages[field] }}
@@ -83,6 +84,9 @@
               </li>
             {%- endfor -%}
           </ul>
+          {%- if form.errors contains 'email' -%}
+          <p class="fl-form-status__line">{{ 'general.forms.email_format' | t }}</p>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
@@ -105,7 +109,7 @@
         >
         {%- if form.errors contains 'name' -%}
           <p class="fl-field__error" id="{{ name_id }}-error">
-            {{- form.errors.translated_fields.name | capitalize }} {{ form.errors.messages.name -}}
+            {{- form.errors.translated_fields.name }} {{ form.errors.messages.name -}}
           </p>
         {%- endif -%}
       </div>
@@ -125,6 +129,7 @@
           autocomplete="email"
           autocapitalize="off"
           required
+          aria-required="true"
           {% if form.errors contains 'email' %}
             aria-invalid="true"
             aria-describedby="{{ email_id }}-error"
@@ -132,7 +137,7 @@
         >
         {%- if form.errors contains 'email' -%}
           <p class="fl-field__error" id="{{ email_id }}-error">
-            {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
+            {{- form.errors.translated_fields.email }} {{ form.errors.messages.email -}}
           </p>
         {%- endif -%}
       </div>
@@ -154,7 +159,7 @@
         >
         {%- if form.errors contains 'phone' -%}
           <p class="fl-field__error" id="{{ phone_id }}-error">
-            {{- form.errors.translated_fields.phone | capitalize }} {{ form.errors.messages.phone -}}
+            {{- form.errors.translated_fields.phone }} {{ form.errors.messages.phone -}}
           </p>
         {%- endif -%}
       </div>
@@ -170,6 +175,7 @@
           name="contact[body]"
           rows="6"
           required
+          aria-required="true"
           data-form-echo
           {% if form.errors contains 'body' %}
             aria-invalid="true"
@@ -180,11 +186,17 @@
         </textarea>
         {%- if form.errors contains 'body' -%}
           <p class="fl-field__error" id="{{ body_id }}-error">
-            {{- form.errors.translated_fields.body | capitalize }} {{ form.errors.messages.body -}}
+            {{- form.errors.translated_fields.body }} {{ form.errors.messages.body -}}
           </p>
         {%- endif -%}
       </div>
 
+      <p class="fl-form-consent fl-form-consent--before">
+        {{ 'general.forms.contact_notice' | t: shop: shop.name }}
+        {%- if shop.privacy_policy.body != blank %}
+          <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
+        {%- endif -%}
+      </p>
       <button type="submit" class="fl-btn">{{ 'contact.form.submit' | t }}</button>
     {%- endform -%}
   </div>

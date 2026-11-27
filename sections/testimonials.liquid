@@ -43,7 +43,11 @@
         {% if carousel %}
           role="region"
           aria-roledescription="{{ 'accessibility.carousel_role' | t }}"
-          aria-label="{{ 'accessibility.carousel' | t }}"
+          {%- if section.settings.heading != blank %}
+            aria-label="{{ section.settings.heading | escape }}"
+          {%- else %}
+            aria-label="{{ 'sections.testimonials.label' | t }}"
+          {%- endif %}
         {% endif %}
       >
         {%- comment -%}
@@ -308,8 +312,10 @@
     transition: border-color 0.2s ease;
   }
 
-  .fl-testimonials__nav:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-testimonials__nav:hover {
+      border-color: var(--color-ink);
+    }
   }
 
   .fl-testimonials__nav[disabled] {
@@ -370,7 +376,19 @@
           this.classList.add('is-enhanced');
           this.prev.addEventListener('click', () => this.step(-1));
           this.next.addEventListener('click', () => this.step(1));
-          this.track.addEventListener('scroll', () => this.update(), { passive: true });
+          // One update per frame while the row scrolls, not one per event.
+          this.frame = 0;
+          this.track.addEventListener(
+            'scroll',
+            () => {
+              if (this.frame) return;
+              this.frame = requestAnimationFrame(() => {
+                this.frame = 0;
+                this.update();
+              });
+            },
+            { passive: true }
+          );
           this.update();
         }
 
@@ -409,8 +427,7 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "t:labels.heading",
-      "default": "Loved by people who wear it daily"
+      "label": "t:labels.heading"
     },
     {
       "type": "select",
@@ -495,7 +512,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:labels.portrait",
-          "info": "t:info.optional_shown_as_a_48px_circle"
+          "info": "t:info.optional_48_x_48px_recommended"
         }
       ]
     }

@@ -34,7 +34,7 @@
     "custom_liquid": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<p>Custom Liquid renders whatever you paste here — HTML, Liquid, or an app embed. Example output: {{ shop.name }}.</p>"
+        "custom_liquid": "<p>Custom Liquid renders whatever you paste here: HTML, Liquid or an app embed. Example output: {{ shop.name }}.</p>"
       }
     },
     "disclosures": {

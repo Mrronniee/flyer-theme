@@ -33,19 +33,19 @@ at the bottom of the left sidebar):
 
 | Where | What you get |
 | --- | --- |
-| Colors | Five colour schemes. Edit them, or add your own — each section can then pick which one it uses. |
+| Colors | Five color schemes. Edit them, or add your own — each section can then pick which one it uses. |
 | Typography | Heading and body fonts, sizes, scale, uppercase headings |
 | Layout | Page width, margins, spacing between sections, grid gaps |
 | Buttons / Inputs / Variant pills | Corner radius, border thickness and opacity, shadows |
-| Product / Collection / Blog cards | Card or standard style, image ratio, text alignment, borders, shadows, colour scheme |
+| Product / Collection / Blog cards | Card or standard style, image ratio, text alignment, borders, shadows, color scheme |
 | Badges | Sale and sold-out labels, position on the card, corner radius |
 | Animations | Reveal sections on scroll, hover effect |
 | Cart | Drawer or page, order note, vendor, collection shown in an empty cart |
 | Brand information | Headline, description and image, ready to drop into the footer |
 
-### Colour schemes, in one sentence
+### Color schemes, in one sentence
 
-Instead of picking colours section by section, you define a handful of schemes
+Instead of picking colors section by section, you define a handful of schemes
 once (background, text, button, button label, shadow), then each section just
 chooses a scheme. Change a scheme and everything using it updates at once.
 
@@ -59,7 +59,25 @@ testimonials, trust badges, countdown, video, email signup banner, newsletter,
 contact form, page content, quick order list, size guide, wishlist, announcement
 bar, country and language selectors, custom Liquid, and an app container.
 
-## 6. Publish
+## 6. Sell in the European Union
+
+- **Price reductions.** A struck-through price comes from the product's
+  *compare-at price*. When you sell in the EU and announce a reduction, enter
+  as compare-at price the lowest price you charged in the 30 days before the
+  reduction (Omnibus Directive 2019/2161, article 6a of Directive 98/6/EC).
+- **Lowest prior price, shown next to the struck price.** Create a product and
+  a variant metafield definition with namespace and key `flyer.prior_price`,
+  type *Money*, and turn on storefront access (Settings → Custom data). Fill it
+  on a product or a variant on sale: FLYER shows "Lowest price in the 30 days
+  before the reduction" with that amount.
+- **Right of withdrawal.** The footer shows a "Withdraw from contract here"
+  link: set the page or form in the footer section (it links your refund
+  policy until you do). The same link appears in the customer account page.
+- **Accessibility statement and cookies.** The footer can link your
+  accessibility statement and opens the cookie banner preferences when the
+  banner is turned on (Settings → Customer privacy).
+
+## 7. Publish
 
 When you are happy: **⋯ → Publish** on the FLYER card.
 
@@ -69,8 +87,8 @@ When you are happy: **⋯ → Publish** on the FLYER card.
 
 - **Works without JavaScript.** Add to cart, variant selection, filters, search
   and the cart all work if scripts fail to load.
-- **Accessible by default.** Colour schemes derive their secondary text and
-  border colours so contrast stays above WCAG AA whatever palette you pick.
+- **Accessible by default.** Color schemes derive their secondary text and
+  border colors so contrast stays above WCAG AA whatever palette you pick.
 - **No external dependencies.** No jQuery, no CDN, no tracking.
 
 ## Support

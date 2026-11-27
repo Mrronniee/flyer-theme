@@ -19,6 +19,8 @@
   endif
 -%}
 
+{%- comment -%} Nothing at all outside the editor while no page with content is picked. {%- endcomment -%}
+{%- if target.content != blank or request.design_mode -%}
 <section
   class="fl-pagecontent full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
@@ -42,6 +44,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .fl-pagecontent {

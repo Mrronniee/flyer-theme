@@ -47,12 +47,44 @@
   class="fl-collection"
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
 >
-  <header class="fl-collection__head">
-    <h1 class="fl-collection__title">{{ collection.title | escape }}</h1>
-    {%- if section.settings.show_description and collection.description != blank -%}
-      <div class="fl-collection__desc">{{ collection.description }}</div>
+  <header class="fl-collection__head{% if section.settings.show_image and collection.image %} fl-collection__head--image{% endif %}">
+    <div class="fl-collection__head-text">
+      <h1 class="fl-collection__title">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="fl-collection__desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_image and collection.image -%}
+      <div class="fl-collection__image fl-media">
+        {{
+          collection.image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '400, 600, 800, 1000, 1200',
+            sizes: '(min-width: 750px) 40vw, 100vw',
+            alt: collection.image.alt,
+            loading: 'eager',
+            fetchpriority: 'high',
+            class: 'fl-collection__img'
+        }}
+      </div>
     {%- endif -%}
   </header>
+
+  {%- comment -%}
+    App blocks (reviews, badges…) and Custom Liquid placed by the merchant
+    above the grid.
+  {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="fl-collection__app">{% render block %}</div>
+      {%- when 'custom_liquid' -%}
+        {%- if block.settings.custom_liquid != blank -%}
+          <div class="fl-collection__app" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endfor -%}
 
   {%- liquid
     assign count_text = 'collections.general.product_count' | t: count: collection.products_count
@@ -77,6 +109,10 @@
           </a>
         {%- else -%}
           <p class="fl-collection__empty-text">{{ 'collections.general.no_products' | t }}</p>
+          <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
+            {{- 'collections.general.view_all_products' | t -}}
+            <span class="visually-hidden"> {{ collections.all.title | escape }}</span>
+          </a>
         {%- endif -%}
       </div>
     {%- else -%}
@@ -99,8 +135,16 @@
         {%- if cols_mobile_count < eager_count -%}
           {%- assign eager_count = cols_mobile_count -%}
         {%- endif -%}
+        {%- liquid
+          # One image per page may be fetched at high priority: the collection
+          # image when it is shown above the grid, otherwise the first card.
+          assign first_card_priority = true
+          if section.settings.show_image and collection.image
+            assign first_card_priority = false
+          endif
+        -%}
         {%- for product in collection.products -%}
-          {%- if forloop.index <= eager_count -%}
+          {%- if forloop.first and first_card_priority -%}
             {% render 'product-card',
               product: product,
               sizes: card_sizes,
@@ -108,6 +152,8 @@
               loading: 'eager',
               priority: true
             %}
+          {%- elsif forloop.index <= eager_count -%}
+            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager' %}
           {%- else -%}
             {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2' %}
           {%- endif -%}
@@ -205,8 +251,10 @@
     display: none;
   }
 
-  .fl-toolbar__drawer-toggle:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-toolbar__drawer-toggle:hover {
+      border-color: var(--color-ink);
+    }
   }
 
   .fl-toolbar__drawer[open] > .fl-toolbar__drawer-toggle .fl-caret {
@@ -328,8 +376,16 @@
     min-width: 0;
   }
 
-  .fl-facet__price-apply {
+  .fl-facet__price-apply,
+  .fl-facet__apply {
     margin-block-start: 12px;
+  }
+
+  .fl-toolbar__sort-apply {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding-block: 8px;
+    padding-inline: 14px;
   }
 
   .fl-toolbar__apply {
@@ -356,6 +412,7 @@
 
   .fl-toolbar__sort {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     min-width: 0;
@@ -368,10 +425,11 @@
   }
 
   /* A boxed <select> sized by its longest option ("Date, from oldest to
-     newest") took 387px of the toolbar. Ruled control, capped width. */
+     newest") took 387px of the toolbar. Ruled control; the row wraps, so a
+     longer translated option is shown whole instead of cut. */
   .fl-toolbar__sort .fl-select {
     width: auto;
-    max-width: min(22ch, 100%);
+    max-width: 100%;
     min-width: 0;
     padding: 8px 4px;
     background: transparent;
@@ -379,11 +437,12 @@
     border-bottom: 1px solid var(--color-control-border);
     border-radius: 0;
     box-shadow: none;
-    text-overflow: ellipsis;
   }
 
-  .fl-toolbar__sort .fl-select:hover {
-    border-bottom-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-toolbar__sort .fl-select:hover {
+      border-bottom-color: var(--color-ink);
+    }
   }
 
   .fl-toolbar__sort .fl-select:focus-visible {
@@ -423,8 +482,10 @@
     border-radius: var(--radius-btn);
   }
 
-  .fl-toolbar__drawer--inline .fl-facet__toggle:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-toolbar__drawer--inline .fl-facet__toggle:hover {
+      border-color: var(--color-ink);
+    }
   }
 
   .fl-toolbar__drawer--inline .fl-facet__name {
@@ -476,8 +537,10 @@
     transition: background 0.15s ease;
   }
 
-  .fl-active-filters__pill:hover {
-    background: var(--color-line);
+  @media (hover: hover) {
+    .fl-active-filters__pill:hover {
+      background: var(--color-line);
+    }
   }
 
   .fl-active-filters__clear {
@@ -512,19 +575,68 @@
 
     .fl-toolbar__count {
       flex-basis: 100%;
-      order: 1;
     }
+  }
+
+  .fl-collection__head--image {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (min-width: 750px) {
+    .fl-collection__head--image {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  .fl-collection__image {
+    aspect-ratio: 3 / 2;
+  }
+
+  .fl-collection__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focal, center);
+  }
+
+  .fl-collection__app {
+    margin-block-end: 24px;
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:names.collection",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:names.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:labels.custom_liquid",
+          "info": "t:info.add_app_snippets_or_other_liquid_code"
+        }
+      ]
+    }
+  ],
   "settings": [
     {
       "type": "checkbox",
       "id": "show_description",
       "label": "t:labels.show_collection_description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:labels.show_collection_image",
       "default": true
     },
     {

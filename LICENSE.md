@@ -11,11 +11,14 @@ attribution on your storefront; and keep using it if KIOSK stops distributing it
 
 **You may not** resell FLYER as a theme, modified or not; redistribute it
 publicly (repository, marketplace, theme bundle), even for free — point people
-to kioskthemes.com instead; or strip this licence from copies you hand to a
+to kioskthemes.com instead; or strip this license from copies you hand to a
 client.
 
-Agencies and freelancers may install and customise FLYER for clients, including
+Agencies and freelancers may install and customize FLYER for clients, including
 as paid work. You are charging for your integration work, not for the theme.
+
+**Termination.** This license ends automatically if you breach its terms; you
+must then stop distributing FLYER and remove it from any store you control.
 
 FLYER is provided "as is", without warranty of any kind. KIOSK is not liable for
 lost revenue, data or time arising from its use. Always test on an unpublished
@@ -52,6 +55,12 @@ qui suit.
 Prestataires et agences : installer et personnaliser FLYER pour un client est
 expressément autorisé, y compris de façon facturée. C'est votre travail
 d'intégration que vous facturez, pas le thème.
+
+## Résiliation
+
+Cette licence prend fin automatiquement en cas de manquement à ses conditions :
+vous devez alors cesser de distribuer FLYER et le retirer de toute boutique que
+vous contrôlez.
 
 ## Garantie
 

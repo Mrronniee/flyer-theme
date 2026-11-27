@@ -60,11 +60,15 @@
       <div class="fl-esb__media">
         {%- if image != blank -%}
           {%- liquid
-            # Opening the page, the banner image is the largest paint.
-            assign img_loading = 'lazy'
+            # Up to the 3rd section (and outside the template order) this image
+            # may be the largest paint: it is never lazy there. High priority is
+            # kept for the first section, so it does not compete lower down.
+            assign img_loading = 'eager'
             assign img_priority = 'auto'
-            if section.index == 1
-              assign img_loading = 'eager'
+            if section.index > 3
+              assign img_loading = 'lazy'
+            endif
+            if section.index == 1 or section.index == nil
               assign img_priority = 'high'
             endif
           -%}
@@ -120,26 +124,35 @@
                   {%- if form.posted_successfully? -%}
                     <p
                       class="fl-form-status fl-esb__status"
-                      aria-live="polite"
+                      role="status"
                       tabindex="-1"
-                      autofocus
+                      data-autofocus
                     >
                       {{ 'general.newsletter.success' | t }}
                     </p>
                   {%- elsif form.errors -%}
-                    <p
+                    <div
                       class="fl-form-status fl-form-status--error fl-esb__status"
                       id="{{ form_id }}-error"
-                      aria-live="polite"
+                      role="alert"
                     >
-                      {{ 'general.newsletter.error' | t }}
-                    </p>
+                      {%- for field in form.errors -%}
+                        {%- unless field == 'email' -%}
+                          <p class="fl-form-status__line">{{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}</p>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                      {%- if form.errors contains 'email' -%}
+                        <p class="fl-form-status__line">{{ 'general.newsletter.error' | t }}</p>
+                      {%- endif -%}
+                    </div>
                   {%- endif -%}
+                  <p class="fl-form-note fl-esb__note">{{ 'general.forms.required_note' | t }}</p>
 
+                  <label class="fl-label fl-esb__label" for="{{ form_id }}-email">
+                    {{- 'general.newsletter.label' | t -}}
+                    <span class="fl-label__req" aria-hidden="true">*</span>
+                  </label>
                   <div class="fl-esb__row">
-                    <label class="visually-hidden" for="{{ form_id }}-email">
-                      {{- 'general.newsletter.label' | t -}}
-                    </label>
                     <input
                       id="{{ form_id }}-email"
                       class="fl-input"
@@ -149,17 +162,24 @@
                       data-form-echo
                       placeholder="{{ 'general.newsletter.placeholder' | t }}"
                       required
+                      aria-required="true"
                       autocomplete="email"
                       autocapitalize="off"
                       autocorrect="off"
                       {% if form.errors %}
-                        autofocus
+                        data-autofocus
                         aria-invalid="true"
                         aria-describedby="{{ form_id }}-error"
                       {% endif %}
                     >
                     <button type="submit" class="fl-btn">{{ 'general.newsletter.submit' | t }}</button>
                   </div>
+                  <p class="fl-form-consent fl-esb__consent">
+                    {{ 'general.newsletter.consent' | t }}
+                    {%- if shop.privacy_policy.body != blank %}
+                      <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
+                    {%- endif -%}
+                  </p>
                 {%- endform -%}
               </div>
           {%- endcase -%}

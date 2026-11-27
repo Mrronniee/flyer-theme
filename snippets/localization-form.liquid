@@ -38,7 +38,7 @@
       </select>
     {%- else -%}
       <label class="visually-hidden" for="{{ field_id }}">{{ 'general.localization.language_label' | t }}</label>
-      <select id="{{ field_id }}" class="{{ select_class }}" name="locale_code">
+      <select id="{{ field_id }}" class="{{ select_class }}" name="language_code">
         {%- for language in localization.available_languages -%}
           <option
             value="{{ language.iso_code }}"
@@ -47,7 +47,7 @@
               selected
             {% endif %}
           >
-            {{ language.endonym_name | capitalize }}
+            {{ language.endonym_name }}
           </option>
         {%- endfor -%}
       </select>

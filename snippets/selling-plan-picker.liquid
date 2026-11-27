@@ -1,0 +1,109 @@
+{% doc %}
+  Purchase options of a product with selling plans (subscriptions, pre-orders),
+  rendered inside the product form so the chosen plan is sent with the
+  variant. Each plan says its name, the amount charged at each delivery and
+  that it runs until the customer cancels, with a link to the subscription
+  policy. "One-time purchase" is only offered when the product can be bought
+  without a plan; when a plan is required, the first plan is checked. Renders
+  nothing for a product without selling plans.
+
+  @param {object} product - the product of the form
+  @param {object} variant - the selected variant (its plan prices)
+  @param {object} section - the section that renders the form (unique ids)
+
+  @example
+  {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+{% enddoc %}
+
+{%- if product.selling_plan_groups.size > 0 -%}
+  {%- assign plan_prefix = 'SellingPlan-' | append: section.id | append: '-' | append: product.id -%}
+  <fieldset class="fl-plans">
+    <legend class="fl-label">{{ 'products.product.purchase_options' | t }}</legend>
+    {%- unless product.requires_selling_plan -%}
+      <label class="fl-plans__option" for="{{ plan_prefix }}-none">
+        <input
+          type="radio"
+          id="SellingPlan-{{ section.id }}-{{ product.id }}-none"
+          name="selling_plan"
+          value=""
+          checked
+        >
+        <span>{{ 'products.product.one_time_purchase' | t }}</span>
+      </label>
+    {%- endunless -%}
+    {%- for group in product.selling_plan_groups -%}
+      {%- assign group_index = forloop.index -%}
+      {%- for plan in group.selling_plans -%}
+        {%- liquid
+          assign plan_amount = ''
+          for allocation in variant.selling_plan_allocations
+            if allocation.selling_plan.id == plan.id
+              if settings.currency_code_enabled
+                assign plan_amount = allocation.per_delivery_price | money_with_currency
+              else
+                assign plan_amount = allocation.per_delivery_price | money
+              endif
+            endif
+          endfor
+          assign plan_name = plan.name | escape
+          if product.selling_plan_groups.size > 1
+            assign plan_name = group.name | escape | append: ', ' | append: plan_name
+          endif
+        -%}
+        <label class="fl-plans__option" for="{{ plan_prefix }}-{{ plan.id }}">
+          <input
+            type="radio"
+            id="SellingPlan-{{ section.id }}-{{ product.id }}-{{ plan.id }}"
+            name="selling_plan"
+            value="{{ plan.id }}"
+            {% if product.requires_selling_plan and group_index == 1 and forloop.first %}
+              checked
+            {% endif %}
+          >
+          <span>
+            {%- if plan_amount != blank -%}
+              {{ 'products.product.plan_price_html' | t: plan: plan_name, price: plan_amount }}
+            {%- else -%}
+              {{ 'products.product.plan_until_cancel_html' | t: plan: plan_name }}
+            {%- endif -%}
+          </span>
+        </label>
+      {%- endfor -%}
+    {%- endfor -%}
+    <p class="fl-plans__note">
+      {{ 'products.product.subscription_note' | t }}
+      {%- if shop.subscription_policy.body != blank %}
+        <a href="{{ shop.subscription_policy.url }}">{{ 'products.product.subscription_policy' | t }}</a>
+      {%- endif -%}
+    </p>
+  </fieldset>
+{%- endif -%}
+
+{% stylesheet %}
+  .fl-plans {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+
+  .fl-plans__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .fl-plans__note {
+    margin: 0;
+    font-size: 0.8125em;
+    color: var(--color-muted);
+  }
+
+  .fl-plans__note a {
+    color: inherit;
+    text-decoration: underline;
+  }
+{% endstylesheet %}

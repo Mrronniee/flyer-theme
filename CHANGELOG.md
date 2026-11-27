@@ -23,9 +23,9 @@
 
 ### Fixed
 - **Collage tiles ask for their own width**: a tile is now sized on the grid
-  it sits in — three columns, or four in the centred layout, inside the page
+  it sits in — three columns, or four in the centered layout, inside the page
   margins — and the large tile on the two columns it really spans. The
-  centred layout used to ask for a third more than it shows.
+  centered layout used to ask for a third more than it shows.
 - **The split hero on a short screen**: in landscape on a laptop the picture
   takes half the screen, and it now says so instead of asking for a file
   twice as wide.
@@ -72,7 +72,7 @@
   drawer is rendered in the same answer as the quantity change or the add
   to cart (also from the quick order list), so it no longer shows the
   subtotal of the previous quantity.
-- **Every saved favourite shows on the wishlist page**: a card that fails to
+- **Every saved favorite shows on the wishlist page**: a card that fails to
   load at first is asked for again, and a product removed from the store
   leaves the wishlist, so the list always empties once each heart is
   unticked.
@@ -83,7 +83,7 @@
 ## 1.10.4 - 2026-10-29
 
 ### Fixed
-- **A control reached with the keyboard is shown in full**: a text area, a
+- **A control reached with the keyboard is shown in full**: a textarea, a
   product option or a link at the edge of the quick order list no longer
   stays half outside the screen or outside its scrolling table on a zoomed
   or narrow screen.
@@ -178,7 +178,7 @@
   cart page steppers take their place from the start, an expired countdown set
   to hide never appears, and a product without recommendations no longer pulls
   the footer up in front of the customer.
-- **The current page stands out without colour in the mobile menu** (it is
+- **The current page stands out without color in the mobile menu** (it is
   underlined, as on desktop), and so do a selected but sold-out variant and the
   gallery thumbnail on screen (a thicker outline).
 - **French editor labels**: no English words left to type or read ("oui" and
@@ -224,7 +224,7 @@
 - **Collection filters:** the price filter also applies when you leave its
   fields, and the product count is shown on phones too.
 - **Faster first image** on the collection list page and with an email
-  sign-up banner at the top of the page; card images up to 1200 px wide for
+  signup banner at the top of the page; card images up to 1200 px wide for
   the large editorial card; five or six image widths at most.
 - **Default content no longer makes promises for the merchant**: FAQ answers,
   testimonials and section headings are neutral examples to replace, and the
@@ -267,7 +267,7 @@
 - **The theme editor speaks French too.** Every section name, setting label,
   option and help text now comes from `locales/en.default.schema.json` and
   `locales/fr.schema.json` — 482 entries, 962 places — so a merchant working in
-  French sees the theme in French while customising it. The English wording is
+  French sees the theme in French while customizing it. The English wording is
   unchanged, and the example content of the presets stays in the theme's
   default language, as Shopify expects.
 
@@ -299,8 +299,8 @@
   sets only the spacing, and a table that cannot fit scrolls with a keyboard
   reachable region, as it already did elsewhere. Tables narrower than the text
   column now take their own width there too, instead of being stretched.
-- **A collage tile keeps its scheme's ink.** The tile's inherited colour
-  overruled the colour scheme's ink whenever a scheme sat on a tile that is not
+- **A collage tile keeps its scheme's ink.** The tile's inherited color
+  overruled the color scheme's ink whenever a scheme sat on a tile that is not
   a card, which would leave dark text on a dark tile. The ink of the scheme now
   wins on any tile carrying one.
 
@@ -318,7 +318,7 @@
 
 ### Fixed
 - **Filters and sorting work on the search results page.** Since 1.8.17 the
-  search results carried the same toolbar as a collection, but its behaviour
+  search results carried the same toolbar as a collection, but its behavior
   lived in the collection section, and Shopify only loads a section's script on
   the pages that use that section: ticking a filter or picking a sort order did
   nothing on a search page unless you went through the Apply button of the price
@@ -352,7 +352,7 @@
   code, at least 120 px wide, with a translated label; the code in text is
   still there, including when scripts do not load.
 - **Recipient details on a gift card product.** A gift card can now be sent
-  straight to the person receiving it: e-mail, name, a message of up to 200
+  straight to the person receiving it: email, name, a message of up to 200
   characters and a send date, on the product page as well as in the Featured
   product section. Every field is optional, so buying a card for yourself
   works exactly as before.
@@ -367,7 +367,7 @@
 - **Every field shows the focus ring again.** The search field removed it
   altogether, and the other fields replaced it with a thin flush line that was
   hard to see. All of them now carry the theme's 2 px ring, which the button
-  joined to a sign-up field can no longer cover.
+  joined to a signup field can no longer cover.
 - **The first product cards load first.** In the Featured collection and the
   Collage, near the top of a page, the first row is now loaded straight away
   instead of lazily: the main image of the page appears sooner. Further down
@@ -380,7 +380,7 @@
   the cart page, a discounted line read two amounts without saying which one
   applies; a screen reader now announces the regular price and the sale price.
 - **Long words, long links, pasted videos and wide tables stay inside the
-  page.** A sixty-character word, an e-mail address or an embedded video in a
+  page.** A sixty-character word, an email address or an embedded video in a
   page, an article or a product description could widen the whole page
   sideways. A wide table typed into a page now scrolls inside its own column.
 - **A footer column with nothing in it is no longer shown.** A Menu block
@@ -410,9 +410,9 @@
 ## 1.8.16 - 2026-10-16
 
 ### Fixed
-- **A sign-up form keeps its field after someone subscribes.** The Newsletter
-  section, the footer sign-up and the sign-up banner showed the thank-you
-  message in place of the e-mail field. On a page holding two of them, the one
+- **A signup form keeps its field after someone subscribes.** The Newsletter
+  section, the footer signup and the signup banner showed the thank-you
+  message in place of the email field. On a page holding two of them, the one
   you did not use was left with its heading and text but nothing to type in.
   The message is now shown beside the field, as the contact form already did,
   so a second address can be entered right away.
@@ -421,7 +421,7 @@
 
 ### Fixed
 - **A subscription is confirmed only where you subscribed.** A page can hold
-  two sign-up forms — the Newsletter section and the one in the footer — and
+  two signup forms — the Newsletter section and the one in the footer — and
   Shopify renders the reply in both. Subscribing from the footer also thanked
   the visitor at the top of the page, for a subscription they never made. The
   message now stays with the form that was sent, as the error already did.
@@ -448,7 +448,7 @@
   newsletter both post to `/contact` — and Shopify then renders the same error,
   and the same submitted values, inside each of them. Sending the newsletter
   with a bad address showed an error on the contact form too, copied the
-  address into its e-mail field and marked it invalid. Only the form you sent
+  address into its email field and marked it invalid. Only the form you sent
   now shows its error, keeps its values and takes the focus.
 - **The country and language button announces the code it shows.** The button
   in the header displays the current country code, but read out only
@@ -665,7 +665,7 @@
 - **Clear list on an empty wishlist.** The "Clear list" button stayed on
   screen, and in the keyboard order, once the wishlist was empty. Anything the
   theme hides is now always hidden, whatever its style.
-- **Removing a favourite on the wishlist page.** Unticking a heart on the
+- **Removing a favorite on the wishlist page.** Unticking a heart on the
   wishlist page dropped keyboard focus to the top of the page. Focus now moves
   to the next heart (or to the empty list message), and screen readers hear
   which product was removed.
@@ -773,12 +773,12 @@
 ## 1.8.2 - 2026-09-23
 
 ### Fixed
-- **"Buy it now" button readable in every colour scheme.** Shopify's dynamic
+- **"Buy it now" button readable in every color scheme.** Shopify's dynamic
   checkout button, when it shows as a plain button rather than a wallet (Shop
   Pay, PayPal...), was white on Shopify blue: 3.6:1, under the WCAG AA contrast
   threshold. It now looks like the theme's secondary button and follows your
-  colour scheme. The "More payment options" link gets the text colour and a
-  44px tap target. Branded wallets keep their own colours.
+  color scheme. The "More payment options" link gets the text color and a
+  44px tap target. Branded wallets keep their own colors.
 - **No dead link on a fresh install.** The home page template sent the hero's
   second button ("Our story") to a page that only exists on the demo store,
   which is a 404 on most stores. The template no longer sets that link, and the
@@ -809,7 +809,7 @@
   password, with Shop or with a social account, and reach their orders and
   profile in a panel that opens under the header, without leaving the page.
   Stores still on legacy customer accounts send them to the sign-in page, as
-  before. The panel follows the theme's colours, fonts and corner radius; its
+  before. The panel follows the theme's colors, fonts and corner radius; its
   links come from Header > Customer account > Account menu (default: Shopify's
   customer account menu, `customer-account-main-menu`). The Shopify Theme Store
   has required this component in theme headers since July 30, 2026. Without
@@ -856,7 +856,7 @@
   product is added twice in a row, and disappears after a few seconds.
 - **Cart errors are easier to spot.** An error message in the drawer now has a
   thicker border and heavier text, so it stands apart from a confirmation
-  without relying on colour, and stays readable on every colour scheme. It
+  without relying on color, and stays readable on every color scheme. It
   stays visible until the next cart action succeeds.
 - **Hero split heading.** Screen readers no longer run the heading's lines
   together into one word; each line is read with a space between them.
@@ -927,7 +927,7 @@
 
 Exotic screens: landscape phones, foldables, browser zoom to 400%, text-only
 zoom to 200%, tablets in both orientations, 21:9 and 4K. 173 viewport x page
-pairs measured, every finding put to three independent sceptics.
+pairs measured, every finding put to three independent skeptics.
 
 ### Fixed
 - **Checkout was unreachable in the cart drawer at 300-400% browser zoom.** The
@@ -942,10 +942,10 @@ pairs measured, every finding put to three independent sceptics.
   dialog to the heading. The body scrolls, the button stays put, focus no
   longer scrolls the box.
 - **Quick view was pinned to the top-left corner** instead of the middle of the
-  screen - the global margin reset beat the dialog's own centring. Obvious on a
+  screen - the global margin reset beat the dialog's own centering. Obvious on a
   21:9 display.
 - **The hero ran to 1.5 screens on a landscape phone**, title and buttons both
-  below the fold. Side by side, centred and tightened on short viewports: the
+  below the fold. Side by side, centered and tightened on short viewports: the
   call to action is on screen at 667x375, 740x360, 844x390 and 932x430.
 - **Trust badges and the wishlist header overflowed** the page at 175-200% text
   zoom. Both wrap now.
@@ -973,7 +973,7 @@ pairs measured, every finding put to three independent sceptics.
 
 ### Changed
 - **Menu.** Square dropdown panel with a lighter shadow, hover underline
-  instead of a grey fill block, two columns past six entries. Mobile drawer in
+  instead of a gray fill block, two columns past six entries. Mobile drawer in
   the heading typeface, 56 px per entry, hairlines between them.
 - **Small screens.** The hero image is capped at 48svh, so the buttons sit above
   the fold on a 390 x 844 phone (measured: button bottom at 832 px).
@@ -1073,7 +1073,7 @@ adversarially verified, every fix re-tested on a live store).
   switch, the predictive-search prices, and the customer order pages.
 - Submenu panels and quick-order labels could overflow the page horizontally;
   a very long word could overflow the image banner.
-- Gradient colour schemes now paint the page background and boxed surfaces;
+- Gradient color schemes now paint the page background and boxed surfaces;
   the button border-opacity setting works again.
 - Empty states: collections list without collections, order detail without
   addresses.
@@ -1096,7 +1096,7 @@ credited to the release they actually came from.
   the template back with a marker in it — the marker never reached the page,
   which used Shopify's own `shopify-policy__container`. Nothing changes for
   stores. For a legal page you want in your menu, a regular Page gives the same
-  centred reading column.
+  centered reading column.
 
 ## 1.4.0 — 2026-08-20
 
@@ -1121,7 +1121,7 @@ credited to the release they actually came from.
 First public release.
 
 ### Added
-- Colour schemes: five editable schemes, selectable per section.
+- Color schemes: five editable schemes, selectable per section.
 - 130 theme settings across 21 groups — typography, layout, animations,
   buttons, inputs, variant pills, product/collection/blog cards, content
   containers, media, popups, drawers, badges, brand information, search,
@@ -1147,8 +1147,8 @@ First public release.
 - Slideshow set to "adapt to first image" no longer exceeds the viewport width
   on phones.
 - Secondary text and control borders stay above WCAG AA contrast on every
-  shipped colour scheme.
-- Shadow colour follows the active colour scheme instead of the first one.
+  shipped color scheme.
+- Shadow color follows the active color scheme instead of the first one.
 - Price filter no longer multiplies values by 100 in comma-decimal currencies.
 - Cart drawer refreshes after a bulk add, and the "Added to cart" confirmation
   stays visible.

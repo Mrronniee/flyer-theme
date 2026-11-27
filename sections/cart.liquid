@@ -68,7 +68,13 @@
                 assign line_price = item.final_line_price | money
               endif
             -%}
-            <li class="fl-cart-page__item" data-line-key="{{ item.key }}">
+            <li
+              class="fl-cart-page__item{% if item.parent_relationship.parent %} fl-cart-page__item--nested{% endif %}"
+              data-line-key="{{ item.key }}"
+              {% if item.parent_relationship.parent %}
+                data-parent-key="{{ item.parent_relationship.parent.key }}"
+              {% endif %}
+            >
               <a class="fl-cart-page__thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
                 {%- if item.image -%}
                   {{
@@ -85,16 +91,40 @@
                   <span class="fl-cart-page__item-vendor">{{ item.product.vendor | escape }}</span>
                 {%- endif -%}
 
-                <a class="fl-cart-page__item-title" href="{{ item.url }}">{{ item_title }}</a>
+                <a class="fl-cart-page__item-title" href="{{ item.url }}">
+                  {%- if item.parent_relationship.parent -%}
+                    <span class="visually-hidden">
+                      {{- 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.product.title -}}
+                    </span>
+                    <span aria-hidden="true">{{ item_title }}</span>
+                  {%- else -%}
+                    {{ item_title }}
+                  {%- endif -%}
+                </a>
 
                 {%- unless item.product.has_only_default_variant -%}
                   <span class="fl-cart-page__item-options">
                     {%- for option in item.options_with_values -%}
-                      {{ option.name | escape }}{{ 'general.colon' | t }} {{ option.value | escape }}
+                      {{ 'general.label_value' | t: label: option.name, value: option.value }}
                       {%- unless forloop.last %} · {% endunless -%}
                     {%- endfor -%}
                   </span>
                 {%- endunless -%}
+
+                {%- comment -%} Bundle (Shopify Bundles, Cart Transform): what the line contains. {%- endcomment -%}
+                {%- if item.item_components.size > 0 -%}
+                  <ul class="fl-cart-page__components" role="list" aria-label="{{ 'cart.components_label' | t }}">
+                    {%- for component in item.item_components -%}
+                      <li>
+                        {%- if component.quantity > 1 -%}
+                          {{ 'cart.component_with_quantity' | t: title: component.title, quantity: component.quantity }}
+                        {%- else -%}
+                          {{ component.title | escape }}
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
 
                 {%- comment -%}
                   Line item properties (engraving, gift message… set by apps or
@@ -118,7 +148,7 @@
                       {%- assign property_first_char = property.first | slice: 0 -%}
                       {%- if property.last != blank and property_first_char != '_' -%}
                         <li>
-                          {{ property.first | escape }}{{ 'general.colon' | t }}
+                          {{ 'general.label_colon' | t: label: property.first }}
                           {% if property.last contains '/uploads/' -%}
                             <a href="{{ property.last | escape }}" rel="nofollow">
                               {{- property.last | split: '/' | last | escape -}}
@@ -156,14 +186,7 @@
                 </span>
 
                 {%- if item.unit_price_measurement -%}
-                  <span class="fl-cart-page__unit-measure">
-                    {{ unit_measure }}
-                    /
-                    {%- if item.unit_price_measurement.reference_value != 1 -%}
-                      {{ item.unit_price_measurement.reference_value }}
-                    {%- endif -%}
-                    {{ item.unit_price_measurement.reference_unit }}
-                  </span>
+                  {% render 'unit-price', price: unit_measure, measurement: item.unit_price_measurement, class: 'fl-cart-page__unit-measure' %}
                 {%- endif -%}
 
                 {%- if item.line_level_discount_allocations.size > 0 -%}
@@ -177,60 +200,13 @@
                         endif
                       -%}
                       <li class="fl-cart-page__discount">
-                        <span class="visually-hidden">{{ 'cart.discount' | t }}{{ 'general.colon' | t }} </span>
-                        {{- allocation.discount_application.title | escape }}
+                        <span class="visually-hidden">{{ 'cart.discount_named' | t: title: allocation.discount_application.title }}</span>
+                        <span aria-hidden="true">{{ allocation.discount_application.title | escape }}</span>
                         (−{{ allocation_amount }})
                       </li>
                     {%- endfor -%}
                   </ul>
                 {%- endif -%}
-              </div>
-
-              <div class="fl-cart-page__controls">
-                <div class="fl-cart-page__qty" data-qty-wrap>
-                  <button
-                    type="button"
-                    class="fl-cart-page__qty-btn"
-                    data-qty-minus
-                    aria-label="{{ 'products.product.decrease_quantity' | t: title: item_title }}"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
-                      <path d="M2.5 7h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
-                  </button>
-                  <label class="visually-hidden" for="FlCartQty-{{ section.id }}-{{ forloop.index }}">
-                    {{- 'cart.quantity' | t }} — {{ item_title -}}
-                  </label>
-                  <input
-                    id="FlCartQty-{{ section.id }}-{{ forloop.index }}"
-                    class="fl-cart-page__qty-input"
-                    type="number"
-                    inputmode="numeric"
-                    min="0"
-                    name="updates[]"
-                    value="{{ item.quantity }}"
-                    data-qty-input
-                  >
-                  <button
-                    type="button"
-                    class="fl-cart-page__qty-btn"
-                    data-qty-plus
-                    aria-label="{{ 'products.product.increase_quantity' | t: title: item_title }}"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
-                      <path d="M2.5 7h9M7 2.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <a
-                  class="fl-cart-page__remove"
-                  href="{{ item.url_to_remove }}"
-                  data-qty-remove
-                  aria-label="{{ 'cart.remove_title' | t: title: item_title }}"
-                >
-                  {{- 'cart.remove' | t -}}
-                </a>
               </div>
 
               <div class="fl-cart-page__line-price">
@@ -246,6 +222,74 @@
                 {%- else -%}
                   <span>{{ line_price }}</span>
                 {%- endif -%}
+              </div>
+
+              <div class="fl-cart-page__controls">
+                <div class="fl-cart-page__qty" data-qty-wrap>
+                  <button
+                    type="button"
+                    class="fl-cart-page__qty-btn"
+                    data-qty-minus
+                    {% unless item.instructions.can_update_quantity %}
+                      disabled
+                    {% endunless %}
+                    aria-label="{{ 'products.product.decrease_quantity' | t: title: item_title }}"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M2.5 7h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <label class="visually-hidden" for="FlCartQty-{{ section.id }}-{{ forloop.index }}">
+                    {{- 'cart.quantity' | t }} — {{ item_title -}}
+                  </label>
+                  <input
+                    id="FlCartQty-{{ section.id }}-{{ forloop.index }}"
+                    class="fl-cart-page__qty-input"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="{{ item.variant.quantity_rule.increment }}"
+                    data-min="{{ item.variant.quantity_rule.min }}"
+                    {% if item.variant.quantity_rule.max != nil %}
+                      max="{{ item.variant.quantity_rule.max }}"
+                    {% endif %}
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    aria-describedby="FlCartQtyRules-{{ section.id }}-{{ forloop.index }}"
+                    data-qty-input
+                    {% unless item.instructions.can_update_quantity %}
+                      disabled
+                    {% endunless %}
+                  >
+                  <button
+                    type="button"
+                    class="fl-cart-page__qty-btn"
+                    data-qty-plus
+                    {% unless item.instructions.can_update_quantity %}
+                      disabled
+                    {% endunless %}
+                    aria-label="{{ 'products.product.increase_quantity' | t: title: item_title }}"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M2.5 7h9M7 2.5v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                {%- if item.instructions.can_remove -%}
+                  <a
+                    class="fl-cart-page__remove"
+                    href="{{ item.url_to_remove }}"
+                    data-qty-remove
+                    aria-label="{{ 'cart.remove_title' | t: title: item_title }}"
+                  >
+                    {{- 'cart.remove' | t -}}
+                  </a>
+                {%- endif -%}
+                {%- liquid
+                  assign page_rules_id = 'FlCartQtyRules-' | append: section.id | append: '-' | append: forloop.index
+                -%}
+                {% render 'quantity-rules', variant: item.variant, id: page_rules_id %}
               </div>
             </li>
           {%- endfor -%}
@@ -266,6 +310,17 @@
       </div>
 
       <aside class="fl-cart-page__summary">
+        {%- liquid
+          if settings.currency_code_enabled
+            assign cart_subtotal = cart.items_subtotal_price | money_with_currency
+          else
+            assign cart_subtotal = cart.items_subtotal_price | money
+          endif
+        -%}
+        <div class="fl-cart-page__subtotal">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ cart_subtotal }}</span>
+        </div>
         {%- if cart.cart_level_discount_applications.size > 0 -%}
           <ul class="fl-cart-page__discount-rows" role="list">
             {%- for application in cart.cart_level_discount_applications -%}
@@ -278,8 +333,8 @@
               -%}
               <li class="fl-cart-page__discount-row">
                 <span>
-                  <span class="visually-hidden">{{ 'cart.discount' | t }}{{ 'general.colon' | t }} </span>
-                  {{- application.title | escape -}}
+                  <span class="visually-hidden">{{ 'cart.discount_named' | t: title: application.title }}</span>
+                  <span aria-hidden="true">{{ application.title | escape }}</span>
                 </span>
                 <span>−{{ discount_amount }}</span>
               </li>
@@ -287,18 +342,44 @@
           </ul>
         {%- endif -%}
 
-        <div class="fl-cart-page__subtotal">
-          <span>{{ 'cart.subtotal' | t }}</span>
-          <span>{{ cart_total }}</span>
-        </div>
-
-        <p class="fl-cart-page__taxes">
-          {%- if cart.taxes_included -%}
-            {{ 'cart.taxes_included_note' | t }}
-          {%- else -%}
-            {{ 'cart.taxes_note' | t }}
-          {%- endif -%}
-        </p>
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <div class="fl-cart-page__subtotal fl-cart-page__subtotal--total">
+            <span>{{ 'cart.total' | t }}</span>
+            <span>{{ cart_total }}</span>
+          </div>
+        {%- endif -%}
+        {%- if cart.checkout_charge_amount != cart.total_price -%}
+          {%- liquid
+            assign due_later_amount = cart.total_price | minus: cart.checkout_charge_amount
+            if settings.currency_code_enabled
+              assign due_today = cart.checkout_charge_amount | money_with_currency
+              assign due_later = due_later_amount | money_with_currency
+            else
+              assign due_today = cart.checkout_charge_amount | money
+              assign due_later = due_later_amount | money
+            endif
+          -%}
+          <div class="fl-cart-page__subtotal fl-cart-page__subtotal--due">
+            <span>{{ 'cart.due_today' | t }}</span>
+            <span>{{ due_today }}</span>
+          </div>
+          <div class="fl-cart-page__subtotal fl-cart-page__subtotal--due">
+            <span>{{ 'cart.due_later' | t }}</span>
+            <span>{{ due_later }}</span>
+          </div>
+        {%- endif -%}
+        {%- liquid
+          assign shipping_policy_url = ''
+          if shop.shipping_policy.body != blank
+            assign shipping_policy_url = shop.shipping_policy.url
+          endif
+        -%}
+        {% render 'tax-note',
+          taxes_included: cart.taxes_included,
+          duties_included: cart.duties_included,
+          shipping_policy_url: shipping_policy_url,
+          class: 'fl-cart-page__taxes'
+        %}
 
         <button type="submit" name="update" class="fl-btn fl-btn--secondary fl-cart-page__update">
           {{ 'cart.update' | t }}
@@ -330,6 +411,7 @@
   {%- endif -%}
   </div>
   <p class="visually-hidden" role="status" aria-live="polite" data-cart-page-live></p>
+  <p class="visually-hidden" role="alert" data-cart-page-alert></p>
 </fl-cart-page>
 
 {% stylesheet %}
@@ -373,6 +455,18 @@
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--color-line);
+  }
+
+  .fl-cart-page__item.fl-cart-page__item--nested {
+    padding-inline-start: 24px;
+  }
+
+  .fl-cart-page__components {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125em;
+    color: var(--color-muted);
   }
 
   .fl-cart-page__item {
@@ -423,8 +517,10 @@
     text-decoration: none;
   }
 
-  .fl-cart-page__item-title:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .fl-cart-page__item-title:hover {
+      text-decoration: underline;
+    }
   }
 
   .fl-cart-page__item-options,
@@ -503,8 +599,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-cart-page__qty-btn:hover {
-    color: var(--color-muted);
+  @media (hover: hover) {
+    .fl-cart-page__qty-btn:hover {
+      color: var(--color-muted);
+    }
   }
 
   .js .fl-cart-page:not(.is-static) .fl-cart-page__qty-btn {
@@ -544,8 +642,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-cart-page__remove:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-cart-page__remove:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-cart-page__line-price {
@@ -628,8 +728,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-cart-page__continue:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-cart-page__continue:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-cart-page__status {
@@ -676,8 +778,9 @@
     }
 
     .fl-cart-page__item {
+      /* Same order as the markup (and the keyboard): price, then its controls. */
       grid-template-columns: 96px minmax(0, 1fr) auto auto;
-      grid-template-areas: 'thumb info controls price';
+      grid-template-areas: 'thumb info price controls';
       gap: 24px;
       align-items: center;
     }
@@ -784,7 +887,18 @@
       if (!input || !key) return;
       let value = parseInt(input.value, 10);
       if (Number.isNaN(value)) value = 0;
-      value = button.hasAttribute('data-qty-minus') ? Math.max(0, value - 1) : value + 1;
+      // The variant's quantity rule: steps of its increment, nothing between 0
+      // and its minimum, nothing over its maximum.
+      const step = parseInt(input.getAttribute('step'), 10) || 1;
+      const min = parseInt(input.getAttribute('data-min'), 10) || 1;
+      const max = parseInt(input.getAttribute('max'), 10);
+      if (button.hasAttribute('data-qty-minus')) {
+        value -= step;
+        if (value < min) value = 0;
+      } else {
+        value = Math.max(value + step, min);
+        if (!Number.isNaN(max)) value = Math.min(value, max);
+      }
       input.value = value;
       this.queue(key, value, false);
     }
@@ -972,8 +1086,9 @@
     // in the same tick, so the reason is said aloud as it appears, even when
     // the same message is shown twice in a row.
     showError(message, key) {
+      // An error is read at once (role="alert"), not after the rest.
       const status = this.querySelector('[data-cart-page-status]');
-      const live = this.querySelector('[data-cart-page-live]');
+      const live = this.querySelector('[data-cart-page-alert]');
       if (live) live.textContent = '';
       if (status) status.textContent = '';
       if (!message) return;

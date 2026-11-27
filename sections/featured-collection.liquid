@@ -103,11 +103,11 @@
             everything after the first row.
           {%- endcomment -%}
           {%- comment -%}
-            A phone shows two cards per row: only those two are fetched at
-            high priority; the 3rd and 4th (first row on desktop, below the
-            first screen on a phone) stay eager without stealing priority.
+            Only the first card is fetched at high priority (one image per
+            page may have it); the rest of the first row stays eager without
+            stealing priority.
           {%- endcomment -%}
-          {%- if section.index == 1 and forloop.index <= 2 -%}
+          {%- if section.index == 1 and forloop.first -%}
             {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager', priority: true %}
           {%- elsif section.index == 1 and forloop.index <= 4 -%}
             {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager' %}
@@ -173,8 +173,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-featured__viewall:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-featured__viewall:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-featured__ph {

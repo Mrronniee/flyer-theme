@@ -93,7 +93,7 @@
             <select
               id="FlDisclosuresLanguage-{{ section.id }}"
               class="fl-select fl-disclosures__select"
-              name="locale_code"
+              name="language_code"
             >
               {%- for language in localization.available_languages -%}
                 <option
@@ -103,7 +103,7 @@
                     selected
                   {% endif %}
                 >
-                  {{ language.endonym_name | capitalize }}
+                  {{ language.endonym_name }}
                 </option>
               {%- endfor -%}
             </select>

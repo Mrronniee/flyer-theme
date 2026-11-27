@@ -1,0 +1,23 @@
+{% doc %}
+  Unit price (EU price indication): the visible "12,50 €/kg" and, for screen
+  readers, "Unit price: 12,50 € per kg". The separator comes from the
+  locale, so each language writes it its own way.
+
+  @param {string} price - the unit price, already formatted with money
+  @param {object} measurement - unit_price_measurement of the variant or line
+  @param {string} [class] - class of the wrapper
+
+  @example
+  {% render 'unit-price', price: unit_amount, measurement: variant.unit_price_measurement, class: 'fl-price__unit' %}
+{% enddoc %}
+
+{%- liquid
+  assign unit_ref = measurement.reference_unit
+  if measurement.reference_value != 1
+    assign unit_ref = measurement.reference_value | append: measurement.reference_unit
+  endif
+-%}
+<span class="{{ class }}">
+  <span class="visually-hidden">{{ 'products.product.unit_price_label_html' | t: price: price, unit: unit_ref }}</span>
+  <span aria-hidden="true">{{ 'products.product.unit_price_value_html' | t: price: price, unit: unit_ref }}</span>
+</span>

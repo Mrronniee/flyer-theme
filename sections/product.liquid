@@ -45,8 +45,8 @@
   data-text-added="{{ 'products.product.added_to_cart' | t }}"
   data-text-soldout="{{ 'products.product.sold_out' | t }}"
   data-text-unavailable="{{ 'products.product.unavailable' | t }}"
-  data-text-regular="{{ 'products.card.regular_price' | t }}"
-  data-text-sale="{{ 'products.card.sale_price' | t }}"
+  data-text-pickup-error="{{ 'products.product.pickup.error' | t }}"
+  data-text-refresh="{{ 'general.refresh' | t }}"
   data-section-id="{{ section.id }}"
 >
   <div class="fl-product__grid">
@@ -143,8 +143,8 @@
             <div class="fl-product__block" {{ block.shopify_attributes }}>
               {%- if block.settings.show_vendor and product.vendor != blank -%}
                 <p class="fl-product__vendor">
-                  <span class="visually-hidden">{{ 'products.product.vendor' | t }}{{ 'general.colon' | t }} </span>
-                  {{- product.vendor | escape -}}
+                  <span class="visually-hidden">{{ 'products.product.vendor_named' | t: vendor: product.vendor }}</span>
+                  <span aria-hidden="true">{{ product.vendor | escape }}</span>
                 </p>
               {%- endif -%}
               {%- if settings.wishlist_enabled -%}
@@ -162,19 +162,28 @@
               <div class="fl-product__price" data-price aria-live="polite">
                 {% render 'price', product: product, variant: current_variant, show_from: false %}
               </div>
-              {%- if cart.taxes_included -%}
-                <p class="fl-product__tax">{{ 'products.product.taxes_included' | t }}</p>
-              {%- endif -%}
+              {%- liquid
+                assign shipping_policy_url = ''
+                if shop.shipping_policy.body != blank
+                  assign shipping_policy_url = shop.shipping_policy.url
+                endif
+              -%}
+              {% render 'tax-note',
+                taxes_included: cart.taxes_included,
+                duties_included: cart.duties_included,
+                shipping_policy_url: shipping_policy_url,
+                class: 'fl-product__tax'
+              %}
             </div>
 
           {%- when 'variant_picker' -%}
             {%- unless product.has_only_default_variant -%}
-              <div class="fl-product__block" {{ block.shopify_attributes }}>
+              <div class="fl-product__block" data-variant-picker {{ block.shopify_attributes }}>
                 {%- for option in product.options_with_values -%}
                   {%- assign option_loop_index = forloop.index -%}
                   <fieldset class="fl-product__option" data-option-fieldset>
                     <legend class="fl-product__legend">
-                      {{ option.name | escape }}{{ 'general.colon' | t }}
+                      {{ 'general.label_colon' | t: label: option.name }}
                       <span class="fl-product__legend-value" data-option-value>{{ option.selected_value | escape }}</span>
                     </legend>
                     <div class="fl-product__values">
@@ -186,13 +195,28 @@
                           class="visually-hidden fl-product__radio"
                           name="Option-{{ section.id }}-{{ option_loop_index }}"
                           value="{{ value | escape }}"
-                          {% if option.selected_value == value %}
+                          data-option-value-id="{{ value.id }}"
+                          {% if value.selected %}
                             checked
                           {% endif %}
                         >
-                        <label class="fl-product__value" for="{{ input_id }}">
+                        {%- comment -%}
+                          Availability comes from the server (product_option_value),
+                          rendered again through the Section Rendering API on
+                          every change: no list of every variant in the page.
+                        {%- endcomment -%}
+                        <label
+                          class="fl-product__value{% unless value.exists %} is-unavailable{% else %}{% unless value.available %} is-soldout{% endunless %}{% endunless %}"
+                          for="{{ input_id }}"
+                        >
                           {{ value | escape }}
-                          <span class="visually-hidden" data-value-status></span>
+                          {%- unless value.exists -%}
+                            <span class="visually-hidden">{{ 'products.product.unavailable' | t }}</span>
+                          {%- else -%}
+                            {%- unless value.available -%}
+                              <span class="visually-hidden">{{ 'products.product.sold_out' | t }}</span>
+                            {%- endunless -%}
+                          {%- endunless -%}
                         </label>
                       {%- endfor -%}
                     </div>
@@ -259,8 +283,13 @@
                   id="Quantity-{{ section.id }}"
                   class="fl-qty__input"
                   name="quantity"
-                  value="1"
-                  min="1"
+                  value="{{ current_variant.quantity_rule.min }}"
+                  min="{{ current_variant.quantity_rule.min }}"
+                  step="{{ current_variant.quantity_rule.increment }}"
+                  {% if current_variant.quantity_rule.max != nil %}
+                    max="{{ current_variant.quantity_rule.max }}"
+                  {% endif %}
+                  aria-describedby="QuantityRules-{{ section.id }}"
                   inputmode="numeric"
                   autocomplete="off"
                   form="{{ product_form_id }}"
@@ -275,6 +304,8 @@
                   +
                 </button>
               </div>
+              {%- assign quantity_rules_id = 'QuantityRules-' | append: section.id -%}
+              {% render 'quantity-rules', variant: current_variant, id: quantity_rules_id %}
             </div>
 
           {%- when 'buy_buttons' -%}
@@ -291,89 +322,14 @@
                   name="id"
                   value="{{ current_variant.id }}"
                   data-variant-input
+                  data-featured-media="{{ current_variant.featured_media.id }}"
                   {% if has_noscript_variant_select %}disabled{% endif %}
                 >
 
+                {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+
                 {%- if product.gift_card? -%}
-                  {%- comment -%}
-                    Gift card product: Shopify mails the card to the recipient
-                    when the line carries these properties, the checkbox
-                    (__shopify_send_gift_card_to_recipient) being the switch.
-                    Everything is optional, so a buyer who keeps the card for
-                    themselves submits as before, and it all works without
-                    JavaScript: the fields belong to the product form.
-                  {%- endcomment -%}
-                  {%- assign gift_prefix = product_form_id | append: '-gift' -%}
-                  <div class="fl-product__gift">
-                    <div class="fl-product__gift-switch">
-                      <input
-                        type="checkbox"
-                        id="{{ gift_prefix }}-send"
-                        name="properties[__shopify_send_gift_card_to_recipient]"
-                        value="on"
-                      >
-                      <label for="{{ gift_prefix }}-send">
-                        {{- 'products.product.gift_card.send_to_recipient' | t -}}
-                      </label>
-                    </div>
-
-                    <div class="fl-field">
-                      <label class="fl-label" for="{{ gift_prefix }}-email">
-                        {{- 'products.product.gift_card.recipient_email' | t -}}
-                      </label>
-                      <input
-                        type="email"
-                        id="{{ gift_prefix }}-email"
-                        class="fl-input"
-                        name="properties[Recipient email]"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        autocorrect="off"
-                      >
-                    </div>
-
-                    <div class="fl-field">
-                      <label class="fl-label" for="{{ gift_prefix }}-name">
-                        {{- 'products.product.gift_card.recipient_name' | t -}}
-                      </label>
-                      <input
-                        type="text"
-                        id="{{ gift_prefix }}-name"
-                        class="fl-input"
-                        name="properties[Recipient name]"
-                        autocomplete="off"
-                      >
-                    </div>
-
-                    <div class="fl-field">
-                      <label class="fl-label" for="{{ gift_prefix }}-message">
-                        {{- 'products.product.gift_card.message' | t -}}
-                      </label>
-                      <textarea
-                        id="{{ gift_prefix }}-message"
-                        class="fl-textarea"
-                        name="properties[Message]"
-                        rows="3"
-                        maxlength="200"
-                        aria-describedby="{{ gift_prefix }}-message-help"
-                      ></textarea>
-                      <span class="fl-product__gift-help" id="{{ gift_prefix }}-message-help">
-                        {{- 'products.product.gift_card.message_limit' | t -}}
-                      </span>
-                    </div>
-
-                    <div class="fl-field">
-                      <label class="fl-label" for="{{ gift_prefix }}-send-on">
-                        {{- 'products.product.gift_card.send_on' | t -}}
-                      </label>
-                      <input
-                        type="date"
-                        id="{{ gift_prefix }}-send-on"
-                        class="fl-input"
-                        name="properties[Send on]"
-                      >
-                    </div>
-                  </div>
+                  {% render 'gift-card-recipient', id_prefix: product_form_id %}
                 {%- endif -%}
 
                 <button
@@ -386,7 +342,9 @@
                   {% endunless %}
                 >
                   <span data-add-label>
-                    {%- if current_variant.available -%}
+                    {%- if current_variant == blank -%}
+                      {{ 'products.product.unavailable' | t }}
+                    {%- elsif current_variant.available -%}
                       {{ 'products.product.add_to_cart' | t }}
                     {%- else -%}
                       {{ 'products.product.sold_out' | t }}
@@ -395,7 +353,7 @@
                 </button>
                 <span class="visually-hidden" role="status" data-add-status></span>
                 {%- if block.settings.show_dynamic_checkout -%}
-                  {{ form | payment_button }}
+                  {%- unless product.gift_card? -%}{{ form | payment_button }}{%- endunless -%}
                   {{ form | payment_terms }}
                 {%- endif -%}
               {% endform %}
@@ -460,41 +418,6 @@
     </div>
   </div>
 
-  <script type="application/json" data-variants-json>
-    {{ product.variants | json }}
-  </script>
-  {%- comment -%}
-    Pre-rendered amounts injected by <fl-product> on variant change. They must
-    use the SAME format as snippets/price.liquid, otherwise the currency code
-    vanished as soon as a variant was picked. Liquid has no dynamic filter name,
-    so the format is resolved per variant up front.
-  {%- endcomment -%}
-  <script type="application/json" data-money-json>
-    {
-      {%- for v in product.variants -%}
-        {%- liquid
-          if settings.currency_code_enabled
-            assign v_amount = v.price | money_with_currency
-            assign v_compare_amount = v.compare_at_price | money_with_currency
-            assign v_unit_amount = v.unit_price | money_with_currency
-          else
-            assign v_amount = v.price | money
-            assign v_compare_amount = v.compare_at_price | money
-            assign v_unit_amount = v.unit_price | money
-          endif
-        -%}
-        "{{ v.id }}": {
-          "price": {{ v_amount | json }},
-          "compare": {% if v.compare_at_price > v.price %}{{ v_compare_amount | json }}{% else %}null{% endif %},
-          "available": {{ v.available | json }},
-          "unit": {% if v.unit_price_measurement %}{{ v_unit_amount | json }}{% else %}null{% endif %},
-          "unitRef": {% if v.unit_price_measurement %}{{ v.unit_price_measurement.reference_value | json }}{% else %}null{% endif %},
-          "unitUnit": {% if v.unit_price_measurement %}{{ v.unit_price_measurement.reference_unit | json }}{% else %}null{% endif %}
-        }
-        {%- unless forloop.last -%},{%- endunless -%}
-      {%- endfor -%}
-    }
-  </script>
 </fl-product>
 
 {% stylesheet %}
@@ -549,8 +472,10 @@
     transition: border-color 0.15s ease;
   }
 
-  .fl-gallery__thumb:hover {
-    border-color: var(--color-muted);
+  @media (hover: hover) {
+    .fl-gallery__thumb:hover {
+      border-color: var(--color-muted);
+    }
   }
 
   /* 2px ring, not only a darker border: the media in view does not rest on
@@ -644,8 +569,10 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
-  .fl-product__value:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-product__value:hover {
+      border-color: var(--color-ink);
+    }
   }
 
   .fl-product__value.is-soldout {
@@ -702,8 +629,10 @@
     transition: background 0.15s ease;
   }
 
-  .fl-qty__btn:hover {
-    background: var(--color-surface);
+  @media (hover: hover) {
+    .fl-qty__btn:hover {
+      background: var(--color-surface);
+    }
   }
 
   .fl-product__gift {
@@ -882,23 +811,17 @@
           this.addStatus = this.querySelector('[data-add-status]');
           this.priceTarget = this.querySelector('[data-price]');
 
-          this.variants = [];
-          this.money = {};
-          try {
-            const variantsEl = this.querySelector('[data-variants-json]');
-            const moneyEl = this.querySelector('[data-money-json]');
-            if (variantsEl) this.variants = JSON.parse(variantsEl.textContent);
-            if (moneyEl) this.money = JSON.parse(moneyEl.textContent);
-          } catch (error) {
-            this.variants = [];
-            this.money = {};
+          // Variant changes are rendered by the server: the picked option
+          // values go to the Section Rendering API (option_values), which
+          // answers with the price, the availability of every value, the
+          // button, the quantity rule and the pickup line of that variant.
+          this.picker = this.querySelector('[data-variant-picker]');
+          if (this.picker) {
+            this.picker.addEventListener('change', (event) => this.onOptionChange(event));
           }
-
-          this.fieldsets = Array.from(this.querySelectorAll('[data-option-fieldset]'));
-          this.fieldsets.forEach((fieldset) => {
-            fieldset.addEventListener('change', () => this.onOptionChange());
+          this.addEventListener('click', (event) => {
+            if (event.target.closest('[data-pickup-retry]')) this.renderVariant(this.lastFocusId);
           });
-          if (this.fieldsets.length) this.refreshCombos();
 
           this.initGallery();
           this.initQuantity();
@@ -953,9 +876,11 @@
             const src = frame.src || '';
             if (!frame.contentWindow) return;
             if (src.includes('youtube')) {
-              frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+              // The exact origin of the player, never '*': no other page loaded in
+              // the frame can receive the command.
+              frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', new URL(src).origin);
             } else if (src.includes('vimeo')) {
-              frame.contentWindow.postMessage('{"method":"pause"}', '*');
+              frame.contentWindow.postMessage('{"method":"pause"}', new URL(src).origin);
             }
           });
           item.querySelectorAll('model-viewer').forEach((model) => {
@@ -967,17 +892,31 @@
         initQuantity() {
           const input = this.querySelector('[data-qty-input]');
           if (!input) return;
-          const clamp = (n) => (Number.isNaN(n) ? 1 : Math.max(1, n));
+          // The variant's quantity rule (min, increment, max) is written on the
+          // field: the buttons step by the increment and stay inside the rule.
+          const read = (name, fallback) => {
+            const value = parseInt(input.getAttribute(name), 10);
+            return Number.isNaN(value) ? fallback : value;
+          };
+          const clamp = (n) => {
+            const min = read('min', 1);
+            const step = read('step', 1) || 1;
+            const max = read('max', Infinity);
+            if (Number.isNaN(n)) return min;
+            const bounded = Math.min(max, Math.max(min, n));
+            const snapped = min + Math.round((bounded - min) / step) * step;
+            return Math.min(max, snapped);
+          };
           const minus = this.querySelector('[data-qty-minus]');
           const plus = this.querySelector('[data-qty-plus]');
           if (minus) {
             minus.addEventListener('click', () => {
-              input.value = clamp(parseInt(input.value, 10) - 1);
+              input.value = clamp(parseInt(input.value, 10) - read('step', 1));
             });
           }
           if (plus) {
             plus.addEventListener('click', () => {
-              input.value = clamp(parseInt(input.value, 10) + 1);
+              input.value = clamp(parseInt(input.value, 10) + read('step', 1));
             });
           }
           input.addEventListener('change', () => {
@@ -985,139 +924,123 @@
           });
         }
 
-        /* --- Variants --- */
-        selectedOptions() {
-          return this.fieldsets.map((fieldset) => {
-            const checked = fieldset.querySelector('input:checked');
-            return checked ? checked.value : null;
-          });
+        /* --- Variants (Section Rendering API, option_values) --- */
+        selectedValueIds() {
+          if (!this.picker) return [];
+          return Array.from(this.picker.querySelectorAll('[data-option-fieldset]'))
+            .map((fieldset) => {
+              const checked = fieldset.querySelector('input:checked');
+              return checked ? checked.dataset.optionValueId : null;
+            })
+            .filter(Boolean);
         }
 
-        currentVariant() {
-          if (!this.variants.length) return null;
-          if (!this.fieldsets.length) {
-            const id = this.variantInput ? this.variantInput.value : null;
-            return this.variants.find((v) => String(v.id) === String(id)) || null;
-          }
-          const selected = this.selectedOptions();
-          return this.variants.find((v) => v.options.every((value, i) => value === selected[i])) || null;
+        onOptionChange(event) {
+          const target = event && event.target;
+          if (!target || !target.matches('input[type="radio"]')) return;
+          const legendValue = target.closest('[data-option-fieldset]')
+            ? target.closest('[data-option-fieldset]').querySelector('[data-option-value]')
+            : null;
+          if (legendValue) legendValue.textContent = target.value;
+          this.lastFocusId = target.id;
+          this.renderVariant(target.id);
         }
 
-        onOptionChange() {
-          const variant = this.currentVariant();
-          this.refreshCombos();
-          this.updatePrice(variant);
-          this.updateButton(variant);
-          if (!variant) return;
-          if (this.variantInput) this.variantInput.value = variant.id;
-          if (variant.featured_media && variant.featured_media.id) this.showMedia(variant.featured_media.id);
-          this.updatePickup(variant);
-          if (window.history && window.history.replaceState) {
-            const url = new URL(window.location.href);
-            url.searchParams.set('variant', variant.id);
-            window.history.replaceState({}, '', url.toString());
-          }
-        }
-
-        refreshCombos() {
-          const selected = this.selectedOptions();
-          this.fieldsets.forEach((fieldset, i) => {
-            const checked = fieldset.querySelector('input:checked');
-            const legendValue = fieldset.querySelector('[data-option-value]');
-            if (legendValue && checked) legendValue.textContent = checked.value;
-            fieldset.querySelectorAll('input[type="radio"]').forEach((radio) => {
-              const hypothetical = selected.slice();
-              hypothetical[i] = radio.value;
-              const matches = this.variants.filter((v) => v.options.every((value, j) => value === hypothetical[j]));
-              const label = radio.nextElementSibling;
-              if (!label) return;
-              const status = label.querySelector('[data-value-status]');
-              label.classList.remove('is-soldout', 'is-unavailable');
-              if (status) status.textContent = '';
-              if (!matches.length) {
-                label.classList.add('is-unavailable');
-                if (status) status.textContent = ', ' + this.dataset.textUnavailable;
-              } else if (!matches.some((v) => v.available)) {
-                label.classList.add('is-soldout');
-                if (status) status.textContent = ', ' + this.dataset.textSoldout;
-              }
-            });
-          });
-        }
-
-        updatePrice(variant) {
-          if (!this.priceTarget || !variant) return;
-          const money = this.money[String(variant.id)];
-          if (!money) return;
-          const classes =
-            'fl-price' +
-            (money.compare ? ' fl-price--sale' : '') +
-            (money.available === false ? ' fl-price--soldout' : '');
-          let html = '<span class="' + classes + '">';
-          if (money.available === false) {
-            html += '<span class="visually-hidden">' + this.dataset.textSoldout + '</span>';
-          }
-          // Same hidden label as snippets/price.liquid, so a sale price is
-          // still announced as such after a variant change.
-          if (money.compare) {
-            html += '<span class="visually-hidden">' + this.dataset.textSale + '</span>';
-          }
-          html += '<span class="fl-price__current">' + money.price + '</span>';
-          if (money.compare) {
-            html +=
-              '<s class="fl-price__compare"><span class="visually-hidden">' +
-              this.dataset.textRegular +
-              '</span>' +
-              money.compare +
-              '</s>';
-          }
-          // Keep the unit price in sync; it used to be wiped on the first change.
-          if (money.unit) {
-            const ref = money.unitRef && money.unitRef !== 1 ? money.unitRef + ' ' : '';
-            html += '<span class="fl-price__unit">' + money.unit + ' / ' + ref + money.unitUnit + '</span>';
-          }
-          html += '</span>';
-          this.priceTarget.innerHTML = html;
-        }
-
-        /* --- In-store pickup of the selected variant --- */
-        async updatePickup(variant) {
-          const target = this.querySelector('[data-pickup]');
-          if (!target || !this.dataset.sectionId) return;
-          if (this._pickupController) this._pickupController.abort();
-          this._pickupController = new AbortController();
+        async renderVariant(focusId) {
+          if (!this.dataset.sectionId) return;
+          if (this._variantController) this._variantController.abort();
+          this._variantController = new AbortController();
           const url = new URL(window.location.pathname, window.location.origin);
-          url.searchParams.set('variant', variant.id);
+          url.searchParams.set('option_values', this.selectedValueIds().join(','));
           url.searchParams.set('section_id', this.dataset.sectionId);
           try {
-            const response = await fetch(url.toString(), { signal: this._pickupController.signal });
+            const response = await fetch(url.toString(), { signal: this._variantController.signal });
             if (!response.ok) throw new Error('HTTP ' + response.status);
-            const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-            const fresh = html.querySelector('[data-pickup]');
-            target.innerHTML = fresh ? fresh.innerHTML : '';
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            this.applyVariant(doc, focusId);
           } catch (error) {
             if (error && error.name === 'AbortError') return;
-            // Read-only information: a stale line for another variant would
-            // mislead, so it is removed rather than left in place.
-            target.innerHTML = '';
+            this.showPickupError();
           }
         }
 
-        updateButton(variant) {
+        swapInner(doc, selector) {
+          const current = this.querySelector(selector);
+          const fresh = doc.querySelector(selector);
+          if (current && fresh) current.innerHTML = fresh.innerHTML;
+        }
+
+        applyVariant(doc, focusId) {
+          this.swapInner(doc, '[data-price]');
+          this.swapInner(doc, '[data-pickup]');
+          this.swapInner(doc, '[data-variant-picker]');
+          if (focusId) {
+            const again = document.getElementById(focusId);
+            if (again) again.focus();
+          }
+
+          const freshInput = doc.querySelector('[data-variant-input]');
+          if (freshInput && this.variantInput) {
+            const changed = this.variantInput.value !== freshInput.value;
+            this.variantInput.value = freshInput.value;
+            this.variantInput.dataset.featuredMedia = freshInput.dataset.featuredMedia || '';
+            // Shop Pay Installments (payment_terms) listens to this field.
+            if (changed) this.variantInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+
+          const freshButton = doc.querySelector('[data-add-button]');
+          const freshLabel = doc.querySelector('[data-add-label]');
+          if (this.addButton && freshButton) this.addButton.disabled = freshButton.disabled;
+          if (this.addLabel && freshLabel) this.addLabel.textContent = freshLabel.textContent.trim();
+          if (this.addStatus) this.addStatus.textContent = '';
+
+          const qty = this.querySelector('[data-qty-input]');
+          const freshQty = doc.querySelector('[data-qty-input]');
+          if (qty && freshQty) {
+            ['min', 'step', 'max'].forEach((name) => {
+              if (freshQty.hasAttribute(name)) qty.setAttribute(name, freshQty.getAttribute(name));
+              else qty.removeAttribute(name);
+            });
+            const min = parseInt(qty.getAttribute('min'), 10) || 1;
+            if ((parseInt(qty.value, 10) || 0) < min) qty.value = min;
+          }
+          const rules = qty ? document.getElementById(qty.getAttribute('aria-describedby')) : null;
+          const freshRules = rules ? doc.getElementById(rules.id) : null;
+          if (rules && freshRules) rules.replaceWith(freshRules);
+
+          const media = this.variantInput ? this.variantInput.dataset.featuredMedia : '';
+          if (media) this.showMedia(media);
+
+          if (this.variantInput && this.variantInput.value && window.history && window.history.replaceState) {
+            const page = new URL(window.location.href);
+            page.searchParams.set('variant', this.variantInput.value);
+            window.history.replaceState({}, '', page.toString());
+          }
+        }
+
+        // The pickup line could not be reloaded: say so, with a way to retry,
+        // rather than leaving the line of another variant or an empty block.
+        showPickupError() {
+          const target = this.querySelector('[data-pickup]');
+          if (!target) return;
+          target.innerHTML = '';
+          const message = document.createElement('p');
+          message.className = 'fl-pickup__error';
+          message.setAttribute('role', 'alert');
+          message.textContent = this.dataset.textPickupError || '';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'fl-btn fl-btn--secondary fl-pickup__retry';
+          retry.setAttribute('data-pickup-retry', '');
+          retry.textContent = this.dataset.textRefresh || '';
+          target.append(message, retry);
+        }
+
+        // Label of the button for the variant the server last rendered.
+        restoreButton() {
           if (!this.addButton || !this.addLabel) return;
           if (this.addStatus) this.addStatus.textContent = '';
-          if (!variant) {
-            if (!this.variants.length) return;
-            this.addButton.setAttribute('disabled', '');
-            this.addLabel.textContent = this.dataset.textUnavailable;
-            return;
-          }
-          if (!variant.available) {
-            this.addButton.setAttribute('disabled', '');
-            this.addLabel.textContent = this.dataset.textSoldout;
-            return;
-          }
-          this.addButton.removeAttribute('disabled');
+          if (this.addButton.disabled) return;
           this.addLabel.textContent = this.dataset.textAdd;
         }
 
@@ -1131,12 +1054,12 @@
             // A refused add also re-reads the cart: the drawer shows why, so
             // the button goes back to its label instead of saying "Added".
             if (event && event.detail && event.detail.failed) {
-              this.updateButton(this.currentVariant());
+              this.restoreButton();
               return;
             }
             if (this.addLabel) this.addLabel.textContent = this.dataset.textAdded;
             if (this.addStatus) this.addStatus.textContent = this.dataset.textAdded;
-            this._revertTimer = window.setTimeout(() => this.updateButton(this.currentVariant()), 2000);
+            this._revertTimer = window.setTimeout(() => this.restoreButton(), 2000);
           };
           document.addEventListener('fl:cart:change', this._onCartChange);
           this.form.addEventListener('submit', () => {
@@ -1146,7 +1069,7 @@
             window.clearTimeout(this._revertTimer);
             this._revertTimer = window.setTimeout(() => {
               this._adding = false;
-              this.updateButton(this.currentVariant());
+              this.restoreButton();
             }, 8000);
           });
         }

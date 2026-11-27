@@ -12,9 +12,44 @@
     class="fl-announce full-width color-{{ section.settings.color_scheme }}"
     role="region"
     aria-label="{{ 'general.announcement.label' | t }}"
+    {% if msg_count > 1 %}
+      aria-roledescription="{{ 'accessibility.carousel_role' | t }}"
+    {% endif %}
     data-interval="{{ section.settings.rotate_interval }}"
+    {% if section.settings.autoplay %}
+      data-autoplay="true"
+    {% endif %}
   >
     <div class="fl-announce__inner">
+      {%- if msg_count > 1 and section.settings.autoplay -%}
+        {%- comment -%} The rotation button comes first in the tab order, before the slides. {%- endcomment -%}
+        <button
+          type="button"
+          class="fl-announce__toggle"
+          data-toggle
+          aria-controls="Announcements-{{ section.id }}"
+          aria-label="{{ 'accessibility.pause_slideshow' | t }}"
+          data-label-pause="{{ 'accessibility.pause_slideshow' | t }}"
+          data-label-play="{{ 'accessibility.play_slideshow' | t }}"
+        >
+          <svg
+            class="fl-announce__icon fl-announce__icon--pause"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
+          </svg>
+          <svg
+            class="fl-announce__icon fl-announce__icon--play"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M8 5.5 18 12 8 18.5z" fill="currentColor"/>
+          </svg>
+        </button>
+      {%- endif -%}
       {%- if msg_count > 1 -%}
         <button
           type="button"
@@ -65,32 +100,6 @@
           {{ 'accessibility.next' | t }}
         </button>
 
-        <button
-          type="button"
-          class="fl-announce__toggle"
-          data-toggle
-          aria-controls="Announcements-{{ section.id }}"
-          aria-label="{{ 'accessibility.pause_slideshow' | t }}"
-          data-label-pause="{{ 'accessibility.pause_slideshow' | t }}"
-          data-label-play="{{ 'accessibility.play_slideshow' | t }}"
-        >
-          <svg
-            class="fl-announce__icon fl-announce__icon--pause"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>
-          </svg>
-          <svg
-            class="fl-announce__icon fl-announce__icon--play"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M8 5.5 18 12 8 18.5z" fill="currentColor"/>
-          </svg>
-        </button>
       {%- endif -%}
     </div>
   </fl-announcement-bar>
@@ -148,9 +157,11 @@
     text-decoration: none;
   }
 
-  .fl-announce__msg--link:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    .fl-announce__msg--link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 
   /* Prev/next: visually hidden until keyboard focus reveals them */
@@ -266,6 +277,10 @@
           const seconds = parseInt(this.dataset.interval, 10);
           if (seconds > 0) this.delay = seconds * 1000;
           this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          // Automatic rotation is a choice of the merchant (off by default) and
+          // runs on a computer only (wide screen with a pointer that hovers).
+          this.autoplay = this.dataset.autoplay === 'true';
+          this.desktop = window.matchMedia('(min-width: 750px) and (hover: hover)');
 
           this.onMotionChange = () => {
             if (this.reducedMotion.matches) {
@@ -279,8 +294,14 @@
 
           const prev = this.querySelector('[data-prev]');
           const next = this.querySelector('[data-next]');
-          if (prev) prev.addEventListener('click', () => this.step(-1));
-          if (next) next.addEventListener('click', () => this.step(1));
+          if (prev) prev.addEventListener('click', () => {
+            this.stopForGood();
+            this.step(-1);
+          });
+          if (next) next.addEventListener('click', () => {
+            this.stopForGood();
+            this.step(1);
+          });
 
           if (this.toggle) {
             this.toggle.addEventListener('click', () => {
@@ -294,13 +315,12 @@
             });
           }
 
-          this.addEventListener('mouseenter', () => this.pause());
-          this.addEventListener('mouseleave', () => {
-            if (!this.contains(document.activeElement)) this.play();
-          });
-          this.addEventListener('focusin', () => this.pause());
-          this.addEventListener('focusout', (event) => {
-            if (!this.contains(event.relatedTarget)) this.play();
+          // Hover or focus stops the rotation for good: only the rotation
+          // button starts it again.
+          this.addEventListener('mouseenter', () => this.stopForGood());
+          this.addEventListener('focusin', (event) => {
+            if (this.toggle && event.target === this.toggle) return;
+            this.stopForGood();
           });
 
           if (window.Shopify && window.Shopify.designMode) {
@@ -354,7 +374,15 @@
           this.show(this.index + delta);
         }
 
+        stopForGood() {
+          if (this.userPaused) return;
+          this.userPaused = true;
+          this.pause();
+          this.syncToggle();
+        }
+
         play() {
+          if (!this.autoplay || !this.desktop.matches) return;
           if (this.userPaused) return;
           if (document.hidden) return;
           if (this.reducedMotion.matches) return;
@@ -371,7 +399,7 @@
 
         syncToggle() {
           if (!this.toggle) return;
-          const isPaused = this.userPaused || this.reducedMotion.matches;
+          const isPaused = this.userPaused || this.reducedMotion.matches || !this.desktop.matches;
           this.toggle.classList.toggle('is-paused', isPaused);
           const label = isPaused ? this.toggle.dataset.labelPlay : this.toggle.dataset.labelPause;
           if (label) this.toggle.setAttribute('aria-label', label);
@@ -393,8 +421,15 @@
       "default": "scheme-3"
     },
     {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:labels.auto_rotate_announcements",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "rotate_interval",
+      "visible_if": "{{ section.settings.autoplay }}",
       "min": 5,
       "max": 10,
       "step": 1,

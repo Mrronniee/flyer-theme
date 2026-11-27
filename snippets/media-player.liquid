@@ -8,7 +8,8 @@
     accept the pause message the gallery sends when another media is shown
     (enablejsapi for YouTube; Vimeo listens by default).
   - When the media is the first one on screen at load (priority), its poster is
-    the largest paint: it is preloaded with a high fetch priority.
+    the largest paint: the poster image video_tag also writes inside the
+    <video> is fetched at high priority.
   - A hosted video on a hidden slide (hidden) keeps its poster in data-poster
     AND the fallback image video_tag puts inside the <video> in data-src,
     behind a transparent placeholder src: a browser fetches both even for a
@@ -34,40 +35,168 @@
       # the empty string and its own name.
       assign player = player | replace: ' playsinline="true"', ' playsinline="playsinline"'
     when 'external_video'
-      if media.host == 'youtube'
-        assign player = media | external_video_url: enablejsapi: 1 | external_video_tag: loading: 'lazy'
-      else
-        assign player = media | external_video_url | external_video_tag: loading: 'lazy'
-      endif
+      # A YouTube or Vimeo player is never loaded with the page: an image of the
+      # video, the provider's notice and a button stand in, and the player is
+      # put in place on that click, or as soon as marketing cookies are
+      # accepted (Customer Privacy API). YouTube plays from youtube-nocookie.com.
+      assign player = ''
     else
       assign player = media | media_tag: image_size: '1200x'
   endcase
 
-  if hidden and media.media_type == 'video'
-    assign player = player | replace: ' poster="', ' data-poster="'
-    # video_tag also writes a fallback <img src> inside the <video>, for a
-    # browser that cannot play it. The replace above does not reach it, and
-    # it is the one that transferred the 228 KB: hold its src back too. The
-    # slide is display:none until the gallery shows it, so nothing is shown
-    # in the meantime either way.
-    # src is required on <img>, so the held-back URL moves to data-src and
-    # src keeps the 1x1 transparent GIF the cards already use: valid HTML,
-    # and still not a single byte fetched.
-    assign blank_pixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
-    assign held_back = ' src="' | append: blank_pixel | append: '" data-src="'
+  # A first media on screen (priority): its poster is the largest paint.
+  # video_tag writes the same image as a fallback img inside the video
+  # element, which the browser fetches with the page: that image gets the
+  # high priority (no preload of an image the HTML already holds).
+  # A hidden slide (hidden): video_tag's poster AND fallback img are held
+  # back. The fallback is the one that transferred the 228 KB, so its src
+  # keeps the 1x1 transparent GIF the cards already use (src is required on
+  # img: valid HTML, not a single byte fetched) and the URL moves to
+  # data-src. The slide is display:none until the gallery shows it.
+  if media.media_type == 'video'
+    if hidden
+      assign player = player | replace: ' poster="', ' data-poster="'
+      assign blank_pixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+      assign held_back = ' src="' | append: blank_pixel | append: '" data-src="'
+    endif
     assign player_parts = player | split: '<img '
     if player_parts.size == 2
-      assign player_fallback = player_parts[1] | replace_first: ' src="', held_back
+      assign player_fallback = player_parts[1]
+      if hidden
+        assign player_fallback = player_fallback | replace_first: ' src="', held_back
+      elsif priority
+        assign player_fallback = player_fallback | prepend: 'fetchpriority="high" '
+      endif
       assign player = player_parts[0] | append: '<img ' | append: player_fallback
     endif
   endif
-
-  assign poster = ''
-  if priority and player contains 'poster="'
-    assign poster = player | split: 'poster="' | last | split: '"' | first
-  endif
 -%}
-{%- if poster != blank -%}
-  <link rel="preload" as="image" href="{{ poster }}" fetchpriority="high">
+{%- if media.media_type == 'external_video' -%}
+  {%- liquid
+    if media.host == 'youtube'
+      assign provider = 'YouTube'
+      assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: media.external_id | append: '?enablejsapi=1&playsinline=1'
+      assign watch_url = 'https://www.youtube.com/watch?v=' | append: media.external_id
+    else
+      assign provider = 'Vimeo'
+      assign embed_src = 'https://player.vimeo.com/video/' | append: media.external_id | append: '?dnt=1'
+      assign watch_url = 'https://vimeo.com/' | append: media.external_id
+    endif
+    assign embed_title = media.alt | default: provider
+  -%}
+  <fl-consent-video
+    class="fl-consent-video"
+    data-src="{{ embed_src }}"
+    data-title="{{ embed_title | escape }}"
+  >
+    {%- if media.preview_image -%}
+      {{
+        media.preview_image
+        | image_url: width: 1200
+        | image_tag: class: 'fl-consent-video__img', alt: '', loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 800, 1200'
+      }}
+    {%- endif -%}
+    <div class="fl-consent-video__panel">
+      <button type="button" class="fl-btn fl-consent-video__load" data-load>
+        {{- 'general.video.load' | t: provider: provider -}}
+      </button>
+      {% render 'video-notice', host: media.host %}
+      <noscript>
+        <a href="{{ watch_url }}">{{ 'general.video.watch_on' | t: provider: provider }}</a>
+      </noscript>
+    </div>
+  </fl-consent-video>
+{%- else -%}
+  {{ player }}
 {%- endif -%}
-{{ player }}
+
+{% stylesheet %}
+  .fl-consent-video {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    background: var(--color-surface);
+  }
+
+  .fl-consent-video__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fl-consent-video__panel {
+    position: relative;
+    max-width: 32em;
+    margin: 16px;
+    padding: 16px;
+    text-align: center;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    border-radius: var(--radius-card);
+  }
+
+  .fl-consent-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('fl-consent-video')) {
+    customElements.define(
+      'fl-consent-video',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.button = this.querySelector('[data-load]');
+          this.onClick = () => this.load(true);
+          if (this.button) this.button.addEventListener('click', this.onClick);
+          // Marketing cookies already accepted, or accepted later in the
+          // banner: the player can be put in place without a click.
+          this.onConsent = (event) => {
+            if (event && event.detail && event.detail.marketingAllowed) this.load(false);
+          };
+          document.addEventListener('visitorConsentCollected', this.onConsent);
+          this.checkConsent();
+        }
+
+        disconnectedCallback() {
+          if (this.button) this.button.removeEventListener('click', this.onClick);
+          document.removeEventListener('visitorConsentCollected', this.onConsent);
+        }
+
+        checkConsent() {
+          const shopify = window.Shopify;
+          if (!shopify || typeof shopify.loadFeatures !== 'function') return;
+          shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], (error) => {
+            if (error) return;
+            const privacy = window.Shopify.customerPrivacy;
+            if (privacy && typeof privacy.marketingAllowed === 'function' && privacy.marketingAllowed()) {
+              this.load(false);
+            }
+          });
+        }
+
+        load(fromClick) {
+          if (this.loaded || !this.dataset.src) return;
+          this.loaded = true;
+          const frame = document.createElement('iframe');
+          frame.src = this.dataset.src + (fromClick ? '&autoplay=1' : '');
+          frame.title = this.dataset.title || '';
+          frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+          frame.allowFullscreen = true;
+          frame.loading = 'lazy';
+          this.replaceChildren(frame);
+          if (fromClick) frame.focus();
+        }
+      }
+    );
+  }
+{% endjavascript %}

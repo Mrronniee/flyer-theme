@@ -84,11 +84,13 @@
       {%- if feat_blog.articles_count > 0 -%}
         {%- for article in feat_blog.articles limit: limit -%}
           {%- liquid
-            assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 20
+            assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 20, '…'
 
             assign meta_date = ''
             if section.settings.show_date
-              assign meta_date = article.published_at | date: format: 'month_day_year'
+              capture meta_date
+                render 'date-long', date: article.published_at
+              endcapture
             endif
 
             assign meta_author = ''
@@ -224,8 +226,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-featblog__viewall:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-featblog__viewall:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-featblog__grid {
@@ -283,8 +287,10 @@
     opacity: 0.35;
   }
 
-  .fl-featblog__card:hover .fl-featblog__img {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    .fl-featblog__card:hover .fl-featblog__img {
+      transform: scale(1.03);
+    }
   }
 
   .fl-featblog__body {
@@ -319,8 +325,10 @@
     inset: 0;
   }
 
-  .fl-featblog__link:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .fl-featblog__link:hover {
+      text-decoration: underline;
+    }
   }
 
   .fl-featblog__excerpt {
@@ -336,8 +344,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .fl-featblog__card:hover .fl-featblog__more {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-featblog__card:hover .fl-featblog__more {
+      color: var(--color-ink);
+    }
   }
 
   @media (max-width: 989px) {

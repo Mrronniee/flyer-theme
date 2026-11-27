@@ -19,7 +19,7 @@
         (no preset), so its ids stay fixed.
       {%- endcomment -%}
       {%- if form.errors -%}
-        <div id="FlResetErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" autofocus>
+        <div id="FlResetErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               {%- liquid
@@ -35,7 +35,7 @@
               <li>
                 {%- if field_target != blank -%}
                   <a href="#{{ field_target }}">
-                    {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                    {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                   </a>
                 {%- else -%}
                   {{ form.errors.messages[field] }}
@@ -43,6 +43,9 @@
               </li>
             {%- endfor -%}
           </ul>
+          {%- if form.errors contains 'password' -%}
+          <p class="fl-form-status__line">{{ 'general.forms.password_format' | t }}</p>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
@@ -60,6 +63,7 @@
           id="FlResetPassword"
           autocomplete="new-password"
           required
+          aria-required="true"
           {% if form.errors contains 'password' %}
             aria-invalid="true"
             aria-describedby="FlResetPassword-error"
@@ -67,7 +71,7 @@
         >
         {%- if form.errors contains 'password' -%}
           <p class="fl-field__error" id="FlResetPassword-error">
-            {{- form.errors.translated_fields.password | capitalize }} {{ form.errors.messages.password -}}
+            {{- form.errors.translated_fields.password }} {{ form.errors.messages.password -}}
           </p>
         {%- endif -%}
       </div>
@@ -84,6 +88,7 @@
           id="FlResetConfirm"
           autocomplete="new-password"
           required
+          aria-required="true"
           {% if form.errors contains 'password_confirmation' %}
             aria-invalid="true"
             aria-describedby="FlResetConfirm-error"
@@ -91,7 +96,7 @@
         >
         {%- if form.errors contains 'password_confirmation' -%}
           <p class="fl-field__error" id="FlResetConfirm-error">
-            {{- form.errors.translated_fields.password_confirmation | capitalize }} {{ form.errors.messages.password_confirmation -}}
+            {{- form.errors.translated_fields.password_confirmation }} {{ form.errors.messages.password_confirmation -}}
           </p>
         {%- endif -%}
       </div>

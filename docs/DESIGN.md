@@ -2,9 +2,9 @@
 
 Free Shopify OS 2.0 theme by KIOSK (kioskthemes.com). Art direction: **clean minimal** — white, airy, sober, mass-appeal. Demo brand: RUE STUDIO.
 
-## Colour schemes (Dawn-style) — READ FIRST
+## Color schemes (Dawn-style) — READ FIRST
 
-Colours are **not** global any more. `settings.color_schemes` is a `color_scheme_group`; each scheme is emitted as a `.color-<id>` class that re-points the same token names below. The first scheme also lands on `:root` as the page default.
+Colors are **not** global any more. `settings.color_schemes` is a `color_scheme_group`; each scheme is emitted as a `.color-<id>` class that re-points the same token names below. The first scheme also lands on `:root` as the page default.
 
 **Every content section must expose a `color_scheme` setting** and put the class on its outermost element:
 
@@ -13,10 +13,10 @@ Colours are **not** global any more. `settings.color_schemes` is a `color_scheme
 ```
 
 ```json
-{ "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+{ "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
 ```
 
-Inside the section, keep using `var(--color-bg)`, `var(--color-ink)`, `var(--color-accent)`… — they resolve to whichever scheme is active. Never hardcode a colour, and never read `settings.color_*` (those flat settings no longer exist).
+Inside the section, keep using `var(--color-bg)`, `var(--color-ink)`, `var(--color-accent)`… — they resolve to whichever scheme is active. Never hardcode a color, and never read `settings.color_*` (those flat settings no longer exist).
 
 `--color-ink-rgb` / `--color-bg-rgb` / `--color-shadow-rgb` are comma-separated triples for use in `rgba(var(--color-ink-rgb), 0.5)`.
 

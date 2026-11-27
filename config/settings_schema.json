@@ -659,6 +659,10 @@
     "name": "t:names.collection_cards",
     "settings": [
       {
+        "type": "header",
+        "content": "t:content.layout"
+      },
+      {
         "type": "select",
         "id": "collection_card_style",
         "label": "t:labels.style",
@@ -711,6 +715,10 @@
         "default": "scheme-1"
       },
       {
+        "type": "header",
+        "content": "t:content.border"
+      },
+      {
         "type": "range",
         "id": "collection_card_border_thickness",
         "min": 0,
@@ -739,6 +747,10 @@
         "unit": "px",
         "label": "t:labels.corner_radius",
         "default": 8
+      },
+      {
+        "type": "header",
+        "content": "t:content.shadow"
       },
       {
         "type": "range",
@@ -785,6 +797,10 @@
   {
     "name": "t:names.blog_cards",
     "settings": [
+      {
+        "type": "header",
+        "content": "t:content.layout"
+      },
       {
         "type": "select",
         "id": "blog_card_style",
@@ -838,6 +854,10 @@
         "default": "scheme-1"
       },
       {
+        "type": "header",
+        "content": "t:content.border"
+      },
+      {
         "type": "range",
         "id": "blog_card_border_thickness",
         "min": 0,
@@ -866,6 +886,10 @@
         "unit": "px",
         "label": "t:labels.corner_radius",
         "default": 8
+      },
+      {
+        "type": "header",
+        "content": "t:content.shadow"
       },
       {
         "type": "range",
@@ -1296,6 +1320,10 @@
     "name": "t:names.social_media",
     "settings": [
       {
+        "type": "header",
+        "content": "t:content.image_and_video"
+      },
+      {
         "type": "text",
         "id": "social_instagram",
         "label": "t:labels.instagram_url"
@@ -1304,16 +1332,6 @@
         "type": "text",
         "id": "social_tiktok",
         "label": "t:labels.tiktok_url"
-      },
-      {
-        "type": "text",
-        "id": "social_facebook",
-        "label": "t:labels.facebook_url"
-      },
-      {
-        "type": "text",
-        "id": "social_x",
-        "label": "t:labels.x_twitter_url"
       },
       {
         "type": "text",
@@ -1332,18 +1350,32 @@
       },
       {
         "type": "text",
-        "id": "social_tumblr",
-        "label": "t:labels.tumblr_url"
+        "id": "social_vimeo",
+        "label": "t:labels.vimeo_url"
+      },
+      {
+        "type": "header",
+        "content": "t:content.networks_and_blogs"
       },
       {
         "type": "text",
-        "id": "social_vimeo",
-        "label": "t:labels.vimeo_url"
+        "id": "social_facebook",
+        "label": "t:labels.facebook_url"
+      },
+      {
+        "type": "text",
+        "id": "social_x",
+        "label": "t:labels.x_twitter_url"
       },
       {
         "type": "text",
         "id": "social_linkedin",
         "label": "t:labels.linkedin_url"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr",
+        "label": "t:labels.tumblr_url"
       }
     ]
   },

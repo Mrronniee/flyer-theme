@@ -8,7 +8,10 @@
 {% endcomment %}
 
 {%- liquid
-  assign shop_label_fallback = 'sections.lookbook.shop_label' | t
+  assign shop_label = section.settings.shop_label
+  if shop_label == blank
+    assign shop_label = 'sections.lookbook.shop_label' | t
+  endif
   assign count = section.blocks.size
   # Phones: each look is 78% of the scroller, which sits inside the page
   # margins, so it is narrower than 78vw.
@@ -64,7 +67,34 @@
   {%- endif -%}
 
   {%- if count > 0 -%}
-    <div class="fl-lookbook__track" style="--cols: {{ count }}">
+    {%- if count > 1 -%}
+      <fl-scroll-row class="fl-scroll-row">
+        <div class="fl-scroll-row__controls fl-lookbook__controls">
+          <button
+            type="button"
+            class="fl-scroll-row__btn"
+            data-scroll-prev
+            aria-controls="Lookbook-{{ section.id }}"
+            aria-label="{{ 'accessibility.previous' | t }}"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="fl-scroll-row__btn"
+            data-scroll-next
+            aria-controls="Lookbook-{{ section.id }}"
+            aria-label="{{ 'accessibility.next' | t }}"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+    {%- endif -%}
+    <div id="Lookbook-{{ section.id }}" class="fl-lookbook__track" style="--cols: {{ count }}" data-scroll-track>
       {%- for block in section.blocks -%}
         {%- liquid
           assign product = block.settings.product
@@ -133,7 +163,7 @@
 
           {%- if product != blank -%}
             <a class="fl-lookbook__link" href="{{ product.url }}">
-              {{ section.settings.shop_label | default: shop_label_fallback | escape }} — {{ product.title | escape }}
+              {{ 'sections.lookbook.shop_product' | t: label: shop_label, title: product.title }}
             </a>
             <div class="fl-lookbook__price">{% render 'price', product: product %}</div>
           {%- elsif block.settings.link != blank and block.settings.link_label != blank -%}
@@ -144,12 +174,21 @@
         </div>
       {%- endfor -%}
     </div>
+    {%- if count > 1 -%}
+      </fl-scroll-row>
+      {% render 'scroll-row' %}
+    {%- endif -%}
   {%- endif -%}
 </section>
 
 {% stylesheet %}
   .fl-lookbook__inner,
   .fl-lookbook__track {
+    width: var(--content-width);
+    margin-inline: auto;
+  }
+
+  .fl-lookbook__controls {
     width: var(--content-width);
     margin-inline: auto;
   }
@@ -212,9 +251,14 @@
     fill: var(--color-muted);
   }
 
-  .fl-lookbook__item:hover .fl-lookbook__img,
   .fl-lookbook__item:focus-within .fl-lookbook__img {
     transform: translate(-6px, -6px);
+  }
+
+  @media (hover: hover) {
+    .fl-lookbook__item:hover .fl-lookbook__img {
+      transform: translate(-6px, -6px);
+    }
   }
 
   .fl-lookbook__caption {
@@ -272,9 +316,14 @@
       transition: none;
     }
 
-    .fl-lookbook__item:hover .fl-lookbook__img,
     .fl-lookbook__item:focus-within .fl-lookbook__img {
       transform: none;
+    }
+
+    @media (hover: hover) {
+      .fl-lookbook__item:hover .fl-lookbook__img {
+        transform: none;
+      }
     }
   }
 {% endstylesheet %}

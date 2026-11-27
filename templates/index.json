@@ -21,13 +21,13 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Tell customers where your products come from, who makes them, and why that matters. A short paragraph goes a long way.</p>"
+            "text": "<p>Every piece starts as a sketch in our studio and is sewn in small runs by a family workshop we have worked with from day one. Fewer pieces, better made.</p>"
           }
         },
         "button": {
           "type": "button",
           "settings": {
-            "label": "Our story",
+            "label": "Read our story",
             "style": "secondary"
           }
         }
@@ -57,7 +57,7 @@
           "settings": {
             "icon": "truck",
             "heading": "Shipping",
-            "text": "Describe your delivery options."
+            "text": "A tracking link reaches your inbox as soon as your order leaves the studio."
           }
         },
         "trust-2": {
@@ -65,7 +65,7 @@
           "settings": {
             "icon": "return",
             "heading": "Returns",
-            "text": "Describe your returns policy."
+            "text": "Not the right fit? Our returns page explains each step."
           }
         },
         "trust-3": {
@@ -81,7 +81,7 @@
           "settings": {
             "icon": "leaf",
             "heading": "Our story",
-            "text": "Tell customers what makes your store different."
+            "text": "Designed in small runs and made to be worn for years."
           }
         }
       },
@@ -135,35 +135,35 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>Explain when orders leave and how long delivery takes, and how customers can track their parcel.</p>"
+            "answer": "<p>Delivery times depend on where you live and the method you pick at checkout. You receive a tracking link by email as soon as your parcel leaves our studio.</p>"
           }
         },
         "faq-2": {
           "type": "question",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Describe your return conditions and how customers can start a return.</p>"
+            "answer": "<p>If a piece does not fit, you can send it back. The returns page lists the conditions and the steps to follow.</p>"
           }
         },
         "faq-3": {
           "type": "question",
           "settings": {
             "question": "How do I choose the right size?",
-            "answer": "<p>Every product page has a size guide with measurements in centimetres and inches. Our pieces fit true to size; if you are between two sizes, we recommend taking the larger one.</p>"
+            "answer": "<p>Every product page has a size guide with measurements in centimeters and inches. Our pieces fit true to size; if you are between two sizes, we recommend taking the larger one.</p>"
           }
         },
         "faq-4": {
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": "<p>List the payment methods your store accepts at checkout.</p>"
+            "answer": "<p>The payment methods available in your country are shown at checkout. Every payment is encrypted.</p>"
           }
         },
         "faq-5": {
           "type": "question",
           "settings": {
             "question": "How can I contact you?",
-            "answer": "<p>Tell customers how to reach you and when they can expect a reply.</p>"
+            "answer": "<p>Write to us from the contact page. We read every message and reply as soon as we can.</p>"
           }
         }
       },
@@ -184,12 +184,12 @@
         "image_position": "left",
         "height": "viewport",
         "eyebrow": "New season",
-        "heading": "Clean lines,\nmade to last.",
+        "heading": "Clean lines,\nmade to last",
         "heading_tag": "h1",
         "text": "<p>Everyday pieces cut from honest fabrics, made in small batches.</p>",
-        "button_label": "Shop the collection",
+        "button_label": "Shop collection",
         "button_link": "shopify://collections/all",
-        "button_label_2": "Our story",
+        "button_label_2": "Read our story",
         "color_scheme": "scheme-1"
       }
     },

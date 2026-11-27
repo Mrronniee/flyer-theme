@@ -188,18 +188,22 @@ a {
    leave the card lifted or zoomed, and none under reduced motion, where the
    step would still jump. Here, after the section styles, so these win. */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .fl-card--lift:hover,
-  .fl-collections__link:hover .fl-collections__media img,
-  .fl-blog__item:hover .fl-blog__media img,
-  .fl-collage__tile--link:hover .fl-collage__img,
-  .fl-collage__play:hover .fl-collage__play-icon,
-  .fl-collist__card:hover .fl-collist__img,
-  .fl-featblog__card:hover .fl-featblog__img,
-  .fl-lookbook__item:hover .fl-lookbook__img {
-    transform: none;
+  @media (hover: hover) {
+    .fl-card--lift:hover,
+    .fl-collections__link:hover .fl-collections__media img,
+    .fl-blog__item:hover .fl-blog__media img,
+    .fl-collage__tile--link:hover .fl-collage__img,
+    .fl-collage__play:hover .fl-collage__play-icon,
+    .fl-collist__card:hover .fl-collist__img,
+    .fl-featblog__card:hover .fl-featblog__img,
+    .fl-lookbook__item:hover .fl-lookbook__img {
+      transform: none;
+    }
   }
-  .fl-video__poster:hover .fl-video__play {
-    transform: translate(-50%, -50%);
+  @media (hover: hover) {
+    .fl-video__poster:hover .fl-video__play {
+      transform: translate(-50%, -50%);
+    }
   }
 }
 
@@ -232,8 +236,10 @@ a {
   transition: none;
   transform: translateY(1px);
 }
-.fl-btn:hover {
-  opacity: 0.85;
+@media (hover: hover) {
+  .fl-btn:hover {
+    opacity: 0.85;
+  }
 }
 /* Disabled ("Sold out"): muted ink on the surface colour instead of an
    opacity that dropped the label to 1.7:1. */
@@ -254,9 +260,11 @@ a {
     var(--btn-border-opacity, 1)
   );
 }
-.fl-btn--secondary:hover {
-  opacity: 1;
-  background: var(--color-surface);
+@media (hover: hover) {
+  .fl-btn--secondary:hover {
+    opacity: 1;
+    background: var(--color-surface);
+  }
 }
 
 /* Shopify's dynamic checkout button ("Buy it now", unbranded) ships white on
@@ -278,10 +286,16 @@ a {
   box-shadow: var(--btn-shadow);
   transition: background-color 0.15s ease;
 }
-.shopify-payment-button .shopify-payment-button__button--unbranded:hover:not([disabled]),
 .shopify-payment-button .shopify-payment-button__button--unbranded:focus-visible {
   color: var(--color-outline-label, var(--color-ink));
   background-color: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .shopify-payment-button .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    color: var(--color-outline-label, var(--color-ink));
+    background-color: var(--color-surface);
+  }
 }
 .shopify-payment-button .shopify-payment-button__more-options {
   display: inline-flex;
@@ -393,6 +407,35 @@ a {
   margin: 0 0 18px;
   font-size: 0.875em;
   color: var(--color-muted);
+}
+/* Shopify returns field names in lower case ("email is invalid"): the first
+   letter of each message is raised in CSS, so the text itself is shown as
+   Shopify wrote it (| capitalize would also lower-case "TVA" or "iPhone"). */
+.fl-form-status__list li::first-letter,
+.fl-form-status__line::first-letter,
+.fl-field__error::first-letter {
+  text-transform: uppercase;
+}
+.fl-form-status__line {
+  margin: 0;
+}
+.fl-form-status__line + .fl-form-status__line {
+  margin-top: 6px;
+}
+/* Short notice under a form: who uses the data and why, with the privacy
+   policy link (newsletter, contact, account, comments). */
+.fl-form-consent {
+  margin: 12px 0 0;
+  font-size: 0.8125em;
+  color: var(--color-muted);
+}
+.fl-form-consent--before {
+  margin: 0 0 16px;
+}
+.fl-form-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* --- Type utilities --- */
@@ -509,9 +552,11 @@ h6 {
   border-radius: var(--radius-btn);
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.fl-pagination__item:hover {
-  color: var(--color-ink);
-  background: var(--color-surface);
+@media (hover: hover) {
+  .fl-pagination__item:hover {
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
 }
 .fl-pagination__item--current {
   color: var(--color-ink);
@@ -654,8 +699,10 @@ h6 {
 }
 
 /* Theme setting: Animations > Hover effect */
-.fl-card--lift:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .fl-card--lift:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .fl-card__media {
@@ -690,14 +737,21 @@ h6 {
   opacity: 0;
   transition: none;
 }
-.fl-card--flip:hover .fl-card__img--alt,
 .fl-card--flip:focus-within .fl-card__img--alt {
   opacity: 1;
 }
+
+@media (hover: hover) {
+  .fl-card--flip:hover .fl-card__img--alt {
+    opacity: 1;
+  }
+}
 /* A tap is not a hover: the second view stays hidden on a touch screen. */
 @media (hover: none) {
-  .fl-card--flip:hover .fl-card__img--alt {
-    opacity: 0;
+  @media (hover: hover) {
+    .fl-card--flip:hover .fl-card__img--alt {
+      opacity: 0;
+    }
   }
 }
 /* Corner comes from the Badges theme setting; the four rules below are toggled
@@ -796,8 +850,10 @@ h6 {
   text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
-.fl-card__qv:hover {
-  color: var(--color-ink);
+@media (hover: hover) {
+  .fl-card__qv:hover {
+    color: var(--color-ink);
+  }
 }
 
 /* --- Price (markup in snippets/price.liquid) --- */
@@ -906,8 +962,10 @@ dialog {
   cursor: pointer;
   transition: background 0.15s ease;
 }
-.fl-wishlist-btn:hover {
-  background: var(--color-surface);
+@media (hover: hover) {
+  .fl-wishlist-btn:hover {
+    background: var(--color-surface);
+  }
 }
 .fl-wishlist-btn__icon path {
   fill: none;
@@ -924,9 +982,11 @@ dialog {
   background: var(--color-bg);
   border-radius: 999px;
 }
-.fl-wishlist-btn--card:hover {
-  background: var(--color-bg);
-  opacity: 0.85;
+@media (hover: hover) {
+  .fl-wishlist-btn--card:hover {
+    background: var(--color-bg);
+    opacity: 0.85;
+  }
 }
 /* On a photo the dark focus ring alone can vanish (dark pictures): a halo in
    the background colour on both sides of it keeps it readable on any image. */
@@ -1017,8 +1077,10 @@ dialog {
   color: var(--color-ink);
   cursor: pointer;
 }
-.fl-qv-dialog__close:hover {
-  background: var(--color-surface);
+@media (hover: hover) {
+  .fl-qv-dialog__close:hover {
+    background: var(--color-surface);
+  }
 }
 .fl-qv-dialog__body {
   min-height: 160px;
@@ -1064,8 +1126,10 @@ dialog {
 .fl-qv__title a {
   text-decoration: none;
 }
-.fl-qv__title a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .fl-qv__title a:hover {
+    text-decoration: underline;
+  }
 }
 .fl-qv__desc {
   color: var(--color-muted);

@@ -1,0 +1,38 @@
+{% doc %}
+  Notice shown next to a YouTube or Vimeo player before it loads: who provides
+  the video, that it may set cookies, and a link to that provider's privacy
+  policy. The player itself only loads on a click (or once marketing cookies
+  are accepted), from youtube-nocookie.com for YouTube.
+
+  @param {string} host - 'youtube' or 'vimeo'
+  @param {string} [class] - class of the paragraph
+
+  @example
+  {% render 'video-notice', host: video_url.type, class: 'fl-video__notice' %}
+{% enddoc %}
+
+{%- liquid
+  if host == 'vimeo'
+    assign provider = 'Vimeo'
+    assign policy_url = 'https://vimeo.com/privacy'
+  else
+    assign provider = 'YouTube'
+    assign policy_url = 'https://policies.google.com/privacy'
+  endif
+-%}
+<p class="fl-video-notice{% if class != blank %} {{ class }}{% endif %}">
+  {{ 'general.video.notice_html' | t: provider: provider, url: policy_url }}
+</p>
+
+{% stylesheet %}
+  .fl-video-notice {
+    margin: 8px 0 0;
+    font-size: 0.8125em;
+    color: var(--color-muted);
+  }
+
+  .fl-video-notice a {
+    color: inherit;
+    text-decoration: underline;
+  }
+{% endstylesheet %}

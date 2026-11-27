@@ -71,7 +71,11 @@
                 <h2 class="fl-footer__heading">{{ text_heading }}</h2>
                 {%- if block.settings.text != blank -%}
                   <div class="fl-footer__text">{{ block.settings.text }}</div>
-                {%- else -%}
+                {%- elsif request.design_mode -%}
+                  {%- comment -%}
+                    A hint for the merchant, never shown to customers: outside
+                    the editor an empty text block shows its heading only.
+                  {%- endcomment -%}
                   <div class="fl-footer__text"><p>{{ 'general.footer.about_text' | t }}</p></div>
                 {%- endif -%}
               </div>
@@ -138,24 +142,35 @@
                   {%- endcomment -%}
                   {%- if form.posted_successfully? -%}
                     <p
-                      class="fl-form-status fl-footer__news-status"
-                      aria-live="polite"
+                      class="fl-form-status fl-footer__news__status"
+                      role="status"
                       tabindex="-1"
-                      autofocus
+                      data-autofocus
                     >
                       {{ 'general.newsletter.success' | t }}
                     </p>
                   {%- elsif form.errors -%}
-                    <p
-                      class="fl-form-status fl-form-status--error fl-footer__news-status"
+                    <div
+                      class="fl-form-status fl-form-status--error fl-footer__news__status"
                       id="{{ news_id }}-error"
-                      aria-live="polite"
+                      role="alert"
                     >
-                      {{ 'general.newsletter.error' | t }}
-                    </p>
+                      {%- for field in form.errors -%}
+                        {%- unless field == 'email' -%}
+                          <p class="fl-form-status__line">{{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}</p>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                      {%- if form.errors contains 'email' -%}
+                        <p class="fl-form-status__line">{{ 'general.newsletter.error' | t }}</p>
+                      {%- endif -%}
+                    </div>
                   {%- endif -%}
+                  <p class="fl-form-note fl-footer__news__note">{{ 'general.forms.required_note' | t }}</p>
+                  <label class="fl-label fl-footer__news__label" for="{{ news_id }}-email">
+                    {{- 'general.newsletter.label' | t -}}
+                    <span class="fl-label__req" aria-hidden="true">*</span>
+                  </label>
                   <div class="fl-footer__news-row">
-                    <label class="visually-hidden" for="{{ news_id }}-email">{{ 'general.newsletter.label' | t }}</label>
                     <input
                       id="{{ news_id }}-email"
                       class="fl-input"
@@ -165,17 +180,24 @@
                       data-form-echo
                       placeholder="{{ 'general.newsletter.placeholder' | t }}"
                       required
+                      aria-required="true"
                       autocomplete="email"
                       autocapitalize="off"
                       autocorrect="off"
                       {% if form.errors %}
-                        autofocus
+                        data-autofocus
                         aria-invalid="true"
                         aria-describedby="{{ news_id }}-error"
                       {% endif %}
                     >
                     <button type="submit" class="fl-btn">{{ 'general.newsletter.submit' | t }}</button>
                   </div>
+                  <p class="fl-form-consent fl-footer__news__consent">
+                    {{ 'general.newsletter.consent' | t }}
+                    {%- if shop.privacy_policy.body != blank %}
+                      <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
+                    {%- endif -%}
+                  </p>
                 {%- endform -%}
               </div>
           {%- endcase -%}
@@ -230,9 +252,6 @@
       <div class="fl-footer__meta">
         <div class="fl-footer__copyright">
           <span>&copy; {{ 'now' | date: '%Y' }}, {{ shop.name }}</span>
-          {%- if section.settings.show_kiosk_credit -%}
-            <a class="fl-footer__credit" href="https://kioskthemes.com/?utm_source=flyer&utm_medium=theme-credit" rel="noopener">{{ 'general.footer.theme_credit' | t }}</a>
-          {%- endif -%}
           {%- if show_legal -%}
             <nav aria-label="{{ 'general.footer.policies' | t }}">
               <ul class="fl-footer__legal-menu" role="list">
@@ -243,6 +262,43 @@
                 {%- endfor -%}
               </ul>
             </nav>
+          {%- endif -%}
+          {%- liquid
+            # Withdrawal (EU right of withdrawal, online since 19 June 2026):
+            # the merchant's own page, or the refund policy when none is set.
+            assign withdrawal_url = section.settings.withdrawal_link
+            if withdrawal_url == blank and shop.refund_policy.body != blank
+              assign withdrawal_url = shop.refund_policy.url
+            endif
+          -%}
+          {%- if withdrawal_url != blank or section.settings.accessibility_link != blank or section.settings.show_cookie_preferences -%}
+            <ul class="fl-footer__legal-menu fl-footer__trust" role="list">
+              {%- if withdrawal_url != blank -%}
+                <li>
+                  <a class="fl-footer__link fl-footer__link--legal" href="{{ withdrawal_url }}">
+                    {{- 'general.footer.withdrawal' | t -}}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if section.settings.accessibility_link != blank -%}
+                <li>
+                  <a class="fl-footer__link fl-footer__link--legal" href="{{ section.settings.accessibility_link }}">
+                    {{- 'general.footer.accessibility' | t -}}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if section.settings.show_cookie_preferences -%}
+                {%- comment -%}
+                  Opens Shopify's cookie banner preferences. Shown only once the
+                  banner script is there (customer privacy settings on).
+                {%- endcomment -%}
+                <li data-cookie-preferences-item hidden>
+                  <button type="button" class="fl-footer__link fl-footer__link--legal fl-footer__cookie-btn" data-cookie-preferences>
+                    {{- 'general.footer.cookie_preferences' | t -}}
+                  </button>
+                </li>
+              {%- endif -%}
+            </ul>
           {%- endif -%}
         </div>
 
@@ -304,9 +360,11 @@
     transition: color 0.15s ease;
   }
 
-  .fl-footer__link:hover {
-    color: var(--color-ink);
-    text-decoration: underline;
+  @media (hover: hover) {
+    .fl-footer__link:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
   }
 
   .fl-footer__text {
@@ -410,8 +468,10 @@
     text-underline-offset: 4px;
   }
 
-  .fl-footer__credit:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-footer__credit:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-footer__copyright {
@@ -434,6 +494,14 @@
 
   .fl-footer__link--legal {
     font-size: 1em;
+  }
+
+  .fl-footer__link.fl-footer__cookie-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
   }
 
   .fl-footer__payment {
@@ -459,6 +527,38 @@
     }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    // Shopify's cookie banner (customer privacy settings) exposes
+    // window.privacyBanner.showPreferences(); the link is revealed only when it
+    // exists, so a store without the banner never shows a dead button.
+    function setUp() {
+      var banner = window.privacyBanner;
+      if (!banner || typeof banner.showPreferences !== 'function') return false;
+      var items = document.querySelectorAll('[data-cookie-preferences-item]');
+      for (var i = 0; i < items.length; i++) {
+        items[i].hidden = false;
+        var button = items[i].querySelector('[data-cookie-preferences]');
+        if (button && !button.dataset.ready) {
+          button.dataset.ready = 'true';
+          button.addEventListener('click', function () {
+            window.privacyBanner.showPreferences();
+          });
+        }
+      }
+      return true;
+    }
+    function tryLater(attempt) {
+      if (setUp() || attempt > 10) return;
+      window.setTimeout(function () {
+        tryLater(attempt + 1);
+      }, 500);
+    }
+    if (document.readyState === 'complete') tryLater(0);
+    else window.addEventListener('load', function () { tryLater(0); }, { once: true });
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
@@ -486,24 +586,17 @@
     },
     {
       "type": "checkbox",
-      "id": "show_kiosk_credit",
-      "label": "t:labels.show_theme_by_kiosk_credit",
-      "info": "t:info.a_small_link_next_to_the_copyright",
-      "default": true
-    },
-    {
-      "type": "checkbox",
       "id": "show_country_selector",
       "label": "t:labels.show_country_selector",
       "info": "t:info.only_shown_when_the_store_has_multiple",
-      "default": false
+      "default": true
     },
     {
       "type": "checkbox",
       "id": "show_language_selector",
       "label": "t:labels.show_language_selector",
       "info": "t:info.only_shown_when_the_store_has_multiple_2",
-      "default": false
+      "default": true
     },
     {
       "type": "checkbox",
@@ -524,6 +617,25 @@
       "label": "t:labels.policies_menu",
       "info": "t:info.shown_next_to_the_copyright_hidden_when",
       "default": "footer"
+    },
+    {
+      "type": "url",
+      "id": "withdrawal_link",
+      "label": "t:labels.withdrawal_link",
+      "info": "t:info.withdrawal_link"
+    },
+    {
+      "type": "url",
+      "id": "accessibility_link",
+      "label": "t:labels.accessibility_link",
+      "info": "t:info.accessibility_link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cookie_preferences",
+      "label": "t:labels.show_cookie_preferences",
+      "info": "t:info.show_cookie_preferences",
+      "default": true
     },
     {
       "type": "header",

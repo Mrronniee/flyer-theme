@@ -54,8 +54,11 @@
 -%}
 
 {%- capture play_label -%}
-  {{- 'accessibility.play_video' | t -}}
-  {%- if description != blank -%}{{ 'general.colon' | t }} {{ description | escape }}{%- endif -%}
+  {%- if description != blank -%}
+    {{- 'accessibility.play_video_named' | t: description: description -}}
+  {%- else -%}
+    {{- 'accessibility.play_video' | t -}}
+  {%- endif -%}
 {%- endcapture -%}
 
 <div
@@ -115,14 +118,14 @@
             }}
           {%- elsif video_url.type == 'youtube' -%}
             <iframe
-              src="https://www.youtube.com/embed/{{ video_url.id }}?autoplay=1&amp;playsinline=1"
+              src="https://www.youtube-nocookie.com/embed/{{ video_url.id }}?autoplay=1&amp;playsinline=1"
               title="{{ frame_title }}"
               allow="autoplay; encrypted-media; picture-in-picture"
               allowfullscreen
             ></iframe>
           {%- else -%}
             <iframe
-              src="https://player.vimeo.com/video/{{ video_url.id }}?autoplay=1"
+              src="https://player.vimeo.com/video/{{ video_url.id }}?autoplay=1&amp;dnt=1"
               title="{{ frame_title }}"
               allow="autoplay; encrypted-media; picture-in-picture"
               allowfullscreen
@@ -134,19 +137,13 @@
           {%- if video != null -%}
             {{ video | video_tag: image_size: '1100x', controls: true }}
           {%- elsif video_url.type == 'youtube' -%}
-            <iframe
-              src="https://www.youtube.com/embed/{{ video_url.id }}"
-              title="{{ frame_title }}"
-              allow="encrypted-media; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <a class="fl-video__external" href="https://www.youtube.com/watch?v={{ video_url.id }}">
+              {{- 'general.video.watch_on' | t: provider: 'YouTube' -}}
+            </a>
           {%- else -%}
-            <iframe
-              src="https://player.vimeo.com/video/{{ video_url.id }}"
-              title="{{ frame_title }}"
-              allow="encrypted-media; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <a class="fl-video__external" href="https://vimeo.com/{{ video_url.id }}">
+              {{- 'general.video.watch_on' | t: provider: 'Vimeo' -}}
+            </a>
           {%- endif -%}
         </noscript>
       {%- else -%}
@@ -167,6 +164,17 @@
       {%- endif -%}
     </div>
   </fl-video>
+  {%- if has_video and video == null -%}
+    <div class="fl-video__below">
+      {% render 'video-notice', host: video_url.type %}
+    </div>
+  {%- endif -%}
+  {%- if section.settings.transcript != blank -%}
+    <details class="fl-video__transcript">
+      <summary>{{ 'general.video.transcript' | t }}</summary>
+      <div class="fl-rte">{{ section.settings.transcript }}</div>
+    </details>
+  {%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -267,9 +275,11 @@
       background-color 0.2s ease;
   }
 
-  .fl-video__poster:hover .fl-video__play {
-    background-color: var(--color-bg);
-    transform: translate(-50%, -50%) scale(1.06);
+  @media (hover: hover) {
+    .fl-video__poster:hover .fl-video__play {
+      background-color: var(--color-bg);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
   }
 
   .fl-video__icon {
@@ -291,6 +301,23 @@
      the ring is drawn inside it. */
   .fl-video__stage :is(iframe, video):focus-visible {
     outline-offset: -4px;
+  }
+
+  .fl-video__below,
+  .fl-video__transcript {
+    width: var(--content-width);
+    margin-inline: auto;
+  }
+
+  .fl-video__transcript {
+    margin-block-start: 16px;
+  }
+
+  .fl-video__transcript > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
   }
 {% endstylesheet %}
 
@@ -370,7 +397,8 @@
         "vimeo"
       ],
       "label": "t:labels.video_url",
-      "info": "t:info.accepts_a_youtube_or_vimeo_link"
+      "info": "t:info.accepts_a_youtube_or_vimeo_link",
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
     },
     {
       "type": "header",
@@ -386,6 +414,12 @@
       "id": "description",
       "label": "t:labels.video_alt_text",
       "info": "t:info.describe_the_video_for_customers_using_a"
+    },
+    {
+      "type": "richtext",
+      "id": "transcript",
+      "label": "t:labels.transcript",
+      "info": "t:info.transcript"
     },
     {
       "type": "header",

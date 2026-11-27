@@ -1,0 +1,41 @@
+{% doc %}
+  Quantity rule of a variant (products sold by packs, B2B catalogs): the
+  messages under the quantity field. Nothing is shown when the rule is the
+  default one (minimum 1, increments of 1, no maximum), but the paragraph is
+  always rendered so the field can point to it with aria-describedby.
+
+  @param {object} variant - the selected variant
+  @param {string} id - id of the paragraph (aria-describedby of the field)
+
+  @example
+  {% render 'quantity-rules', variant: current_variant, id: 'QuantityRules-template--1__main' %}
+{% enddoc %}
+
+{%- liquid
+  assign rule_shown = false
+  if variant.quantity_rule.min > 1 or variant.quantity_rule.increment > 1 or variant.quantity_rule.max != nil
+    assign rule_shown = true
+  endif
+-%}
+<p class="fl-qty-rules" id="{{ id }}"{% unless rule_shown %} hidden{% endunless %}>
+  {%- if variant.quantity_rule.increment > 1 -%}
+    <span>{{ 'products.product.quantity_rules.increment' | t: quantity: variant.quantity_rule.increment }}</span>
+  {%- endif -%}
+  {%- if variant.quantity_rule.min > 1 -%}
+    <span>{{ 'products.product.quantity_rules.min' | t: quantity: variant.quantity_rule.min }}</span>
+  {%- endif -%}
+  {%- if variant.quantity_rule.max != nil -%}
+    <span>{{ 'products.product.quantity_rules.max' | t: quantity: variant.quantity_rule.max }}</span>
+  {%- endif -%}
+</p>
+
+{% stylesheet %}
+  .fl-qty-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 6px 0 0;
+    font-size: 0.8125em;
+    color: var(--color-muted);
+  }
+{% endstylesheet %}

@@ -1,0 +1,22 @@
+{% doc %}
+  Renders a date in full, in the storefront language: "December 21, 2026" in
+  English, "21 décembre 2026" in French, with "1er" for the first of the month
+  in French (no strftime pattern can write it). The month name comes from the
+  locale's date_formats.month, so Shopify translates it.
+
+  @param {string} date - a date or timestamp (article.published_at, order.created_at…)
+
+  @example
+  {% render 'date-long', date: article.published_at %}
+{% enddoc %}
+
+{%- liquid
+  assign date_day = date | date: '%-d'
+  assign date_month = date | date: format: 'month'
+  assign date_year = date | date: '%Y'
+  if date_day == '1'
+    echo 'general.date.long_first' | t: month: date_month, year: date_year
+  else
+    echo 'general.date.long' | t: day: date_day, month: date_month, year: date_year
+  endif
+-%}

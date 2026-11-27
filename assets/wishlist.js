@@ -63,6 +63,9 @@
   });
 
   document.addEventListener('shopify:section:load', () => sync());
+  // Nothing is held per section (one delegated listener, no timer, no
+  // observer): a section removed in the editor leaves nothing to clean up.
+  document.addEventListener('shopify:section:unload', () => sync());
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => sync());

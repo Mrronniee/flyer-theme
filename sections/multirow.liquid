@@ -77,6 +77,8 @@
         class="fl-multirow__row fl-multirow__row--{{ img_width }}{% if reverse %} fl-multirow__row--reverse{% endif %}"
         {{ block.shopify_attributes }}
       >
+        {%- comment -%} Image first or last in the markup, as on screen (no CSS order). {%- endcomment -%}
+        {%- capture media_html -%}
         <div class="fl-multirow__media fl-media fl-multirow__media--{{ section.settings.image_height }}">
           {%- liquid
             # First section of the page: the first row holds the largest paint and is
@@ -107,6 +109,8 @@
             {{ 'lifestyle-2' | placeholder_svg_tag: 'fl-multirow__ph' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
           {%- endif -%}
         </div>
+        {%- endcapture -%}
+        {%- unless reverse -%}{{ media_html }}{%- endunless -%}
 
         <div class="fl-multirow__content fl-box color-{{ section.settings.row_color_scheme }}">
           {%- if block.settings.caption != blank -%}
@@ -129,6 +133,7 @@
             </div>
           {%- endif -%}
         </div>
+        {%- if reverse -%}{{ media_html }}{%- endif -%}
       </div>
     {%- else -%}
       {%- if request.design_mode -%}
@@ -224,10 +229,6 @@
 
     .fl-multirow__row--large.fl-multirow__row--reverse {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
-
-    .fl-multirow__row--reverse .fl-multirow__media {
-      order: 2;
     }
 
     .fl-multirow__content {
@@ -443,7 +444,7 @@
           "type": "richtext",
           "id": "text",
           "label": "t:labels.text",
-          "default": "<p>Pair a large image with a short story. Use this space to walk customers through your process, your materials, or the people behind the brand.</p>"
+          "default": "<p>Our pieces are sewn in small runs by a family workshop, from fabrics chosen for how they wear over the years.</p>"
         },
         {
           "type": "text",

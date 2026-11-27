@@ -46,7 +46,7 @@
             if forloop.index <= 3
               assign img_loading = 'eager'
             endif
-            assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 24
+            assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 24, '…'
           -%}
           <li class="{{ card_classes }}">
             <div class="fl-blog__media">
@@ -67,7 +67,7 @@
 
             {%- if section.settings.show_date -%}
               <time class="fl-blog__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
-                {{- article.published_at | date: format: 'month_day_year' -}}
+                {%- render 'date-long', date: article.published_at -%}
               </time>
             {%- endif -%}
 
@@ -177,8 +177,10 @@
     transition: transform 0.4s ease;
   }
 
-  .fl-blog__item:hover .fl-blog__media img {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    .fl-blog__item:hover .fl-blog__media img {
+      transform: scale(1.03);
+    }
   }
 
   .fl-blog__date {
@@ -202,8 +204,10 @@
     inset: 0;
   }
 
-  .fl-blog__link:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .fl-blog__link:hover {
+      text-decoration: underline;
+    }
   }
 
   .fl-blog__excerpt {
@@ -220,8 +224,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .fl-blog__item:hover .fl-blog__more {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-blog__item:hover .fl-blog__more {
+      color: var(--color-ink);
+    }
   }
 
   .fl-blog__empty {
@@ -233,9 +239,11 @@
     color: var(--color-muted);
   }
 
-  a.fl-pagination__item:hover {
-    color: var(--color-ink);
-    background: var(--color-surface);
+  @media (hover: hover) {
+    a.fl-pagination__item:hover {
+      color: var(--color-ink);
+      background: var(--color-surface);
+    }
   }
 
 

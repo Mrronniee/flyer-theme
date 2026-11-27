@@ -13,6 +13,7 @@
   {% render 'address-fields', form: form, uid: address.id %}
 {% enddoc %}
 
+<p class="fl-form-note">{{ 'general.forms.required_note' | t }}</p>
 <div class="fl-account__grid">
   <div class="fl-field">
     <label class="fl-label" for="FlAddrFirst-{{ uid }}">{{ 'customer.addresses.first_name' | t }}</label>
@@ -30,7 +31,7 @@
     >
     {%- if form.errors contains 'first_name' -%}
       <p class="fl-field__error" id="FlAddrFirst-{{ uid }}-error">
-        {{- form.errors.translated_fields['first_name'] | capitalize }} {{ form.errors.messages['first_name'] -}}
+        {{- form.errors.translated_fields['first_name'] }} {{ form.errors.messages['first_name'] -}}
       </p>
     {%- endif -%}
   </div>
@@ -51,7 +52,7 @@
     >
     {%- if form.errors contains 'last_name' -%}
       <p class="fl-field__error" id="FlAddrLast-{{ uid }}-error">
-        {{- form.errors.translated_fields['last_name'] | capitalize }} {{ form.errors.messages['last_name'] -}}
+        {{- form.errors.translated_fields['last_name'] }} {{ form.errors.messages['last_name'] -}}
       </p>
     {%- endif -%}
   </div>
@@ -72,17 +73,22 @@
     >
     {%- if form.errors contains 'company' -%}
       <p class="fl-field__error" id="FlAddrCompany-{{ uid }}-error">
-        {{- form.errors.translated_fields['company'] | capitalize }} {{ form.errors.messages['company'] -}}
+        {{- form.errors.translated_fields['company'] }} {{ form.errors.messages['company'] -}}
       </p>
     {%- endif -%}
   </div>
 
   <div class="fl-field fl-account__field--full">
-    <label class="fl-label" for="FlAddrOne-{{ uid }}">{{ 'customer.addresses.address1' | t }}</label>
+    <label class="fl-label" for="FlAddrOne-{{ uid }}">
+      {{- 'customer.addresses.address1' | t -}}
+      <span class="fl-label__req" aria-hidden="true">*</span>
+    </label>
     <input
       class="fl-input"
       type="text"
       id="FlAddrOne-{{ uid }}"
+      required
+      aria-required="true"
       {% if form.errors contains 'address1' %}
         aria-invalid="true"
         aria-describedby="FlAddrOne-{{ uid }}-error"
@@ -93,7 +99,7 @@
     >
     {%- if form.errors contains 'address1' -%}
       <p class="fl-field__error" id="FlAddrOne-{{ uid }}-error">
-        {{- form.errors.translated_fields['address1'] | capitalize }} {{ form.errors.messages['address1'] -}}
+        {{- form.errors.translated_fields['address1'] }} {{ form.errors.messages['address1'] -}}
       </p>
     {%- endif -%}
   </div>
@@ -114,17 +120,22 @@
     >
     {%- if form.errors contains 'address2' -%}
       <p class="fl-field__error" id="FlAddrTwo-{{ uid }}-error">
-        {{- form.errors.translated_fields['address2'] | capitalize }} {{ form.errors.messages['address2'] -}}
+        {{- form.errors.translated_fields['address2'] }} {{ form.errors.messages['address2'] -}}
       </p>
     {%- endif -%}
   </div>
 
   <div class="fl-field">
-    <label class="fl-label" for="FlAddrCity-{{ uid }}">{{ 'customer.addresses.city' | t }}</label>
+    <label class="fl-label" for="FlAddrCity-{{ uid }}">
+      {{- 'customer.addresses.city' | t -}}
+      <span class="fl-label__req" aria-hidden="true">*</span>
+    </label>
     <input
       class="fl-input"
       type="text"
       id="FlAddrCity-{{ uid }}"
+      required
+      aria-required="true"
       {% if form.errors contains 'city' %}
         aria-invalid="true"
         aria-describedby="FlAddrCity-{{ uid }}-error"
@@ -135,7 +146,7 @@
     >
     {%- if form.errors contains 'city' -%}
       <p class="fl-field__error" id="FlAddrCity-{{ uid }}-error">
-        {{- form.errors.translated_fields['city'] | capitalize }} {{ form.errors.messages['city'] -}}
+        {{- form.errors.translated_fields['city'] }} {{ form.errors.messages['city'] -}}
       </p>
     {%- endif -%}
   </div>
@@ -156,16 +167,21 @@
     >
     {%- if form.errors contains 'zip' -%}
       <p class="fl-field__error" id="FlAddrZip-{{ uid }}-error">
-        {{- form.errors.translated_fields['zip'] | capitalize }} {{ form.errors.messages['zip'] -}}
+        {{- form.errors.translated_fields['zip'] }} {{ form.errors.messages['zip'] -}}
       </p>
     {%- endif -%}
   </div>
 
   <div class="fl-field fl-account__field--full">
-    <label class="fl-label" for="FlAddrCountry-{{ uid }}">{{ 'customer.addresses.country' | t }}</label>
+    <label class="fl-label" for="FlAddrCountry-{{ uid }}">
+      {{- 'customer.addresses.country' | t -}}
+      <span class="fl-label__req" aria-hidden="true">*</span>
+    </label>
     <select
       class="fl-select"
       id="FlAddrCountry-{{ uid }}"
+      required
+      aria-required="true"
       {% if form.errors contains 'country' %}
         aria-invalid="true"
         aria-describedby="FlAddrCountry-{{ uid }}-error"
@@ -179,16 +195,22 @@
     </select>
     {%- if form.errors contains 'country' -%}
       <p class="fl-field__error" id="FlAddrCountry-{{ uid }}-error">
-        {{- form.errors.translated_fields['country'] | capitalize }} {{ form.errors.messages['country'] -}}
+        {{- form.errors.translated_fields['country'] }} {{ form.errors.messages['country'] -}}
       </p>
     {%- endif -%}
   </div>
 
   <div class="fl-field fl-account__field--full" data-province-wrapper="{{ uid }}" hidden>
-    <label class="fl-label" for="FlAddrProvince-{{ uid }}">{{ 'customer.addresses.province' | t }}</label>
+    <label class="fl-label" for="FlAddrProvince-{{ uid }}">
+      {{- 'customer.addresses.province' | t -}}
+      <span class="fl-label__req" aria-hidden="true">*</span>
+    </label>
     <select
       class="fl-select"
       id="FlAddrProvince-{{ uid }}"
+      required
+      aria-required="true"
+      disabled
       {% if form.errors contains 'province' %}
         aria-invalid="true"
         aria-describedby="FlAddrProvince-{{ uid }}-error"
@@ -199,7 +221,7 @@
     ></select>
     {%- if form.errors contains 'province' -%}
       <p class="fl-field__error" id="FlAddrProvince-{{ uid }}-error">
-        {{- form.errors.translated_fields['province'] | capitalize }} {{ form.errors.messages['province'] -}}
+        {{- form.errors.translated_fields['province'] }} {{ form.errors.messages['province'] -}}
       </p>
     {%- endif -%}
   </div>
@@ -220,7 +242,7 @@
     >
     {%- if form.errors contains 'phone' -%}
       <p class="fl-field__error" id="FlAddrPhone-{{ uid }}-error">
-        {{- form.errors.translated_fields['phone'] | capitalize }} {{ form.errors.messages['phone'] -}}
+        {{- form.errors.translated_fields['phone'] }} {{ form.errors.messages['phone'] -}}
       </p>
     {%- endif -%}
   </div>

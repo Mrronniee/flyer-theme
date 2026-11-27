@@ -71,7 +71,7 @@
                 {{
                   collection.products.first.featured_image
                   | image_url: width: 900
-                  | image_tag: widths: '300, 450, 600, 900', sizes: coll_sizes, alt: collection.title, loading: img_loading, fetchpriority: img_priority
+                  | image_tag: widths: '300, 450, 600, 900', sizes: coll_sizes, alt: collection.products.first.featured_image.alt, loading: img_loading, fetchpriority: img_priority
                 }}
               {%- else -%}
                 {{ 'collection-1' | placeholder_svg_tag: 'fl-collections__placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
@@ -168,8 +168,10 @@
     transition: transform 0.4s ease;
   }
 
-  .fl-collections__link:hover .fl-collections__media img {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    .fl-collections__link:hover .fl-collections__media img {
+      transform: scale(1.03);
+    }
   }
 
   .fl-collections__info {

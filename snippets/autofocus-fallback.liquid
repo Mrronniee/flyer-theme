@@ -1,6 +1,9 @@
 {% doc %}
   Keeps a submitted form's error state to that form alone, and puts the focus
-  on it.
+  on it. The message to focus carries data-autofocus, not the autofocus
+  attribute: the browser would move the focus while the page is still being
+  read, out of the reading order; the script focuses it once the page has
+  loaded.
 
   Several forms of a page can post to the same address — the contact form and
   the footer newsletter both post to /contact — and Shopify then renders the
@@ -32,9 +35,8 @@
 
 <script>
   (function () {
-    if (!location.hash) return;
-
     function submittedForm() {
+      if (!location.hash) return null;
       var target;
       try {
         target = document.querySelector(decodeURIComponent(location.hash));
@@ -54,7 +56,7 @@
         // .fl-form-status covers both the error summary and the success
         // message: Shopify renders form.posted_successfully? in every form of
         // the page too, so a success leaks the same way an error does.
-        var messages = form.querySelectorAll('.fl-form-status, .fl-field__error');
+        var messages = form.querySelectorAll('.fl-form-status, .fl-form-status__line, .fl-field__error');
         if (!messages.length) continue;
 
         var cleared = [];
@@ -66,7 +68,7 @@
         var marked = form.querySelectorAll('[aria-invalid="true"]');
         for (var k = 0; k < marked.length; k++) {
           marked[k].removeAttribute('aria-invalid');
-          marked[k].removeAttribute('autofocus');
+          marked[k].removeAttribute('data-autofocus');
           var describedby = marked[k].getAttribute('aria-describedby');
           if (describedby && cleared.indexOf(describedby) !== -1) {
             marked[k].removeAttribute('aria-describedby');
@@ -83,7 +85,7 @@
       if (active && active !== document.body) return;
       // Prefer the form Shopify anchored to; fall back to the first marked
       // element so a page with a single form keeps its previous behaviour.
-      var el = (sent && sent.querySelector('[autofocus]')) || document.querySelector('[autofocus]');
+      var el = (sent && sent.querySelector('[data-autofocus]')) || document.querySelector('[data-autofocus]');
       if (el) el.focus();
     }
 

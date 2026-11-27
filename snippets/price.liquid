@@ -10,7 +10,7 @@
   @param {object} product - product object
   @param {object} [variant] - show this variant's price instead of the product minimum
   @param {number} [price] - raw price when no product is given
-  @param {boolean} [show_from] - prefix "From" when the price varies (default true)
+  @param {boolean} [show_from] - write "From 12 €" when the price varies (default true)
 
   @example
   {% render 'price', product: product %}
@@ -54,6 +54,24 @@
     assign compare_amount = compare | money
     assign unit_amount = sel_variant.unit_price | money
   endif
+
+  # Omnibus (EU): the lowest price of the 30 days before the reduction, from
+  # the flyer.prior_price metafield (money, storefront access) of the variant,
+  # or of the product. See docs/INSTALLATION.md.
+  assign prior_amount = blank
+  if on_sale and sel_variant
+    assign prior = sel_variant.metafields.flyer.prior_price.value
+    if prior == blank and product
+      assign prior = product.metafields.flyer.prior_price.value
+    endif
+    if prior != blank
+      if settings.currency_code_enabled
+        assign prior_amount = prior | money_with_currency
+      else
+        assign prior_amount = prior | money
+      endif
+    endif
+  endif
 -%}
 
 {%- comment -%}
@@ -67,27 +85,24 @@
   {%- unless available -%}
     <span class="visually-hidden">{{ 'products.card.sold_out' | t }}</span>
   {%- endunless -%}
-  {%- if show_from and varies -%}
-    <span class="fl-price__from">{{ 'products.card.from' | t }}</span>
-  {%- endif -%}
   {%- if on_sale -%}
     <span class="visually-hidden">{{ 'products.card.sale_price' | t }}</span>
   {%- endif -%}
-  <span class="fl-price__current">{{ amount }}</span>
+  {%- if show_from and varies -%}
+    <span class="fl-price__current">{{ 'products.card.from_price_html' | t: price: amount }}</span>
+  {%- else -%}
+    <span class="fl-price__current">{{ amount }}</span>
+  {%- endif -%}
   {%- if on_sale -%}
     <s class="fl-price__compare">
       <span class="visually-hidden">{{ 'products.card.regular_price' | t }}</span>
       {{- compare_amount -}}
     </s>
   {%- endif -%}
+  {%- if prior_amount != blank -%}
+    <span class="fl-price__prior">{{ 'products.card.prior_price_html' | t: price: prior_amount }}</span>
+  {%- endif -%}
   {%- if sel_variant.unit_price_measurement -%}
-    <span class="fl-price__unit">
-      {{ unit_amount }}
-      /
-      {%- if sel_variant.unit_price_measurement.reference_value != 1 -%}
-        {{ sel_variant.unit_price_measurement.reference_value }}
-      {%- endif -%}
-      {{ sel_variant.unit_price_measurement.reference_unit }}
-    </span>
+    {% render 'unit-price', price: unit_amount, measurement: sel_variant.unit_price_measurement, class: 'fl-price__unit' %}
   {%- endif -%}
 </span>

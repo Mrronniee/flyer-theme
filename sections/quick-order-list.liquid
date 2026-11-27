@@ -35,6 +35,12 @@
 
     {%- if col == blank or col.products.size == 0 -%}
       <p class="fl-qol__empty">{{ 'collections.general.no_products' | t }}</p>
+      <p class="fl-qol__empty-action">
+        <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
+          {{- 'collections.general.view_all_products' | t -}}
+          <span class="visually-hidden"> {{ collections.all.title | escape }}</span>
+        </a>
+      </p>
     {%- else -%}
       {%- paginate col.products by 20 -%}
         <fl-quick-order
@@ -118,7 +124,7 @@
                       </td>
 
                       <td class="fl-qol__cell fl-qol__cell--order">
-                        {%- if variant.available -%}
+                        {%- if variant.available and product.requires_selling_plan == false -%}
                           <form
                             action="{{ routes.cart_add_url }}"
                             method="post"
@@ -137,9 +143,13 @@
                               class="fl-input fl-qol__qty"
                               type="number"
                               name="quantity"
-                              value="1"
-                              min="1"
-                              step="1"
+                              value="{{ variant.quantity_rule.min }}"
+                              min="{{ variant.quantity_rule.min }}"
+                              step="{{ variant.quantity_rule.increment }}"
+                              {% if variant.quantity_rule.max != nil %}
+                                max="{{ variant.quantity_rule.max }}"
+                              {% endif %}
+                              aria-describedby="FlQol-{{ row_id }}-rules"
                               inputmode="numeric"
                               autocomplete="off"
                               data-qol-qty
@@ -148,7 +158,15 @@
                               {{- 'products.card.quick_add' | t -}}
                               <span class="visually-hidden"> — {{ row_name | escape }}</span>
                             </button>
+                            {%- assign qol_rules_id = 'FlQol-' | append: row_id | append: '-rules' -%}
+                            {% render 'quantity-rules', variant: variant, id: qol_rules_id %}
                           </form>
+                        {%- elsif variant.available -%}
+                          {%- comment -%} Sold only with a selling plan: the plan is chosen on the product page. {%- endcomment -%}
+                          <a class="fl-btn fl-btn--secondary fl-qol__add" href="{{ variant.url }}">
+                            {{- 'products.card.choose_options' | t -}}
+                            <span class="visually-hidden"> — {{ row_name | escape }}</span>
+                          </a>
                         {%- else -%}
                           <span class="fl-qol__note">{{ 'products.card.sold_out' | t }}</span>
                         {%- endif -%}
@@ -166,6 +184,7 @@
             </button>
             <a class="fl-btn fl-btn--secondary" href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a>
             <p class="fl-qol__status" role="status" aria-live="polite" data-qol-status></p>
+            <p class="fl-qol__status fl-qol__status--error" role="alert" data-qol-error></p>
           </div>
         </fl-quick-order>
 
@@ -313,8 +332,10 @@
     text-decoration: none;
   }
 
-  .fl-qol__title:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .fl-qol__title:hover {
+      text-decoration: underline;
+    }
   }
 
   .fl-qol__variant {
@@ -376,13 +397,23 @@
 
   /* critical.css hides empty paragraphs; the live region has to stay in the
      accessibility tree for its first update to be announced. */
+  .fl-qol__status--error {
+    color: var(--color-ink);
+  }
+
+  .fl-qol__empty-action {
+    margin-block-start: 16px;
+  }
+
   .fl-qol__status:empty {
     display: block;
   }
 
-  a.fl-pagination__item:hover {
-    color: var(--color-ink);
-    background: var(--color-surface);
+  @media (hover: hover) {
+    a.fl-pagination__item:hover {
+      color: var(--color-ink);
+      background: var(--color-surface);
+    }
   }
 
 {% endstylesheet %}
@@ -397,6 +428,7 @@
           this.ready = true;
           this.isBusy = false;
           this.statusEl = this.querySelector('[data-qol-status]');
+          this.errorEl = this.querySelector('[data-qol-error]');
           this.addAllBtn = this.querySelector('[data-qol-add-all]');
 
           // Rows ship at 1 so the no-JS button adds something sensible; once the
@@ -425,7 +457,19 @@
           Array.prototype.forEach.call(inputs, callback);
         }
 
+        // Errors go to the role="alert" region, read at once; the polite
+        // region only carries progress and success.
+        setError(message) {
+          if (this.statusEl) this.statusEl.textContent = '';
+          if (!this.errorEl) return;
+          this.errorEl.textContent = '';
+          window.requestAnimationFrame(() => {
+            this.errorEl.textContent = message;
+          });
+        }
+
         setStatus(message) {
+          if (this.errorEl) this.errorEl.textContent = '';
           if (!this.statusEl) return;
           // Clearing first makes screen readers announce a repeated message.
           this.statusEl.textContent = '';
@@ -453,7 +497,7 @@
           if (this.isBusy) return;
           const items = this.collect();
           if (items.length === 0) {
-            this.setStatus(this.dataset.emptyText);
+            this.setError(this.dataset.emptyText);
             return;
           }
 
@@ -494,7 +538,7 @@
               } catch (error) {
                 // keep the generic fallback message
               }
-              this.setStatus(message);
+              this.setError(message);
               return;
             }
             this.eachQty((input) => {
@@ -503,7 +547,7 @@
             this.setStatus(this.dataset.addedText);
             await this.notify(await response.json().catch(() => null));
           } catch (error) {
-            this.setStatus(this.dataset.errorText);
+            this.setError(this.dataset.errorText);
           } finally {
             if (this.addAllBtn) {
               this.addAllBtn.disabled = false;
@@ -535,6 +579,7 @@
             const response = await fetch(this.dataset.cartUrl + '.js', {
               headers: { Accept: 'application/json' }
             });
+            if (!response.ok) return;
             const cart = await response.json();
             if (!cart || typeof cart.item_count !== 'number') return;
             document.dispatchEvent(

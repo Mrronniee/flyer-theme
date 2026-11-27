@@ -1,0 +1,200 @@
+{% doc %}
+  Recipient fields of a gift card product, rendered inside the product form.
+  Shopify mails the card to the recipient when the line carries these
+  properties, the checkbox (__shopify_send_gift_card_to_recipient) being the
+  switch. With JavaScript the fields only show, and are only sent, once the
+  checkbox is ticked; the recipient email is then required. The name is
+  capped at 255 characters and the message at 200 (with a live counter), and
+  the sending date stays between today and 90 days ahead, as Shopify requires.
+
+  @param {string} id_prefix - unique prefix for the field ids (the product form id)
+
+  @example
+  {% render 'gift-card-recipient', id_prefix: product_form_id %}
+{% enddoc %}
+
+{%- liquid
+  assign gift_today = 'now' | date: '%Y-%m-%d'
+  assign gift_latest = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d'
+  assign count_one = 'products.product.gift_card.characters_left' | t: count: 1 | replace: '1', '[count]'
+  assign count_other = 'products.product.gift_card.characters_left' | t: count: 200 | replace: '200', '[count]'
+-%}
+<fl-gift-recipient class="fl-gift-recipient">
+  <div class="fl-gift-recipient__switch">
+    <input
+      type="checkbox"
+      id="{{ id_prefix }}-send"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="on"
+      data-gift-switch
+    >
+    <label for="{{ id_prefix }}-send">
+      {{- 'products.product.gift_card.send_to_recipient' | t -}}
+    </label>
+  </div>
+
+  <fieldset class="fl-gift-recipient__fields" data-gift-fields>
+    <legend class="visually-hidden">{{ 'products.product.gift_card.recipient_legend' | t }}</legend>
+    <p class="fl-form-note">{{ 'general.forms.required_note' | t }}</p>
+
+    <div class="fl-field">
+      <label class="fl-label" for="{{ id_prefix }}-email">
+        {{- 'products.product.gift_card.recipient_email' | t -}}
+        <span class="fl-label__req" aria-hidden="true">*</span>
+      </label>
+      <input
+        type="email"
+        id="{{ id_prefix }}-email"
+        class="fl-input"
+        name="properties[Recipient email]"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        required
+        aria-required="true"
+      >
+    </div>
+
+    <div class="fl-field">
+      <label class="fl-label" for="{{ id_prefix }}-name">
+        {{- 'products.product.gift_card.recipient_name' | t -}}
+      </label>
+      <input
+        type="text"
+        id="{{ id_prefix }}-name"
+        class="fl-input"
+        name="properties[Recipient name]"
+        maxlength="255"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="fl-field">
+      <label class="fl-label" for="{{ id_prefix }}-message">
+        {{- 'products.product.gift_card.message' | t -}}
+      </label>
+      <textarea
+        id="{{ id_prefix }}-message"
+        class="fl-textarea"
+        name="properties[Message]"
+        rows="3"
+        maxlength="200"
+        aria-describedby="{{ id_prefix }}-message-help {{ id_prefix }}-message-count"
+        data-gift-message
+      ></textarea>
+      <span class="fl-gift-recipient__help" id="{{ id_prefix }}-message-help">
+        {{- 'products.product.gift_card.message_limit' | t -}}
+      </span>
+      <span
+        class="fl-gift-recipient__help"
+        id="{{ id_prefix }}-message-count"
+        aria-live="polite"
+        data-gift-count
+        data-one="{{ count_one }}"
+        data-other="{{ count_other }}"
+      ></span>
+    </div>
+
+    <div class="fl-field">
+      <label class="fl-label" for="{{ id_prefix }}-send-on">
+        {{- 'products.product.gift_card.send_on' | t -}}
+      </label>
+      <input
+        type="date"
+        id="{{ id_prefix }}-send-on"
+        class="fl-input"
+        name="properties[Send on]"
+        min="{{ gift_today }}"
+        max="{{ gift_latest }}"
+        aria-describedby="{{ id_prefix }}-send-on-help"
+      >
+      <span class="fl-gift-recipient__help" id="{{ id_prefix }}-send-on-help">
+        {{- 'products.product.gift_card.send_on_limit' | t -}}
+      </span>
+    </div>
+  </fieldset>
+</fl-gift-recipient>
+
+{% stylesheet %}
+  .fl-gift-recipient {
+    display: block;
+    margin-block-end: 16px;
+  }
+
+  .fl-gift-recipient__switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  .fl-gift-recipient__fields {
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .fl-gift-recipient__fields[hidden] {
+    display: none;
+  }
+
+  .fl-gift-recipient__help {
+    display: block;
+    margin-block-start: 6px;
+    font-size: 0.8125em;
+    color: var(--color-muted);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('fl-gift-recipient')) {
+    customElements.define(
+      'fl-gift-recipient',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.toggle = this.querySelector('[data-gift-switch]');
+          this.fields = this.querySelector('[data-gift-fields]');
+          this.message = this.querySelector('[data-gift-message]');
+          this.counter = this.querySelector('[data-gift-count]');
+          if (!this.toggle || !this.fields) return;
+          this.onToggle = () => this.sync();
+          this.toggle.addEventListener('change', this.onToggle);
+          if (this.message && this.counter) {
+            this.onInput = () => this.scheduleCount();
+            this.message.addEventListener('input', this.onInput);
+          }
+          this.sync();
+        }
+
+        disconnectedCallback() {
+          if (this.toggle) this.toggle.removeEventListener('change', this.onToggle);
+          if (this.message && this.onInput) this.message.removeEventListener('input', this.onInput);
+          window.clearTimeout(this.timer);
+        }
+
+        // Unticked: the fields are hidden and disabled, so nothing is sent and
+        // the required email does not block a buyer who keeps the card.
+        sync() {
+          const on = this.toggle.checked;
+          this.fields.disabled = !on;
+          this.fields.hidden = !on;
+        }
+
+        // The counter is announced once typing pauses, not at every key.
+        scheduleCount() {
+          window.clearTimeout(this.timer);
+          this.timer = window.setTimeout(() => this.updateCount(), 500);
+        }
+
+        updateCount() {
+          const max = parseInt(this.message.getAttribute('maxlength'), 10) || 200;
+          const left = Math.max(0, max - this.message.value.length);
+          const lang = document.documentElement.lang || 'en';
+          const form = new Intl.PluralRules(lang).select(left) === 'one' ? 'one' : 'other';
+          const template = this.counter.dataset[form] || '';
+          this.counter.textContent = template.replace('[count]', String(left));
+        }
+      }
+    );
+  }
+{% endjavascript %}

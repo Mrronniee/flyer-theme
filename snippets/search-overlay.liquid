@@ -1,8 +1,9 @@
 {% doc %}
   Full-screen search overlay (top sheet) with predictive search results.
-  Custom element <fl-search> fetches the Predictive Search JSON API
-  (products, pages, articles, query suggestions) and renders grouped
-  results with product thumbnails and prices.
+  Custom element <fl-search> asks the Predictive Search API for query
+  suggestions, products, collections, pages and articles, rendered by the
+  server in sections/predictive-search.liquid (Section Rendering API): the
+  texts, prices and images come from Liquid, nothing is formatted here.
 
   Theme settings honoured:
   - Search > Enable search suggestions — when off, no JSON request is ever
@@ -21,20 +22,7 @@
   {% render 'search-overlay' %}
 {% enddoc %}
 
-{%- liquid
-  assign predictive = settings.predictive_search_enabled
-  # Same resolution as snippets/price.liquid: suggestion prices must match
-  # the server-rendered cards when "Show currency codes" is on. A sample
-  # amount (1,234,567.89) goes through the same money filter, so it carries
-  # the currency the visitor browses in (symbol, code, separators, decimals);
-  # shop.money_format is the store currency's format, which put the store
-  # symbol next to amounts converted for another market.
-  if settings.currency_code_enabled
-    assign money_sample = 123456789 | money_with_currency | strip_html
-  else
-    assign money_sample = 123456789 | money | strip_html
-  endif
--%}
+{%- assign predictive = settings.predictive_search_enabled -%}
 
 <fl-search
   class="fl-search"
@@ -42,24 +30,9 @@
   {% if predictive %}
     data-predictive="true"
     data-predictive-url="{{ routes.predictive_search_url }}"
-    data-currency="{{ cart.currency.iso_code }}"
-    data-money-sample="{{ money_sample | escape_once }}"
     data-label-loading="{{ 'accessibility.loading' | t }}"
-    data-label-empty="{{ 'search.no_results_html' | t: terms: '%TERMS%' }}"
-    data-label-results-one="{{ 'search.results_for_html' | t: count: 1, terms: '%TERMS%' | replace: '1', '%COUNT%' }}"
-    data-label-results="{{ 'search.results_for_html' | t: count: 2, terms: '%TERMS%' | replace: '2', '%COUNT%' }}"
-    data-label-from="{{ 'products.card.from' | t }}"
-    data-label-suggestions="{{ 'search.suggestions' | t }}"
-    data-label-products="{{ 'search.products' | t }}"
-    data-label-pages="{{ 'search.pages' | t }}"
-    data-label-articles="{{ 'search.articles' | t }}"
     data-label-error="{{ 'search.suggestions_error' | t }}"
-    {% if settings.predictive_search_show_vendor %}
-      data-show-vendor="true"
-    {% endif %}
-    {% if settings.predictive_search_show_price %}
-      data-show-price="true"
-    {% endif %}
+    data-label-retry="{{ 'search.retry_later' | t }}"
   {% endif %}
 >
   <div
@@ -255,8 +228,10 @@
     cursor: pointer;
   }
 
-  .fl-search__clear:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-search__clear:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-search__form:has(.fl-search__input:placeholder-shown) .fl-search__clear {
@@ -276,9 +251,11 @@
     cursor: pointer;
   }
 
-  .fl-search__close:hover,
-  .fl-search__submit:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-search__close:hover,
+    .fl-search__submit:hover {
+      color: var(--color-ink);
+    }
   }
 
   .fl-search__submit {
@@ -297,113 +274,40 @@
     display: none;
   }
 
-  .fl-search__groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 28px 40px;
-    margin-top: 24px;
-  }
+  
 
-  .fl-search__groups:empty {
-    display: none;
-    margin: 0;
-  }
+  
 
-  .fl-search__group {
-    min-width: 0;
-  }
+  
 
-  .fl-search__group--products {
-    grid-column: 1 / -1;
-  }
+  
 
-  .fl-search__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+  
 
-  .fl-search__list--products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 8px 28px;
-  }
+  
 
-  .fl-search__link {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 2px 0;
-    color: var(--color-ink);
-    text-decoration: none;
-  }
+  
 
-  .fl-search__link:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+  
 
-  .fl-search__product {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 14px;
-    align-items: center;
-    padding: 6px 0;
-    color: inherit;
-    text-decoration: none;
-  }
+  
 
-  .fl-search__thumb {
-    display: block;
-    width: 56px;
-    aspect-ratio: var(--card-ratio);
-    object-fit: cover;
-    border-radius: var(--radius-btn);
-    background: var(--color-surface);
-  }
+  
 
-  .fl-search__product-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
+  
 
-  .fl-search__product-title {
-    font-weight: 500;
-    font-size: 0.9375em;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  /* The whole title, always (Theme Store): a long one wraps. */
+  
 
   /* The suggestion picked with the arrow keys (aria-activedescendant): focus
      stays in the field, so the ring is drawn here. */
-  .fl-search__link.is-active,
-  .fl-search__product.is-active {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
-  }
+  
 
-  .fl-search__product:hover .fl-search__product-title {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+  
 
-  .fl-search__product-price,
-  .fl-search__product-vendor {
-    font-size: 0.875em;
-    color: var(--color-muted);
-  }
+  
 
-  .fl-search__product-vendor {
-    overflow: hidden;
-    font-size: 0.75em;
-    letter-spacing: 0.08em;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
+  
 
   .fl-search__viewall {
     display: inline-flex;
@@ -430,6 +334,18 @@
       font-size: 1.0625em;
     }
   }
+
+  .fl-search__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px 40px;
+    margin-top: 24px;
+  }
+
+  .fl-search__groups:empty {
+    display: none;
+    margin: 0;
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -447,27 +363,19 @@
       // Theme setting: Search > Enable search suggestions. When off, the
       // element never touches the JSON API and the form submits normally.
       this.predictive = this.dataset.predictive === 'true';
-      this.showVendor = this.dataset.showVendor === 'true';
-      this.showPrice = this.dataset.showPrice === 'true';
 
       // Both come from the routes object (locale- and market-aware); the
       // predictive one is only written, and only read, when predictive is on.
       this.predictiveUrl = this.dataset.predictiveUrl;
       this.searchUrl = this.dataset.searchUrl;
-      this.currency = this.dataset.currency || 'USD';
-      this.moneySample = this.dataset.moneySample || '';
+      // Every text is translated in Liquid and read here; none is written
+      // in the script, so nothing shows in another language.
       this.labels = {
-        loading: this.dataset.labelLoading || 'Loading',
-        empty: this.dataset.labelEmpty || 'No results for %TERMS%',
-        results: this.dataset.labelResults || '%COUNT% results for %TERMS%',
-        resultsOne: this.dataset.labelResultsOne || '%COUNT% result for %TERMS%',
-        from: this.dataset.labelFrom || 'From',
-        suggestions: this.dataset.labelSuggestions || 'Suggestions',
-        products: this.dataset.labelProducts || 'Products',
-        pages: this.dataset.labelPages || 'Pages',
-        articles: this.dataset.labelArticles || 'Articles',
-        error: this.dataset.labelError || ''
+        loading: this.dataset.labelLoading || '',
+        error: this.dataset.labelError || '',
+        retry: this.dataset.labelRetry || ''
       };
+      this.retryAfter = 0;
       this.activeIndex = -1;
 
       this._onDocClick = (event) => {
@@ -651,204 +559,59 @@
         this.renderEmpty();
         return;
       }
+      // After a 429, Shopify says when to come back (Retry-After): no request
+      // is sent before then, so the field never fires a burst of refusals.
+      if (Date.now() < this.retryAfter) {
+        this.setStatus(this.labels.retry);
+        return;
+      }
       this.controller = new AbortController();
       this.setStatus(this.labels.loading);
-      const endpoint =
-        this.predictiveUrl +
-        '.json?q=' +
-        encodeURIComponent(query) +
-        '&resources[type]=query,product,page,article&resources[limit]=8&resources[limit_scope]=each';
+      const url = new URL(this.predictiveUrl, window.location.origin);
+      url.searchParams.set('q', query);
+      url.searchParams.set('resources[type]', 'query,product,collection,page,article');
+      url.searchParams.set('resources[limit]', '8');
+      url.searchParams.set('resources[limit_scope]', 'each');
+      url.searchParams.set('resources[options][unavailable_products]', 'last');
+      url.searchParams.set('section_id', 'predictive-search');
       try {
-        const res = await fetch(endpoint, {
-          signal: this.controller.signal,
-          headers: { Accept: 'application/json' }
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const found = (data && data.resources && data.resources.results) || {};
-        this.render(found.queries || [], found.products || [], found.pages || [], found.articles || [], query);
+        const res = await fetch(url.toString(), { signal: this.controller.signal });
+        if (!res.ok) {
+          // 429: Shopify says when to come back (Retry-After). Every refusal
+          // (422, 417, 429, 5xx) ends in the catch below, which says so.
+          if (res.status === 429) {
+            const wait = parseInt(res.headers.get('Retry-After'), 10);
+            this.retryAfter = Date.now() + (Number.isNaN(wait) ? 5 : wait) * 1000;
+          }
+          throw new Error('HTTP ' + res.status);
+        }
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        this.render(doc, query);
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         // Said in the status region (role=status) and the field stays usable:
         // Enter still submits the full search.
         this.renderEmpty();
-        this.setStatus(this.labels.error);
+        this.setStatus(Date.now() < this.retryAfter ? this.labels.retry : this.labels.error);
       }
     }
 
-    render(queries, products, pages, articles, query) {
+    render(doc, query) {
       if (!this.results) return;
-      this.results.innerHTML = '';
-      const total = queries.length + products.length + pages.length + articles.length;
-
-      if (total === 0) {
-        this.setStatus(this.labels.empty.replace('%TERMS%', query));
-        if (this.viewAll) this.viewAll.hidden = true;
-        this.setExpanded(false);
-        return;
-      }
-
-      const frag = document.createDocumentFragment();
-      if (queries.length) frag.appendChild(this.buildTextGroup('suggestions', this.labels.suggestions, queries));
-      if (products.length) frag.appendChild(this.buildProductGroup(products));
-      if (pages.length) frag.appendChild(this.buildTextGroup('pages', this.labels.pages, pages));
-      if (articles.length) frag.appendChild(this.buildTextGroup('articles', this.labels.articles, articles));
-      this.results.appendChild(frag);
-      this.options().forEach((option, i) => {
-        option.id = 'FlSearchOption-' + i;
+      const status = doc.querySelector('[data-predictive-status]');
+      const fresh = doc.querySelector('[data-predictive-results]');
+      this.results.innerHTML = fresh ? fresh.innerHTML : '';
+      this.setStatus(status ? status.textContent.trim() : '');
+      const found = this.options().length > 0;
+      this.options().forEach((option) => {
+        option.addEventListener('click', () => this.close());
       });
-      this.setExpanded(true);
-
-      // The plural form of the page language (French "one" covers 0 and 1).
-      let plural = 'other';
-      try {
-        plural = new Intl.PluralRules(document.documentElement.lang || 'en').select(total);
-      } catch (err) {
-        plural = 'other';
-      }
-      const resultsLabel = plural === 'one' ? this.labels.resultsOne : this.labels.results;
-      this.setStatus(resultsLabel.replace('%COUNT%', total).replace('%TERMS%', query));
+      this.setExpanded(found);
       if (this.viewAll) {
-        this.viewAll.href = this.searchUrl + '?q=' + encodeURIComponent(query);
-        this.viewAll.hidden = false;
-      }
-    }
-
-    buildGroup(key, label, modifier) {
-      const wrap = document.createElement('div');
-      wrap.className = 'fl-search__group' + (modifier ? ' fl-search__group--' + modifier : '');
-      const title = document.createElement('p');
-      title.className = 'fl-eyebrow fl-search__group-title';
-      title.id = 'FlSearchGroup-' + key;
-      title.textContent = label;
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-labelledby', title.id);
-      const list = document.createElement('ul');
-      list.className = 'fl-search__list' + (modifier ? ' fl-search__list--' + modifier : '');
-      list.setAttribute('role', 'presentation');
-      wrap.appendChild(title);
-      wrap.appendChild(list);
-      return { wrap: wrap, list: list };
-    }
-
-    buildTextGroup(key, label, items) {
-      const group = this.buildGroup(key, label, null);
-      items.forEach((item) => {
-        const text = item.text || item.title || '';
-        const li = document.createElement('li');
-        li.setAttribute('role', 'presentation');
-        const link = document.createElement('a');
-        link.className = 'fl-search__link';
-        link.setAttribute('role', 'option');
-        link.setAttribute('aria-selected', 'false');
-        link.tabIndex = -1;
-        link.href = item.url || this.searchUrl + '?q=' + encodeURIComponent(text);
-        link.textContent = text;
-        link.addEventListener('click', () => this.close());
-        li.appendChild(link);
-        group.list.appendChild(li);
-      });
-      return group.wrap;
-    }
-
-    buildProductGroup(products) {
-      const group = this.buildGroup('products', this.labels.products, 'products');
-      products.forEach((product) => {
-        const li = document.createElement('li');
-        li.setAttribute('role', 'presentation');
-        const link = document.createElement('a');
-        link.className = 'fl-search__product';
-        link.setAttribute('role', 'option');
-        link.setAttribute('aria-selected', 'false');
-        link.tabIndex = -1;
-        link.href = product.url || '#';
-        link.addEventListener('click', () => this.close());
-
-        if (product.featured_image && product.featured_image.url) {
-          const img = document.createElement('img');
-          img.className = 'fl-search__thumb';
-          img.src = this.sized(product.featured_image.url, 120);
-          img.alt = '';
-          img.width = 56;
-          img.height = 70;
-          img.loading = 'lazy';
-          link.appendChild(img);
-        } else {
-          const placeholder = document.createElement('span');
-          placeholder.className = 'fl-search__thumb';
-          link.appendChild(placeholder);
-        }
-
-        const info = document.createElement('span');
-        info.className = 'fl-search__product-info';
-        // Theme setting: Search > Show vendor. Above the title, like the card.
-        if (this.showVendor && product.vendor) {
-          const vendorEl = document.createElement('span');
-          vendorEl.className = 'fl-search__product-vendor';
-          vendorEl.textContent = product.vendor;
-          info.appendChild(vendorEl);
-        }
-        const title = document.createElement('span');
-        title.className = 'fl-search__product-title';
-        title.textContent = product.title || '';
-        info.appendChild(title);
-        // Theme setting: Search > Show price.
-        const price = this.showPrice ? this.formatPrice(product) : '';
-        if (price) {
-          const priceEl = document.createElement('span');
-          priceEl.className = 'fl-search__product-price';
-          priceEl.textContent = price;
-          info.appendChild(priceEl);
-        }
-        link.appendChild(info);
-        li.appendChild(link);
-        group.list.appendChild(li);
-      });
-      return group.wrap;
-    }
-
-    sized(url, width) {
-      const sep = url.indexOf('?') > -1 ? '&' : '?';
-      return url + sep + 'width=' + width;
-    }
-
-    formatPrice(product) {
-      const rawMin = product.price_min != null ? product.price_min : product.price;
-      const rawMax = product.price_max != null ? product.price_max : product.price;
-      const min = parseFloat(String(rawMin).replace(',', '.'));
-      const max = parseFloat(String(rawMax).replace(',', '.'));
-      if (isNaN(min)) return '';
-      let out = this.formatMoney(min);
-      if (!isNaN(max) && max > min) out = this.labels.from + ' ' + out;
-      return out;
-    }
-
-    // Rebuilds the amount inside data-money-sample, the money filter's output
-    // for 1,234,567.89 ("$1,234,567.89", "1.234.567,89 €", "1'234'567.89 CHF",
-    // "¥1,234,568"): its digit run is swapped for the value with the same
-    // grouping mark, decimal mark and number of decimals, and the text around
-    // it (symbol, currency code) is kept. Guessing with Intl produced a
-    // different string from every price rendered server-side.
-    formatMoney(value) {
-      const sample = this.moneySample;
-      const match = sample ? sample.match(/\d(?:[\d.,'\s\u00a0\u202f]*\d)?/) : null;
-      if (match) {
-        const run = match[0];
-        // The whole part of the sample always has 7 digits (1234567, or
-        // 1234568 once rounded); any extra digit is a decimal.
-        const decimals = Math.max(0, run.replace(/\D/g, '').length - 7);
-        const decimalMark = decimals ? run.charAt(run.length - decimals - 1) : '';
-        const groupMark = /\d/.test(run.charAt(1)) ? '' : run.charAt(1);
-        const parts = Number(value).toFixed(decimals).split('.');
-        const whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, groupMark);
-        const amount = decimals ? whole + decimalMark + parts[1] : whole;
-        return sample.slice(0, match.index) + amount + sample.slice(match.index + run.length);
-      }
-      const locale = document.documentElement.lang || 'en';
-      try {
-        return new Intl.NumberFormat(locale, { style: 'currency', currency: this.currency }).format(value);
-      } catch (err) {
-        return this.currency + ' ' + value.toFixed(2);
+        const all = new URL(this.searchUrl, window.location.origin);
+        all.searchParams.set('q', query);
+        this.viewAll.href = all.pathname + all.search;
+        this.viewAll.hidden = !found;
       }
     }
   }

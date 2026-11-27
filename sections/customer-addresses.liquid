@@ -8,7 +8,7 @@
   and links to each field of snippets/address-fields.liquid (ids suffixed with
   the form's uid). The section is only the main section of customers/addresses
   (no preset), so its ids stay fixed. All these forms share one page, so only
-  the first summary rendered carries autofocus (addr_focus_taken).
+  the first summary rendered carries data-autofocus (addr_focus_taken).
 {% endcomment %}
 
 {% render 'customer-styles' %}
@@ -36,7 +36,7 @@
                 class="fl-form-status fl-form-status--error"
                 role="alert"
                 tabindex="-1"
-                {% unless addr_focus_taken %}autofocus{% endunless %}
+                {% unless addr_focus_taken %}data-autofocus{% endunless %}
               >
                 {%- assign addr_focus_taken = true -%}
                 <ul class="fl-form-status__list">
@@ -70,7 +70,7 @@
                     <li>
                       {%- if field_target != blank -%}
                         <a href="#{{ field_target }}">
-                          {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                          {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                         </a>
                       {%- else -%}
                         {{ form.errors.messages[field] }}
@@ -83,7 +83,7 @@
 
             {% render 'address-fields', form: form, uid: address.id %}
 
-            <label class="fl-account__checkbox">
+            <label class="fl-account__checkbox" for="address_default_address_{{ form.id }}">
               {{ form.set_as_default_checkbox }}
               <span>{{ 'customer.addresses.set_default' | t }}</span>
             </label>
@@ -108,10 +108,11 @@
 
             {{ address_form }}
 
+            {%- capture address_name -%}{{ address.address1 }}, {{ address.city }}{%- endcapture -%}
             <form
               method="post"
               action="{{ routes.account_addresses_url }}/{{ address.id }}"
-              data-confirm="{{ 'customer.addresses.delete_confirm' | t }}"
+              data-confirm="{{ 'customer.addresses.delete_confirm' | t: address: address_name }}"
             >
               <input type="hidden" name="_method" value="delete">
               <button type="submit" class="fl-account__link">{{ 'customer.addresses.delete' | t }}</button>
@@ -131,7 +132,7 @@
             class="fl-form-status fl-form-status--error"
             role="alert"
             tabindex="-1"
-            {% unless addr_focus_taken %}autofocus{% endunless %}
+            {% unless addr_focus_taken %}data-autofocus{% endunless %}
           >
             {%- assign addr_focus_taken = true -%}
             <ul class="fl-form-status__list">
@@ -165,7 +166,7 @@
                 <li>
                   {%- if field_target != blank -%}
                     <a href="#{{ field_target }}">
-                      {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                      {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                     </a>
                   {%- else -%}
                     {{ form.errors.messages[field] }}
@@ -178,7 +179,7 @@
 
         {% render 'address-fields', form: form, uid: 'new' %}
 
-        <label class="fl-account__checkbox">
+        <label class="fl-account__checkbox" for="address_default_address_{{ form.id }}">
           {{ form.set_as_default_checkbox }}
           <span>{{ 'customer.addresses.set_default' | t }}</span>
         </label>
@@ -198,6 +199,20 @@
       </div>
     </details>
   </div>
+
+  {%- comment -%}
+    One confirmation dialog for every delete form: the question names the
+    address, the buttons name the result (never the browser's OK / Cancel).
+  {%- endcomment -%}
+  <dialog class="fl-account__dialog" aria-labelledby="FlAddrConfirmText" data-confirm-dialog>
+    <p class="fl-account__dialog-text" id="FlAddrConfirmText" data-confirm-text></p>
+    <div class="fl-account__actions">
+      <button type="button" class="fl-btn" data-confirm-yes>{{ 'customer.addresses.delete_address' | t }}</button>
+      <button type="button" class="fl-btn fl-btn--secondary" data-confirm-no>
+        {{- 'customer.addresses.keep_address' | t -}}
+      </button>
+    </div>
+  </dialog>
 </fl-addresses>
 
 {% javascript %}
@@ -210,16 +225,48 @@
             this._wireProvinces(select);
           });
           this.addEventListener('submit', this._onSubmit);
+          this._dialog = this.querySelector('[data-confirm-dialog]');
+          if (this._dialog) {
+            this._dialog.addEventListener('click', this._onDialogClick);
+            this._dialog.addEventListener('close', this._onDialogClose);
+          }
         }
 
         disconnectedCallback() {
           this.removeEventListener('submit', this._onSubmit);
+          if (this._dialog) {
+            this._dialog.removeEventListener('click', this._onDialogClick);
+            this._dialog.removeEventListener('close', this._onDialogClose);
+          }
         }
 
         _onSubmit = (event) => {
           const form = event.target.closest('[data-confirm]');
-          if (!form) return;
-          if (!window.confirm(form.getAttribute('data-confirm'))) event.preventDefault();
+          if (!form || !this._dialog || typeof this._dialog.showModal !== 'function') return;
+          event.preventDefault();
+          this._pendingForm = form;
+          this._returnFocus = event.submitter || form.querySelector('[type="submit"]');
+          this._dialog.querySelector('[data-confirm-text]').textContent = form.getAttribute('data-confirm');
+          this._dialog.showModal();
+          this._dialog.querySelector('[data-confirm-no]').focus();
+        };
+
+        _onDialogClick = (event) => {
+          if (event.target.closest('[data-confirm-yes]')) {
+            const form = this._pendingForm;
+            this._pendingForm = null;
+            this._dialog.close();
+            if (form) form.submit();
+            return;
+          }
+          if (event.target.closest('[data-confirm-no]') || event.target === this._dialog) {
+            this._dialog.close();
+          }
+        };
+
+        _onDialogClose = () => {
+          if (this._pendingForm && this._returnFocus) this._returnFocus.focus();
+          this._pendingForm = null;
         };
 
         _wireProvinces(select) {
@@ -238,6 +285,7 @@
             province.innerHTML = '';
             if (!values.length) {
               wrapper.hidden = true;
+              province.disabled = true;
               return;
             }
             values.forEach((pair) => {
@@ -248,6 +296,7 @@
             });
             const preset = province.getAttribute('data-default');
             if (preset) province.value = preset;
+            province.disabled = false;
             wrapper.hidden = false;
           };
 

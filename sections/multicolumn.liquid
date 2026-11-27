@@ -283,6 +283,7 @@
         {
           "type": "image_picker",
           "id": "image",
+          "visible_if": "{{ block.settings.show_image }}",
           "label": "t:labels.image"
         },
         {
@@ -295,7 +296,7 @@
           "type": "richtext",
           "id": "text",
           "label": "t:labels.text",
-          "default": "<p>Add a short description of the product, service, or benefit you want to highlight here.</p>"
+          "default": "<p>Cut from heavy cotton and finished by hand, so each piece keeps its shape wash after wash.</p>"
         },
         {
           "type": "text",

@@ -174,6 +174,9 @@
                       </li>
                     {%- endfor -%}
                   </ul>
+                  <button type="submit" class="fl-btn fl-btn--secondary fl-facet__apply">
+                    {{ 'collections.filters.apply' | t }}
+                  </button>
                 </div>
               </details>
             {%- endif -%}
@@ -205,9 +208,9 @@
             </option>
           {%- endfor -%}
         </select>
-        <noscript>
-          <button type="submit" class="fl-btn fl-btn--secondary">{{ 'collections.filters.apply' | t }}</button>
-        </noscript>
+        <button type="submit" class="fl-btn fl-btn--secondary fl-toolbar__sort-apply">
+          {{ 'collections.sorting.apply' | t }}
+        </button>
       </div>
     </div>
   </form>
@@ -242,7 +245,7 @@
             {%- for value in filter.active_values -%}
               <li>
                 <a class="fl-active-filters__pill" href="{{ value.url_to_remove }}">
-                  <span>{{ filter.label | escape }}{{ 'general.colon' | t }} {{ value.label | escape }}</span>
+                  <span>{{ 'general.label_value' | t: label: filter.label, value: value.label }}</span>
                   <span class="visually-hidden">{{ 'collections.filters.remove_filter' | t: name: value.label }}</span>
                   <svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                 </a>

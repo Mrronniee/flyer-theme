@@ -47,8 +47,14 @@
     <fl-countdown
       class="fl-countdown__clock{% unless section.settings.show_labels %} fl-countdown__clock--no-labels{% endunless %}"
       data-end="{{ end_iso | escape }}"
-      data-labels="{{ 'sections.countdown.days' | t }}|{{ 'sections.countdown.hours' | t }}|{{ 'sections.countdown.minutes' | t }}|{{ 'sections.countdown.seconds' | t }}"
-      {% if section.settings.hide_when_expired %}data-hide-expired{% endif %}
+      data-day-one="{{ 'sections.countdown.day_count' | t: count: 1 | replace: '1', '[count]' }}"
+      data-day-other="{{ 'sections.countdown.day_count' | t: count: 20 | replace: '20', '[count]' }}"
+      data-hour-one="{{ 'sections.countdown.hour_count' | t: count: 1 | replace: '1', '[count]' }}"
+      data-hour-other="{{ 'sections.countdown.hour_count' | t: count: 20 | replace: '20', '[count]' }}"
+      data-minute-one="{{ 'sections.countdown.minute_count' | t: count: 1 | replace: '1', '[count]' }}"
+      data-minute-other="{{ 'sections.countdown.minute_count' | t: count: 20 | replace: '20', '[count]' }}"
+      data-time-left="{{ 'sections.countdown.time_left' | t: days: '[days]', hours: '[hours]', minutes: '[minutes]' }}"
+      {% unless section.settings.show_when_expired %}data-hide-expired{% endunless %}
     >
       <div class="fl-countdown__timer" role="timer" data-timer>
         <div class="fl-countdown__unit">
@@ -78,7 +84,7 @@
       {%- if end_date != blank -%}
         <noscript>
           <p class="fl-countdown__noscript">
-            {%- assign end_label = end_date | date: format: 'month_day_year' -%}
+            {%- capture end_label -%}{%- render 'date-long', date: end_date -%}{%- endcapture -%}
             {{ 'sections.countdown.ends_on' | t: date: end_label }}
           </p>
         </noscript>
@@ -87,7 +93,7 @@
   </div>
 </section>
 
-{%- if section.settings.hide_when_expired and end_date != blank -%}
+{%- if section.settings.show_when_expired == false and end_date != blank -%}
   {%- comment -%}
     An expired countdown set to hide is removed while the page is parsed, before
     the first paint: hidden later by the section script, it pulled everything
@@ -222,12 +228,20 @@
       this.querySelectorAll('[data-unit]').forEach((el) => {
         this.values[el.dataset.unit] = el;
       });
-      this.labels = (this.dataset.labels || '').split('|');
+      this.plural = new Intl.PluralRules(document.documentElement.lang || 'en');
       this.lastMinute = null;
 
       if (!this.timer || isNaN(this.end.getTime())) {
         if (this.timer) this.timer.hidden = true;
         return;
+      }
+
+      // Reduced motion: no digit changing every second. The seconds are hidden
+      // and the counters only change when the minute does.
+      this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (this.reduceMotion && this.values.seconds) {
+        const unitEl = this.values.seconds.closest('.fl-countdown__unit');
+        if (unitEl) unitEl.hidden = true;
       }
 
       this.tick();
@@ -254,6 +268,9 @@
         seconds: total % 60,
       };
 
+      const minuteKey = parts.days + ':' + parts.hours + ':' + parts.minutes;
+      if (this.reduceMotion && minuteKey === this.lastMinute) return;
+
       Object.keys(parts).forEach((key) => {
         const el = this.values[key];
         if (!el) return;
@@ -261,14 +278,20 @@
         if (el.textContent !== text) el.textContent = text;
       });
 
-      const minuteKey = parts.days + ':' + parts.hours + ':' + parts.minutes;
       if (minuteKey !== this.lastMinute) {
         this.lastMinute = minuteKey;
+        // One translated sentence, each number with the plural form of its
+        // own language ("1 day", "2 days" / "1 jour", "2 jours").
+        const unit = (name, value) => {
+          const form = this.plural.select(value) === 'one' ? 'One' : 'Other';
+          return (this.dataset[name + form] || '').replace('[count]', String(value));
+        };
         this.timer.setAttribute(
           'aria-label',
-          parts.days + ' ' + (this.labels[0] || '') + ', ' +
-            parts.hours + ' ' + (this.labels[1] || '') + ', ' +
-            parts.minutes + ' ' + (this.labels[2] || '')
+          (this.dataset.timeLeft || '')
+            .replace('[days]', unit('day', parts.days))
+            .replace('[hours]', unit('hour', parts.hours))
+            .replace('[minutes]', unit('minute', parts.minutes))
         );
       }
     }
@@ -341,9 +364,9 @@
     },
     {
       "type": "checkbox",
-      "id": "hide_when_expired",
-      "label": "t:labels.hide_section_once_expired",
-      "default": false
+      "id": "show_when_expired",
+      "label": "t:labels.show_section_after_it_ends",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -359,7 +382,7 @@
       "type": "text",
       "id": "button_label",
       "label": "t:labels.button_label",
-      "default": "Shop the sale"
+      "default": "Shop sale"
     },
     {
       "type": "url",

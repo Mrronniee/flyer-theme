@@ -3,6 +3,8 @@
   image-with-text / multicolumn: the colour scheme paints a band across the
   whole screen instead of stopping at the content column.
 {%- endcomment -%}
+{%- comment -%} Nothing at all outside the editor while the code field is empty. {%- endcomment -%}
+{%- if section.settings.custom_liquid != blank or request.design_mode -%}
 <div
   class="fl-custom-liquid full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
@@ -16,6 +18,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .fl-custom-liquid {

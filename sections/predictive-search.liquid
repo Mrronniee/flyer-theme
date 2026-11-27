@@ -1,0 +1,277 @@
+{% comment %}
+  Predictive search results, rendered by the server and fetched by <fl-search>
+  (snippets/search-overlay.liquid) through the Section Rendering API:
+  routes.predictive_search_url?q=…&resources[type]=query,product,collection,page,article&section_id=predictive-search.
+  Every text comes from the locales and every price from snippets/price.liquid
+  (unit price included), so nothing is written or formatted in JavaScript.
+  Titles are never cut. The option ids follow the order of the results, which
+  is also the order of the arrow keys in the combobox.
+{% endcomment %}
+
+{%- liquid
+  assign ps = predictive_search
+  assign queries = ps.resources.queries
+  assign products = ps.resources.products
+  assign collections_found = ps.resources.collections
+  assign pages_found = ps.resources.pages
+  assign articles_found = ps.resources.articles
+  assign total = queries.size | plus: products.size | plus: collections_found.size | plus: pages_found.size | plus: articles_found.size
+  assign option_index = 0
+-%}
+
+<div data-predictive-search>
+  {%- if ps.performed -%}
+    <p data-predictive-status hidden>
+      {%- if total > 0 -%}
+        {{ 'search.results_for_html' | t: count: total, terms: ps.terms | escape }}
+      {%- else -%}
+        {{ 'search.no_results_html' | t: terms: ps.terms | escape }}
+      {%- endif -%}
+    </p>
+
+    {%- if total > 0 -%}
+      <div data-predictive-results>
+        {%- if queries.size > 0 -%}
+          <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-suggestions">
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-suggestions">{{ 'search.suggestions' | t }}</p>
+            <ul class="fl-search__list" role="presentation">
+              {%- for query in queries -%}
+                <li role="presentation">
+                  <a
+                    class="fl-search__link"
+                    id="FlSearchOption-{{ option_index }}"
+                    href="{{ query.url }}"
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    {{- query.text | escape -}}
+                  </a>
+                </li>
+                {%- assign option_index = option_index | plus: 1 -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if products.size > 0 -%}
+          <div class="fl-search__group fl-search__group--products" role="group" aria-labelledby="FlSearchGroup-products">
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-products">{{ 'search.products' | t }}</p>
+            <ul class="fl-search__list fl-search__list--products" role="presentation">
+              {%- for product in products -%}
+                <li role="presentation">
+                  <a
+                    class="fl-search__product"
+                    id="FlSearchOption-{{ option_index }}"
+                    href="{{ product.url }}"
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    {%- if product.featured_image -%}
+                      {%- assign thumb_style = 'object-position: ' | append: product.featured_image.presentation.focal_point | append: ';' -%}
+                      {{
+                        product.featured_image
+                        | image_url: width: 120
+                        | image_tag:
+                          widths: '56, 112, 120',
+                          sizes: '56px',
+                          alt: '',
+                          loading: 'lazy',
+                          class: 'fl-search__thumb',
+                          style: thumb_style
+                      }}
+                    {%- else -%}
+                      <span class="fl-search__thumb"></span>
+                    {%- endif -%}
+                    <span class="fl-search__product-info">
+                      {%- if settings.predictive_search_show_vendor and product.vendor != blank -%}
+                        <span class="fl-search__product-vendor">{{ product.vendor | escape }}</span>
+                      {%- endif -%}
+                      <span class="fl-search__product-title">{{ product.title | escape }}</span>
+                      {%- if settings.predictive_search_show_price -%}
+                        <span class="fl-search__product-price">{% render 'price', product: product %}</span>
+                      {%- endif -%}
+                    </span>
+                  </a>
+                </li>
+                {%- assign option_index = option_index | plus: 1 -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if collections_found.size > 0 -%}
+          <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-collections">
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-collections">{{ 'search.collections' | t }}</p>
+            <ul class="fl-search__list" role="presentation">
+              {%- for collection in collections_found -%}
+                <li role="presentation">
+                  <a
+                    class="fl-search__link"
+                    id="FlSearchOption-{{ option_index }}"
+                    href="{{ collection.url }}"
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    {{- collection.title | escape -}}
+                  </a>
+                </li>
+                {%- assign option_index = option_index | plus: 1 -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if pages_found.size > 0 -%}
+          <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-pages">
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-pages">{{ 'search.pages' | t }}</p>
+            <ul class="fl-search__list" role="presentation">
+              {%- for page in pages_found -%}
+                <li role="presentation">
+                  <a
+                    class="fl-search__link"
+                    id="FlSearchOption-{{ option_index }}"
+                    href="{{ page.url }}"
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    {{- page.title | escape -}}
+                  </a>
+                </li>
+                {%- assign option_index = option_index | plus: 1 -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if articles_found.size > 0 -%}
+          <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-articles">
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-articles">{{ 'search.articles' | t }}</p>
+            <ul class="fl-search__list" role="presentation">
+              {%- for article in articles_found -%}
+                <li role="presentation">
+                  <a
+                    class="fl-search__link"
+                    id="FlSearchOption-{{ option_index }}"
+                    href="{{ article.url }}"
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    {{- article.title | escape -}}
+                  </a>
+                </li>
+                {%- assign option_index = option_index | plus: 1 -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .fl-search__group {
+    min-width: 0;
+  }
+
+  .fl-search__group--products {
+    grid-column: 1 / -1;
+  }
+
+  .fl-search__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fl-search__list--products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px 28px;
+  }
+
+  .fl-search__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 2px 0;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .fl-search__link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .fl-search__product {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 6px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fl-search__thumb {
+    display: block;
+    width: 56px;
+    aspect-ratio: var(--card-ratio);
+    object-fit: cover;
+    border-radius: var(--radius-btn);
+    background: var(--color-surface);
+  }
+
+  .fl-search__product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .fl-search__product-title {
+    font-weight: 500;
+    font-size: 0.9375em;
+    overflow-wrap: anywhere;
+  }
+
+  .fl-search__link.is-active,
+  .fl-search__product.is-active {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .fl-search__product:hover .fl-search__product-title {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .fl-search__product-price,
+  .fl-search__product-vendor {
+    font-size: 0.875em;
+    color: var(--color-muted);
+  }
+
+  .fl-search__product-vendor {
+    font-size: 0.75em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.predictive_search"
+}
+{% endschema %}

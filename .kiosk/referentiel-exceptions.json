@@ -1,0 +1,158 @@
+{
+  "exceptions": [
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 351,
+      "extrait": "\"default\": \"88 / 34.5,70 / 27.5,94 / 37,64 / 25\",",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 365,
+      "extrait": "\"values\": \"80 / 31.5,62 / 24.5,86 / 34,60 / 23.5\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 372,
+      "extrait": "\"values\": \"84 / 33,66 / 26,90 / 35.5,62 / 24.5\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 379,
+      "extrait": "\"values\": \"88 / 34.5,70 / 27.5,94 / 37,64 / 25\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 386,
+      "extrait": "\"values\": \"94 / 37,76 / 30,100 / 39.5,66 / 26\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 393,
+      "extrait": "\"values\": \"100 / 39.5,82 / 32.5,106 / 41.5,68 / 27\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "templates/page.showcase.json",
+      "ligne": 255,
+      "extrait": "\"values\": \"80 / 31.5,62 / 24.5,86 / 34,60 / 23.5\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "templates/page.showcase.json",
+      "ligne": 262,
+      "extrait": "\"values\": \"84 / 33,66 / 26,90 / 35.5,62 / 24.5\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "templates/page.showcase.json",
+      "ligne": 269,
+      "extrait": "\"values\": \"88 / 34.5,70 / 27.5,94 / 37,64 / 25\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "templates/page.showcase.json",
+      "ligne": 276,
+      "extrait": "\"values\": \"94 / 37,76 / 30,100 / 39.5,66 / 26\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L0505",
+      "fichier": "templates/page.showcase.json",
+      "ligne": 283,
+      "extrait": "\"values\": \"100 / 39.5,82 / 32.5,106 / 41.5,68 / 27\"",
+      "raison": "Données de la grille des tailles (cellules séparées par des virgules, deux unités séparées par « / ») : la virgule ne peut pas servir de séparateur décimal dans la saisie. Le thème affiche le séparateur de la langue du visiteur : sections/size-guide.liquid lit sections.size_guide.decimal_separator (« . » en anglais, « , » en français) et remplace le point de chaque cellule à l'affichage, donc la boutique française montre 34,5. La valeur saisie n'est pas un texte à traduire."
+    },
+    {
+      "id": "L1104",
+      "fichier": "sections/footer.liquid",
+      "ligne": 278,
+      "extrait": "<a class=\"fl-footer__link fl-footer__link--legal\" href=\"{{ withdrawal_url }}\">",
+      "raison": "Libellé imposé par la loi : le lien de rétractation en ligne exigé depuis le 19 juin 2026 (directive (UE) 2023/2673, art. 11 bis de la directive 2011/83) porte la mention « withdraw from contract here » ou une formule équivalente sans ambiguïté ; T1209 du même référentiel exige « Renoncer au contrat ici ». Le « ici » fait partie de la formule légale."
+    },
+    {
+      "id": "L1104",
+      "fichier": "sections/customer-account.liquid",
+      "ligne": 104,
+      "extrait": "<a class=\"fl-account__link\" href=\"{{ withdrawal_url }}\">{{ 'general.footer.withdrawal' | t }}</a>",
+      "raison": "Libellé imposé par la loi : le lien de rétractation en ligne exigé depuis le 19 juin 2026 (directive (UE) 2023/2673, art. 11 bis de la directive 2011/83) porte la mention « withdraw from contract here » ou une formule équivalente sans ambiguïté ; T1209 du même référentiel exige « Renoncer au contrat ici ». Le « ici » fait partie de la formule légale."
+    },
+    {
+      "id": "T1190",
+      "fichier": "sections/collage.liquid",
+      "ligne": 290,
+      "extrait": "<a",
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+    },
+    {
+      "id": "T1190",
+      "fichier": "sections/video.liquid",
+      "ligne": 90,
+      "extrait": "<button type=\"button\" class=\"fl-video__poster\" data-play aria-label=\"{{ play_label }}\">",
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+    },
+    {
+      "id": "T1190",
+      "fichier": "snippets/media-player.liquid",
+      "ligne": 104,
+      "extrait": "<button type=\"button\" class=\"fl-btn fl-consent-video__load\" data-load>",
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 102,
+      "extrait": "\"quote\": \"Add a review that a customer shared with you, in their own words.\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 103,
+      "extrait": "\"author\": \"Customer name\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 110,
+      "extrait": "\"quote\": \"Add a review that a customer shared with you, in their own words.\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 111,
+      "extrait": "\"author\": \"Customer name\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 118,
+      "extrait": "\"quote\": \"Add a review that a customer shared with you, in their own words.\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/index.json",
+      "ligne": 119,
+      "extrait": "\"author\": \"Customer name\",",
+      "raison": "Invite visible, pas un faux avis : un avis signé inventé est interdit (directive 2005/29/CE, annexe I, point 23 quater ; L0153, L0289 et L0920 du même référentiel exigent une invite ou un champ vide). La version réaliste (« Camille R. », note 5) a été relevée par ces trois contrôles ; l'invite d'origine, qui dit au marchand d'ajouter l'avis d'un client, est la seule forme qu'ils acceptent tous."
+    }
+  ]
+}

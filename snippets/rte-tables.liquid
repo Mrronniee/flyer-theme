@@ -71,5 +71,7 @@
     window.addEventListener('resize', schedule);
     // A section re-rendered in the theme editor brings its own tables.
     document.addEventListener('shopify:section:load', schedule);
+    // A section removed in the editor takes its tables away: measure again.
+    document.addEventListener('shopify:section:unload', schedule);
   })();
 </script>

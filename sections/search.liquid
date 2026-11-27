@@ -90,6 +90,10 @@
       {%- endif -%}
 
       {%- if search.results_count == 0 -%}
+        {%- liquid
+          assign empty_collection = section.settings.empty_collection | default: collections.all
+          assign help_page = section.settings.help_page | default: pages.contact
+        -%}
         <div class="fl-searchpage__empty">
           {%- if search_active_count > 0 -%}
             {%- comment -%}
@@ -104,6 +108,9 @@
               <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
                 {{- 'cart.continue_shopping' | t -}}
               </a>
+              {%- if help_page.url != blank -%}
+                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.help_link' | t }}</a>
+              {%- endif -%}
             </div>
           {%- else -%}
             <p class="fl-searchpage__empty-text">{{ 'search.no_results_html' | t: terms: terms_escaped }}</p>
@@ -113,9 +120,37 @@
               <a class="fl-btn fl-btn--secondary" href="{{ routes.collections_url }}">
                 {{- 'collections.general.title' | t -}}
               </a>
+              {%- if help_page.url != blank -%}
+                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.help_link' | t }}</a>
+              {%- endif -%}
             </div>
           {%- endif -%}
         </div>
+
+        {%- comment -%}
+          A search that finds nothing still offers a way on: a few products from
+          the collection chosen in the editor (all products when none is chosen).
+        {%- endcomment -%}
+        {%- if empty_collection.products_count > 0 -%}
+          <div class="fl-searchpage__suggest">
+            <h2 class="fl-eyebrow fl-searchpage__suggest-title">{{ 'search.empty_products' | t }}</h2>
+            <ul class="fl-product-grid fl-searchpage__grid" role="list">
+              {%- comment -%}
+                These cards open the page under a short message: the first row
+                loads eagerly, the first card at high priority.
+              {%- endcomment -%}
+              {%- for product in empty_collection.products limit: 4 -%}
+                <li class="fl-searchpage__cell">
+                  {%- if forloop.first -%}
+                    {% render 'product-card', product: product, heading_level: 'h3', loading: 'eager', priority: true %}
+                  {%- else -%}
+                    {% render 'product-card', product: product, heading_level: 'h3', loading: 'eager' %}
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
       {%- else -%}
         {%- paginate search.results by 24 -%}
           {%- liquid
@@ -138,16 +173,15 @@
               <ul class="fl-product-grid fl-searchpage__grid" role="list">
                 {%- comment -%}
                   First row eager: it holds the LCP image on the results page.
-                  Only the phone's 2 columns load at high priority, as in the
-                  featured collection: the 3rd and 4th cards (first row on
-                  desktop, below a phone's first screen) stay eager without it.
+                  Only the first card loads at high priority, as in the
+                  featured collection: the 2nd to 4th cards stay eager without it.
                 {%- endcomment -%}
                 {%- assign product_rank = 0 -%}
                 {%- for result in search.results -%}
                   {%- if result.object_type == 'product' -%}
                     {%- assign product_rank = product_rank | plus: 1 -%}
                     <li class="fl-searchpage__cell">
-                      {%- if product_rank <= 2 -%}
+                      {%- if product_rank == 1 -%}
                         {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true %}
                       {%- elsif product_rank <= 4 -%}
                         {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager' %}
@@ -168,9 +202,9 @@
                   {%- unless result.object_type == 'product' -%}
                     {%- liquid
                       if result.object_type == 'article'
-                        assign row_excerpt = result.excerpt_or_content | strip_html | truncatewords: 30
+                        assign row_excerpt = result.excerpt_or_content | strip_html | truncatewords: 30, '…'
                       else
-                        assign row_excerpt = result.content | strip_html | truncatewords: 30
+                        assign row_excerpt = result.content | strip_html | truncatewords: 30, '…'
                       endif
                     -%}
                     <li class="fl-searchpage__row">
@@ -349,10 +383,12 @@
     inset: 0;
   }
 
-  .fl-searchpage__row-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    .fl-searchpage__row-link:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
   }
 
   .fl-searchpage__row-excerpt {
@@ -374,6 +410,15 @@
     margin-bottom: 16px;
   }
 
+  .fl-searchpage__suggest {
+    margin-top: 56px;
+  }
+
+  .fl-searchpage__suggest-title {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
   .fl-searchpage__empty-actions {
     display: flex;
     flex-wrap: wrap;
@@ -381,9 +426,11 @@
     justify-content: center;
   }
 
-  a.fl-pagination__item:hover {
-    color: var(--color-ink);
-    background: var(--color-surface);
+  @media (hover: hover) {
+    a.fl-pagination__item:hover {
+      color: var(--color-ink);
+      background: var(--color-surface);
+    }
   }
 
 
@@ -397,6 +444,19 @@
 {% schema %}
 {
   "name": "t:names.search_results",
-  "settings": []
+  "settings": [
+    {
+      "type": "collection",
+      "id": "empty_collection",
+      "label": "t:labels.suggested_products",
+      "info": "t:info.shown_when_a_search_finds_nothing"
+    },
+    {
+      "type": "page",
+      "id": "help_page",
+      "label": "t:labels.help_page",
+      "info": "t:info.linked_under_the_no_results_message"
+    }
+  ]
 }
 {% endschema %}

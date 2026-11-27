@@ -5,6 +5,17 @@
 >
   <div class="fl-imgtext__inner">
     <div class="fl-imgtext__grid{% if section.settings.layout == 'text_first' %} fl-imgtext__grid--flip{% endif %}">
+      {%- liquid
+        assign text_first = false
+        if section.settings.layout == 'text_first'
+          assign text_first = true
+        endif
+      -%}
+      {%- comment -%}
+        The image comes first or last in the markup, as it does on screen:
+        the reading and keyboard order follow what is shown (no CSS order).
+      {%- endcomment -%}
+      {%- capture media_html -%}
       <div class="fl-imgtext__media fl-imgtext__media--{{ section.settings.image_ratio }}">
         {%- liquid
           # First section of the page: this image is the largest paint, fetched
@@ -50,6 +61,8 @@
           {{ 'lifestyle-2' | placeholder_svg_tag: 'fl-imgtext__img fl-imgtext__img--placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
         {%- endif -%}
       </div>
+      {%- endcapture -%}
+      {%- unless text_first -%}{{ media_html }}{%- endunless -%}
 
       <div class="fl-imgtext__content">
         {%- for block in section.blocks -%}
@@ -83,6 +96,7 @@
           {%- endcase -%}
         {%- endfor -%}
       </div>
+      {%- if text_first -%}{{ media_html }}{%- endif -%}
     </div>
   </div>
 </section>
@@ -145,10 +159,6 @@
       align-items: center;
       gap: clamp(32px, 5vw, 72px);
     }
-
-    .fl-imgtext__grid--flip .fl-imgtext__media {
-      order: 2;
-    }
   }
 {% endstylesheet %}
 
@@ -182,7 +192,7 @@
         }
       ],
       "default": "image_first",
-      "info": "t:info.on_mobile_the_image_always_comes_first"
+      "info": "t:info.the_layout_order_is_also_the_mobile_order"
     },
     {
       "type": "select",

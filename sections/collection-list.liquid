@@ -49,12 +49,23 @@
       assign ratio = '1 / 1'
   endcase
 
+  # Outside the editor, a list whose blocks have no collection picked shows
+  # nothing at all: no heading over an empty grid.
+  assign has_content = false
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign has_content = true
+      break
+    endif
+  endfor
+
   assign boxed = false
   if settings.collection_card_style == 'card'
     assign boxed = true
   endif
 -%}
 
+{%- if has_content or request.design_mode -%}
 <section
   class="fl-collist full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
@@ -67,8 +78,39 @@
       </div>
     {%- endif -%}
 
+    {%- if swipe -%}
+      <fl-scroll-row class="fl-scroll-row">
+        <div class="fl-scroll-row__controls">
+          <button
+            type="button"
+            class="fl-scroll-row__btn"
+            data-scroll-prev
+            aria-controls="CollectionList-{{ section.id }}"
+            aria-label="{{ 'accessibility.previous' | t }}"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="fl-scroll-row__btn"
+            data-scroll-next
+            aria-controls="CollectionList-{{ section.id }}"
+            aria-label="{{ 'accessibility.next' | t }}"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+    {%- endif -%}
     <ul
+      id="CollectionList-{{ section.id }}"
       class="fl-collist__grid{% if swipe %} fl-collist__grid--swipe{% endif %}"
+      {% if swipe %}
+        data-scroll-track
+      {% endif %}
       role="list"
       style="--grid-cols: {{ cols_desktop }}; --grid-cols-tablet: {{ cols_tablet }}; --grid-cols-mobile: {{ cols_mobile }}; --coll-ratio: {{ ratio }}; --swipe-basis: {{ swipe_basis }}"
     >
@@ -114,13 +156,14 @@
                           class: 'fl-collist__img'
                       }}
                     {%- elsif col.products.first.featured_image -%}
+                      {%- assign alt_img = col.products.first.featured_image.alt | default: col.title -%}
                       {{
                         col.products.first.featured_image
                         | image_url: width: 1200
                         | image_tag:
                           widths: '300, 450, 600, 900, 1200',
                           sizes: img_sizes,
-                          alt: col.title,
+                          alt: alt_img,
                           loading: img_load,
                           fetchpriority: img_priority,
                           class: 'fl-collist__img'
@@ -171,6 +214,10 @@
         {%- endfor -%}
       {%- endif -%}
     </ul>
+    {%- if swipe -%}
+      </fl-scroll-row>
+      {% render 'scroll-row' %}
+    {%- endif -%}
 
     {%- if section.settings.show_view_all -%}
       <div class="fl-collist__viewall">
@@ -182,6 +229,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .fl-collist__inner {
@@ -252,8 +300,10 @@
     opacity: 0.35;
   }
 
-  .fl-collist__card:hover .fl-collist__img {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    .fl-collist__card:hover .fl-collist__img {
+      transform: scale(1.03);
+    }
   }
 
   .fl-collist__info {

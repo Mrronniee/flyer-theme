@@ -14,6 +14,13 @@
     assign has_image = true
   endif
 
+  # The image column exists whenever the layout asks for one: an empty image
+  # picker shows a placeholder instead of leaving the column out.
+  assign has_media = false
+  if section.settings.desktop_layout != 'none'
+    assign has_media = true
+  endif
+
   assign image_second = false
   if section.settings.desktop_layout == 'image_second'
     assign image_second = true
@@ -34,18 +41,28 @@
     endif
   endfor
 
+  assign has_rows = false
+  for block in section.blocks
+    if block.settings.heading != blank or block.settings.row_content != blank or block.settings.page != blank
+      assign has_rows = true
+      break
+    endif
+  endfor
+
   assign faq_schema = false
   if faq_pages == 0 and faq_rows > 0 and faq_rows == section.blocks.size
     assign faq_schema = true
   endif
 -%}
 
+{%- comment -%} Outside the editor, no heading over an empty list: nothing at all. {%- endcomment -%}
+{%- if has_rows or request.design_mode -%}
 <section
   class="fl-collapsible full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
 >
-  <div class="fl-collapsible__inner{% unless has_image %} fl-collapsible__inner--narrow{% endunless %}">
+  <div class="fl-collapsible__inner{% unless has_media %} fl-collapsible__inner--narrow{% endunless %}">
     {%- if section.settings.caption != blank or section.settings.heading != blank -%}
       <div class="fl-section-head" style="text-align: {{ section.settings.heading_alignment }}">
         {%- if section.settings.caption != blank -%}
@@ -58,8 +75,9 @@
     {%- endif -%}
 
     <div
-      class="fl-collapsible__grid{% if has_image %} fl-collapsible__grid--split{% endif %}{% if image_second %} fl-collapsible__grid--reverse{% endif %}"
+      class="fl-collapsible__grid{% if has_media %} fl-collapsible__grid--split{% endif %}{% if image_second %} fl-collapsible__grid--reverse{% endif %}"
     >
+      {%- capture media_html -%}
       {%- if has_image -%}
         {%- liquid
           # First section of the page: this image is the largest paint, fetched
@@ -97,7 +115,18 @@
               class: 'fl-collapsible__img'
           }}
         </div>
+      {%- elsif has_media -%}
+        {%- comment -%} Layout with an image but none picked yet: a placeholder holds its place. {%- endcomment -%}
+        <div class="fl-collapsible__media fl-media">
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'fl-collapsible__img fl-collapsible__ph' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
+        </div>
       {%- endif -%}
+      {%- endcapture -%}
+      {%- comment -%}
+        The image comes first or last in the markup, as it does on screen:
+        the reading and keyboard order follow what is shown (no CSS order).
+      {%- endcomment -%}
+      {%- unless image_second -%}{{ media_html }}{%- endunless -%}
 
       <div class="fl-collapsible__rows fl-collapsible__rows--{{ layout }}{% if layout == 'section' %} fl-collapsible__panel{% endif %}{% if layout == 'section' %} color-{{ section.settings.container_color_scheme }}{% endif %}">
         {%- for block in section.blocks -%}
@@ -131,7 +160,7 @@
               >
                 <summary class="fl-collapsible__summary" id="Summary-{{ section.id }}-{{ block.id }}">
                   {%- if row_heading != blank -%}
-                    <{{ row_tag }} class="fl-collapsible__row-heading">{{ row_heading | escape }}</{{ row_tag }}>
+                    <{{ row_tag }} class="fl-collapsible__row-heading">{{ row_heading | escape_once }}</{{ row_tag }}>
                   {%- endif -%}
                   <span class="fl-collapsible__icon" aria-hidden="true"></span>
                 </summary>
@@ -149,9 +178,11 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+      {%- if image_second -%}{{ media_html }}{%- endif -%}
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {%- if faq_schema -%}
   <script type="application/ld+json">
@@ -298,9 +329,6 @@
       gap: 48px;
     }
 
-    .fl-collapsible__grid--reverse .fl-collapsible__media {
-      order: 2;
-    }
 
     .fl-collapsible__img {
       aspect-ratio: auto;
@@ -462,7 +490,7 @@
           "type": "richtext",
           "id": "row_content",
           "label": "t:labels.row_content",
-          "default": "<p>Use this space to answer the questions your customers ask most often, such as shipping times, returns, or sizing.</p>"
+          "default": "<p>Delivery times and return conditions depend on your country. The store’s policy pages give the details.</p>"
         },
         {
           "type": "page",

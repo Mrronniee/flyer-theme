@@ -19,20 +19,12 @@ class FlCollectionFilters extends HTMLElement {
     this.onMqChange = this.syncLayout.bind(this);
     this.onDocClick = this.handleDocClick.bind(this);
     this.onKeydown = this.handleKeydown.bind(this);
-    this.onFormChange = this.handleFormChange.bind(this);
+    this.onSubmit = this.handleSubmit.bind(this);
 
-    if (this.form) this.form.addEventListener('change', this.onFormChange);
-
-    // The price filter also applies when focus leaves its two fields, not
-    // only with Enter or Apply; moving from "From" to "To" does not count.
-    this.onFocusOut = (event) => {
-      const row = event.target && event.target.closest ? event.target.closest('.fl-facet__price-row') : null;
-      if (!row) return;
-      if (event.relatedTarget && row.contains(event.relatedTarget)) return;
-      const changed = Array.from(row.querySelectorAll('input')).some((input) => input.value !== input.defaultValue);
-      if (changed) this.submitForm();
-    };
-    this.addEventListener('focusout', this.onFocusOut);
+    // Nothing is sent when a box is ticked, a sort is chosen or focus leaves a
+    // price field (WCAG 3.2.2): the visitor applies the choice with the Apply
+    // button of the filter or of the sort, a real submit button.
+    if (this.form) this.form.addEventListener('submit', this.onSubmit);
 
     this.facets.forEach((facet) => {
       facet.addEventListener('toggle', () => {
@@ -52,7 +44,7 @@ class FlCollectionFilters extends HTMLElement {
 
   disconnectedCallback() {
     document.removeEventListener('click', this.onDocClick);
-    if (this.onFocusOut) this.removeEventListener('focusout', this.onFocusOut);
+    if (this.form) this.form.removeEventListener('submit', this.onSubmit);
     if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMqChange);
   }
 
@@ -67,18 +59,10 @@ class FlCollectionFilters extends HTMLElement {
     }
   }
 
-  handleFormChange(event) {
-    const target = event.target;
-    if (!target) return;
-    if (target.classList.contains('fl-facet__checkbox') || target.hasAttribute('data-sort')) {
-      this.submitForm();
-    }
-  }
-
-  submitForm() {
-    if (!this.form) return;
+  handleSubmit(event) {
     this.clampPriceInputs();
     if (!this.form.checkValidity()) {
+      event.preventDefault();
       // A field that constraint validation rejects would silently block
       // requestSubmit(), and the browser cannot show its bubble inside a
       // closed <details>. Open the offending facet (and the mobile
@@ -90,10 +74,7 @@ class FlCollectionFilters extends HTMLElement {
         if (facet) facet.open = true;
       }
       this.form.reportValidity();
-      return;
     }
-    if (this.form.requestSubmit) this.form.requestSubmit();
-    else this.form.submit();
   }
 
   clampPriceInputs() {
@@ -110,7 +91,14 @@ class FlCollectionFilters extends HTMLElement {
       const max = Number(input.max);
       if (input.min !== '' && !Number.isNaN(min)) value = Math.max(value, min);
       if (input.max !== '' && !Number.isNaN(max)) value = Math.min(value, max);
-      input.value = value.toFixed(2);
+      // Rounded to the field's own step: the number of decimals follows the
+      // step the template sets, never a fixed two.
+      const step = Number(input.step);
+      if (step > 0) {
+        const factor = Math.round(1 / step);
+        value = factor > 0 ? Math.round(value * factor) / factor : value;
+      }
+      input.value = String(value);
     });
   }
 

@@ -15,8 +15,10 @@
   assign form_id = 'FeaturedProductForm-' | append: section.id
 
   assign grid_class = 'fl-featprod__grid'
+  assign media_right = false
   if section.settings.media_position == 'right'
     assign grid_class = 'fl-featprod__grid fl-featprod__grid--right'
+    assign media_right = true
   endif
 
   # Same rule as the product section: the hidden id field may only be disabled
@@ -62,11 +64,14 @@
   data-text-unavailable="{{ 'products.product.unavailable' | t }}"
   data-text-regular="{{ 'products.card.regular_price' | t }}"
   data-text-sale="{{ 'products.card.sale_price' | t }}"
+  data-text-unit-label="{{ 'products.product.unit_price_label_html' | t: price: '[price]', unit: '[unit]' | escape }}"
+  data-text-unit-value="{{ 'products.product.unit_price_value_html' | t: price: '[price]', unit: '[unit]' | escape }}"
 >
   <div class="fl-featprod__inner">
     {%- if feat_product == blank -%}
       {%- comment -%} Editor preview: nothing picked yet. {%- endcomment -%}
       <div class="{{ grid_class }}">
+        {%- capture placeholder_gallery -%}
         <div class="fl-featprod__gallery">
           <div class="fl-featprod__viewer fl-media">
             <div class="fl-featprod__media">
@@ -74,15 +79,20 @@
             </div>
           </div>
         </div>
+        {%- endcapture -%}
+        {%- unless media_right -%}{{ placeholder_gallery }}{%- endunless -%}
         <div class="fl-featprod__info">
           <h2 class="fl-featprod__title">{{ 'products.card.placeholder_title' | t }}</h2>
           <div class="fl-featprod__price">
             {% render 'price', product: feat_product, price: 4995 %}
           </div>
         </div>
+        {%- if media_right -%}{{ placeholder_gallery }}{%- endif -%}
       </div>
     {%- else -%}
       <div class="{{ grid_class }}">
+        {%- comment -%} Gallery: first or last in the markup, as on screen (no CSS order). {%- endcomment -%}
+        {%- capture gallery_html -%}
         {%- comment -%} Gallery {%- endcomment -%}
         <div class="fl-featprod__gallery" role="group" aria-label="{{ 'products.product.media_label' | t }}">
           <div class="fl-featprod__viewer fl-media">
@@ -180,6 +190,8 @@
             </div>
           {%- endif -%}
         </div>
+        {%- endcapture -%}
+        {%- unless media_right -%}{{ gallery_html }}{%- endunless -%}
 
         {%- comment -%} Info column (blocks) {%- endcomment -%}
         <div class="fl-featprod__info">
@@ -188,12 +200,19 @@
               {%- when '@app' -%}
                 {% render block %}
 
+              {%- when 'custom_liquid' -%}
+                {%- if block.settings.custom_liquid != blank -%}
+                  <div class="fl-featprod__block" {{ block.shopify_attributes }}>
+                    {{ block.settings.custom_liquid }}
+                  </div>
+                {%- endif -%}
+
               {%- when 'title' -%}
                 <div class="fl-featprod__block" {{ block.shopify_attributes }}>
                   {%- if block.settings.show_vendor and feat_product.vendor != blank -%}
                     <p class="fl-featprod__vendor">
-                      <span class="visually-hidden">{{ 'products.product.vendor' | t }}{{ 'general.colon' | t }} </span>
-                      {{- feat_product.vendor | escape -}}
+                      <span class="visually-hidden">{{ 'products.product.vendor_named' | t: vendor: feat_product.vendor }}</span>
+                      <span aria-hidden="true">{{ feat_product.vendor | escape }}</span>
                     </p>
                   {%- endif -%}
                   <h2 class="fl-featprod__title">{{ feat_product.title | escape }}</h2>
@@ -204,9 +223,18 @@
                   <div class="fl-featprod__price" data-price aria-live="polite">
                     {% render 'price', product: feat_product, variant: current_variant, show_from: false %}
                   </div>
-                  {%- if cart.taxes_included -%}
-                    <p class="fl-featprod__tax">{{ 'products.product.taxes_included' | t }}</p>
-                  {%- endif -%}
+                  {%- liquid
+                    assign shipping_policy_url = ''
+                    if shop.shipping_policy.body != blank
+                      assign shipping_policy_url = shop.shipping_policy.url
+                    endif
+                  -%}
+                  {% render 'tax-note',
+                    taxes_included: cart.taxes_included,
+                    duties_included: cart.duties_included,
+                    shipping_policy_url: shipping_policy_url,
+                    class: 'fl-featprod__tax'
+                  %}
                 </div>
 
               {%- when 'variant_picker' -%}
@@ -216,7 +244,7 @@
                       {%- assign option_loop_index = forloop.index -%}
                       <fieldset class="fl-featprod__option" data-option-fieldset>
                         <legend class="fl-featprod__legend">
-                          {{ option.name | escape }}{{ 'general.colon' | t }}
+                          {{ 'general.label_colon' | t: label: option.name }}
                           <span class="fl-featprod__legend-value" data-option-value>
                             {{- option.selected_value | escape -}}
                           </span>
@@ -303,8 +331,13 @@
                       id="FeaturedQuantity-{{ section.id }}"
                       class="fl-featprod__qty-input"
                       name="quantity"
-                      value="1"
-                      min="1"
+                      value="{{ current_variant.quantity_rule.min }}"
+                      min="{{ current_variant.quantity_rule.min }}"
+                      step="{{ current_variant.quantity_rule.increment }}"
+                      {% if current_variant.quantity_rule.max != nil %}
+                        max="{{ current_variant.quantity_rule.max }}"
+                      {% endif %}
+                      aria-describedby="FeaturedQuantityRules-{{ section.id }}"
                       inputmode="numeric"
                       autocomplete="off"
                       form="{{ form_id }}"
@@ -319,6 +352,8 @@
                       +
                     </button>
                   </div>
+                  {%- assign quantity_rules_id = 'FeaturedQuantityRules-' | append: section.id -%}
+                  {% render 'quantity-rules', variant: current_variant, id: quantity_rules_id %}
                 </div>
 
               {%- when 'buy_buttons' -%}
@@ -336,85 +371,10 @@
                       {% if has_noscript_variant_select %}disabled{% endif %}
                     >
 
+                    {% render 'selling-plan-picker', product: feat_product, variant: current_variant, section: section %}
+
                     {%- if feat_product.gift_card? -%}
-                      {%- comment -%}
-                        Same recipient fields as the product page: a featured
-                        product can be a gift card. The checkbox
-                        (__shopify_send_gift_card_to_recipient) is the switch,
-                        every field is optional, and it works without
-                        JavaScript.
-                      {%- endcomment -%}
-                      {%- assign gift_prefix = form_id | append: '-gift' -%}
-                      <div class="fl-featprod__gift">
-                        <div class="fl-featprod__gift-switch">
-                          <input
-                            type="checkbox"
-                            id="{{ gift_prefix }}-send"
-                            name="properties[__shopify_send_gift_card_to_recipient]"
-                            value="on"
-                          >
-                          <label for="{{ gift_prefix }}-send">
-                            {{- 'products.product.gift_card.send_to_recipient' | t -}}
-                          </label>
-                        </div>
-
-                        <div class="fl-field">
-                          <label class="fl-label" for="{{ gift_prefix }}-email">
-                            {{- 'products.product.gift_card.recipient_email' | t -}}
-                          </label>
-                          <input
-                            type="email"
-                            id="{{ gift_prefix }}-email"
-                            class="fl-input"
-                            name="properties[Recipient email]"
-                            autocomplete="off"
-                            autocapitalize="off"
-                            autocorrect="off"
-                          >
-                        </div>
-
-                        <div class="fl-field">
-                          <label class="fl-label" for="{{ gift_prefix }}-name">
-                            {{- 'products.product.gift_card.recipient_name' | t -}}
-                          </label>
-                          <input
-                            type="text"
-                            id="{{ gift_prefix }}-name"
-                            class="fl-input"
-                            name="properties[Recipient name]"
-                            autocomplete="off"
-                          >
-                        </div>
-
-                        <div class="fl-field">
-                          <label class="fl-label" for="{{ gift_prefix }}-message">
-                            {{- 'products.product.gift_card.message' | t -}}
-                          </label>
-                          <textarea
-                            id="{{ gift_prefix }}-message"
-                            class="fl-textarea"
-                            name="properties[Message]"
-                            rows="3"
-                            maxlength="200"
-                            aria-describedby="{{ gift_prefix }}-message-help"
-                          ></textarea>
-                          <span class="fl-featprod__gift-help" id="{{ gift_prefix }}-message-help">
-                            {{- 'products.product.gift_card.message_limit' | t -}}
-                          </span>
-                        </div>
-
-                        <div class="fl-field">
-                          <label class="fl-label" for="{{ gift_prefix }}-send-on">
-                            {{- 'products.product.gift_card.send_on' | t -}}
-                          </label>
-                          <input
-                            type="date"
-                            id="{{ gift_prefix }}-send-on"
-                            class="fl-input"
-                            name="properties[Send on]"
-                          >
-                        </div>
-                      </div>
+                      {% render 'gift-card-recipient', id_prefix: form_id %}
                     {%- endif -%}
 
                     <button
@@ -436,7 +396,7 @@
                     </button>
                     <span class="visually-hidden" role="status" data-add-status></span>
                     {%- if block.settings.show_dynamic_checkout -%}
-                      {{ form | payment_button }}
+                      {%- unless feat_product.gift_card? -%}{{ form | payment_button }}{%- endunless -%}
                       {{ form | payment_terms }}
                     {%- endif -%}
                   {% endform %}
@@ -463,6 +423,7 @@
             </a>
           {%- endif -%}
         </div>
+        {%- if media_right -%}{{ gallery_html }}{%- endif -%}
       </div>
 
       <script type="application/json" data-variants-json>
@@ -567,8 +528,10 @@
     transition: border-color 0.15s ease;
   }
 
-  .fl-featprod__thumb:hover {
-    border-color: var(--color-muted);
+  @media (hover: hover) {
+    .fl-featprod__thumb:hover {
+      border-color: var(--color-muted);
+    }
   }
 
   /* 2px ring, not only a darker border: the media in view does not rest on
@@ -657,8 +620,10 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
-  .fl-featprod__value:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-featprod__value:hover {
+      border-color: var(--color-ink);
+    }
   }
 
   .fl-featprod__value.is-soldout {
@@ -715,8 +680,10 @@
     transition: background 0.15s ease;
   }
 
-  .fl-featprod__qty-btn:hover {
-    background: var(--color-surface);
+  @media (hover: hover) {
+    .fl-featprod__qty-btn:hover {
+      background: var(--color-surface);
+    }
   }
 
   .fl-featprod__gift {
@@ -786,8 +753,10 @@
     transition: color 0.15s ease;
   }
 
-  .fl-featprod__link:hover {
-    color: var(--color-ink);
+  @media (hover: hover) {
+    .fl-featprod__link:hover {
+      color: var(--color-ink);
+    }
   }
 
   /* --- Two columns on desktop --- */
@@ -798,9 +767,6 @@
       align-items: center;
     }
 
-    .fl-featprod__grid--right .fl-featprod__gallery {
-      order: 2;
-    }
   }
 {% endstylesheet %}
 
@@ -889,9 +855,11 @@
             const src = frame.src || '';
             if (!frame.contentWindow) return;
             if (src.includes('youtube')) {
-              frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+              // The exact origin of the player, never '*': no other page loaded in
+              // the frame can receive the command.
+              frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', new URL(src).origin);
             } else if (src.includes('vimeo')) {
-              frame.contentWindow.postMessage('{"method":"pause"}', '*');
+              frame.contentWindow.postMessage('{"method":"pause"}', new URL(src).origin);
             }
           });
           item.querySelectorAll('model-viewer').forEach((model) => {
@@ -903,17 +871,31 @@
         initQuantity() {
           const input = this.querySelector('[data-qty-input]');
           if (!input) return;
-          const clamp = (n) => (Number.isNaN(n) ? 1 : Math.max(1, n));
+          // The variant's quantity rule (min, increment, max) is written on the
+          // field: the buttons step by the increment and stay inside the rule.
+          const read = (name, fallback) => {
+            const value = parseInt(input.getAttribute(name), 10);
+            return Number.isNaN(value) ? fallback : value;
+          };
+          const clamp = (n) => {
+            const min = read('min', 1);
+            const step = read('step', 1) || 1;
+            const max = read('max', Infinity);
+            if (Number.isNaN(n)) return min;
+            const bounded = Math.min(max, Math.max(min, n));
+            const snapped = min + Math.round((bounded - min) / step) * step;
+            return Math.min(max, snapped);
+          };
           const minus = this.querySelector('[data-qty-minus]');
           const plus = this.querySelector('[data-qty-plus]');
           if (minus) {
             minus.addEventListener('click', () => {
-              input.value = clamp(parseInt(input.value, 10) - 1);
+              input.value = clamp(parseInt(input.value, 10) - read('step', 1));
             });
           }
           if (plus) {
             plus.addEventListener('click', () => {
-              input.value = clamp(parseInt(input.value, 10) + 1);
+              input.value = clamp(parseInt(input.value, 10) + read('step', 1));
             });
           }
           input.addEventListener('change', () => {
@@ -945,7 +927,11 @@
           this.updatePrice(variant);
           this.updateButton(variant);
           if (!variant) return;
-          if (this.variantInput) this.variantInput.value = variant.id;
+          if (this.variantInput && this.variantInput.value !== String(variant.id)) {
+            this.variantInput.value = variant.id;
+            // Shop Pay Installments (payment_terms) listens to this field.
+            this.variantInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
           if (variant.featured_media && variant.featured_media.id) this.showMedia(variant.featured_media.id);
         }
 
@@ -1002,8 +988,16 @@
               '</s>';
           }
           if (money.unit) {
-            const ref = money.unitRef && money.unitRef !== 1 ? money.unitRef + ' ' : '';
-            html += '<span class="fl-price__unit">' + money.unit + ' / ' + ref + money.unitUnit + '</span>';
+            // Same sentences as snippets/unit-price.liquid, from the locale:
+            // the separator is translated, never written here.
+            const unit = (money.unitRef && money.unitRef !== 1 ? money.unitRef : '') + money.unitUnit;
+            const fill = (template) => (template || '').replace('[price]', money.unit).replace('[unit]', unit);
+            html +=
+              '<span class="fl-price__unit"><span class="visually-hidden">' +
+              fill(this.dataset.textUnitLabel) +
+              '</span><span aria-hidden="true">' +
+              fill(this.dataset.textUnitValue) +
+              '</span></span>';
           }
           html += '</span>';
           this.priceTarget.innerHTML = html;
@@ -1126,6 +1120,18 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:names.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:labels.custom_liquid",
+          "info": "t:info.add_app_snippets_or_other_liquid_code"
+        }
+      ]
     },
     {
       "type": "title",

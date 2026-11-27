@@ -109,6 +109,8 @@
             if section.index == 1
               if forloop.first or is_large
                 assign tile_loading = 'eager'
+              endif
+              if forloop.first
                 assign tile_priority = true
               endif
             endif
@@ -229,7 +231,7 @@
                         | image_tag:
                           widths: '300, 500, 700, 900, 1200, 1600',
                           sizes: tile_sizes,
-                          alt: coll.title,
+                          alt: coll.products.first.featured_image.alt,
                           loading: tile_loading,
                           class: 'fl-collage__img'
                       }}
@@ -250,10 +252,10 @@
                 {%- liquid
                   assign video_id = block.settings.video_url.id
                   if block.settings.video_url.type == 'vimeo'
-                    assign video_src = 'https://player.vimeo.com/video/' | append: video_id | append: '?autoplay=1'
+                    assign video_src = 'https://player.vimeo.com/video/' | append: video_id | append: '?autoplay=1&dnt=1'
                     assign video_href = 'https://vimeo.com/' | append: video_id
                   else
-                    assign video_src = 'https://www.youtube.com/embed/' | append: video_id | append: '?autoplay=1'
+                    assign video_src = 'https://www.youtube-nocookie.com/embed/' | append: video_id | append: '?autoplay=1'
                     assign video_href = 'https://www.youtube.com/watch?v=' | append: video_id
                   endif
                 -%}
@@ -299,6 +301,15 @@
                       </a>
                     {%- endif -%}
                   </div>
+                  {%- if video_id != blank -%}
+                    {% render 'video-notice', host: block.settings.video_url.type %}
+                  {%- endif -%}
+                  {%- if block.settings.transcript != blank -%}
+                    <details class="fl-collage__transcript">
+                      <summary>{{ 'general.video.transcript' | t }}</summary>
+                      <div class="fl-rte">{{ block.settings.transcript }}</div>
+                    </details>
+                  {%- endif -%}
                 </fl-video-tile>
             {%- endcase -%}
           </div>
@@ -390,8 +401,10 @@
     transition: transform 0.4s ease;
   }
 
-  .fl-collage__tile--link:hover .fl-collage__img {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    .fl-collage__tile--link:hover .fl-collage__img {
+      transform: scale(1.03);
+    }
   }
 
   .fl-collage__title {
@@ -400,9 +413,11 @@
     font-weight: 500;
   }
 
-  .fl-collage__tile--link:hover .fl-collage__title {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    .fl-collage__tile--link:hover .fl-collage__title {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 
   /* Second product image: layered over the shared card, faded in on hover. */
@@ -431,9 +446,14 @@
     width: calc(100% - var(--card-image-padding, 0px) * 2);
   }
 
-  .fl-collage__product:hover .fl-collage__second,
   .fl-collage__product:focus-within .fl-collage__second {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .fl-collage__product:hover .fl-collage__second {
+      opacity: 1;
+    }
   }
 
   .fl-collage__play {
@@ -464,8 +484,10 @@
     box-shadow: inset 0 0 0 6px var(--color-bg);
   }
 
-  .fl-collage__play:hover .fl-collage__play-icon {
-    transform: scale(1.06);
+  @media (hover: hover) {
+    .fl-collage__play:hover .fl-collage__play-icon {
+      transform: scale(1.06);
+    }
   }
 
   .fl-collage__frame {
@@ -508,6 +530,17 @@
       grid-column: 2 / 4;
       grid-row: 1;
     }
+  }
+
+  .fl-collage__transcript {
+    margin-block-start: 8px;
+  }
+
+  .fl-collage__transcript > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
   }
 {% endstylesheet %}
 
@@ -714,8 +747,14 @@
             "vimeo"
           ],
           "label": "t:labels.video_link",
-          "placeholder": "https://www.youtube.com/watch?v=",
-          "info": "t:info.plays_inside_the_tile_opens_on_youtube"
+          "info": "t:info.plays_inside_the_tile_opens_on_youtube",
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "type": "richtext",
+          "id": "transcript",
+          "label": "t:labels.transcript",
+          "info": "t:info.transcript"
         }
       ]
     }

@@ -1,0 +1,106 @@
+{% doc %}
+  Styles and behavior of <fl-scroll-row>: previous / next buttons for a row
+  that scrolls sideways (scroll-snap) on small screens, so the row can be
+  moved with a single pointer or the keyboard, not only by swiping. The
+  section writes the markup (buttons with aria-controls, track with
+  data-scroll-track) and renders this snippet once; it outputs nothing.
+
+  @example
+  {% render 'scroll-row' %}
+{% enddoc %}
+
+{% stylesheet %}
+  .fl-scroll-row__controls {
+    display: none;
+  }
+
+  @media (max-width: 749px) {
+    .js .fl-scroll-row__controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-block-end: 12px;
+    }
+  }
+
+  .fl-scroll-row__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .fl-scroll-row__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .fl-scroll-row__btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .fl-scroll-row__btn:not(:disabled):hover {
+      background: rgba(var(--color-ink-rgb), 0.06);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('fl-scroll-row')) {
+    customElements.define(
+      'fl-scroll-row',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.track = this.querySelector('[data-scroll-track]');
+          this.prev = this.querySelector('[data-scroll-prev]');
+          this.next = this.querySelector('[data-scroll-next]');
+          if (!this.track || !this.prev || !this.next) return;
+          this.frame = 0;
+          this.onPrev = () => this.step(-1);
+          this.onNext = () => this.step(1);
+          this.onScroll = () => {
+            if (this.frame) return;
+            this.frame = requestAnimationFrame(() => {
+              this.frame = 0;
+              this.update();
+            });
+          };
+          this.prev.addEventListener('click', this.onPrev);
+          this.next.addEventListener('click', this.onNext);
+          this.track.addEventListener('scroll', this.onScroll, { passive: true });
+          this.update();
+        }
+
+        disconnectedCallback() {
+          if (!this.track) return;
+          this.prev.removeEventListener('click', this.onPrev);
+          this.next.removeEventListener('click', this.onNext);
+          this.track.removeEventListener('scroll', this.onScroll);
+          if (this.frame) cancelAnimationFrame(this.frame);
+        }
+
+        step(direction) {
+          const item = this.track.firstElementChild;
+          const width = item ? item.getBoundingClientRect().width : this.track.clientWidth;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.track.scrollBy({ left: width * direction, behavior: reduce ? 'auto' : 'smooth' });
+        }
+
+        update() {
+          const max = this.track.scrollWidth - this.track.clientWidth - 1;
+          this.prev.disabled = this.track.scrollLeft <= 0;
+          this.next.disabled = this.track.scrollLeft >= max;
+        }
+      }
+    );
+  }
+{% endjavascript %}

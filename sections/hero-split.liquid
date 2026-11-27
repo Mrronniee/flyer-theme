@@ -31,18 +31,23 @@
   endif
 -%}
 
-<fl-hero
+<div
   class="fl-hero fl-hero--{{ section.settings.height }} fl-hero--img-{{ section.settings.image_position }} full-width color-{{ section.settings.color_scheme }}"
 >
+  {%- comment -%} Image first or last in the markup, as on screen (no CSS order). {%- endcomment -%}
+  {%- capture media_html -%}
   <div class="fl-hero__media fl-media">
     {%- if section.settings.image -%}
       {%- liquid
-        # Only the first section of the page holds the largest paint: lower
-        # down, a high priority would compete with the real LCP image.
-        assign hero_load = 'lazy'
+        # Up to the 3rd section (and outside the template order) this image
+        # may be the largest paint: it is never lazy there. High priority is
+        # kept for the first section, so it does not compete lower down.
+        assign hero_load = 'eager'
         assign hero_priority = 'auto'
-        if section.index == 1
-          assign hero_load = 'eager'
+        if section.index > 3
+          assign hero_load = 'lazy'
+        endif
+        if section.index == 1 or section.index == nil
           assign hero_priority = 'high'
         endif
         # The section is full width, so there is no page margin to deduct.
@@ -68,6 +73,8 @@
       {{ 'lifestyle-1' | placeholder_svg_tag: 'fl-hero__img fl-hero__img--placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
     {%- endif -%}
   </div>
+  {%- endcapture -%}
+  {%- unless section.settings.image_position == 'right' -%}{{ media_html }}{%- endunless -%}
 
   <div class="fl-hero__body">
     {%- if section.settings.eyebrow != blank -%}
@@ -111,7 +118,8 @@
       </div>
     {%- endif -%}
   </div>
-</fl-hero>
+  {%- if section.settings.image_position == 'right' -%}{{ media_html }}{%- endif -%}
+</div>
 
 {% stylesheet %}
   .fl-hero {
@@ -214,15 +222,17 @@
     display: block;
   }
 
-  .fl-hero.is-vue .fl-hero__ln > span {
+  /* Played from the first render: a class added by the script hid the title
+     (a possible LCP element) until the script ran. */
+  .fl-hero__ln > span {
     animation: fl-hero-monte 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .fl-hero.is-vue .fl-hero__ln:nth-child(2) > span {
+  .fl-hero__ln:nth-child(2) > span {
     animation-delay: 0.09s;
   }
 
-  .fl-hero.is-vue .fl-hero__ln:nth-child(3) > span {
+  .fl-hero__ln:nth-child(3) > span {
     animation-delay: 0.18s;
   }
 
@@ -233,7 +243,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fl-hero.is-vue .fl-hero__ln > span {
+    .fl-hero__ln > span {
       animation: none;
     }
   }
@@ -286,14 +296,6 @@
     .fl-hero--img-right {
       grid-template-columns: 2fr 3fr;
     }
-
-    .fl-hero--img-right .fl-hero__media {
-      order: 2;
-    }
-
-    .fl-hero--img-right .fl-hero__body {
-      order: 1;
-    }
   }
 
   /* Short viewports — landscape phones, a zoomed desktop window. Stacked, the
@@ -328,20 +330,11 @@
       font-size: clamp(1.75rem, 4.2vw, 3rem);
     }
 
+    /* The text is never cut (a clamp hid the end of the merchant's text
+       with no way to read it): a smaller size keeps the buttons on screen. */
     .fl-hero__text {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* A link the merchant put in the text stays reachable with Tab: once it
-       has the focus, the text is shown whole so the link and its ring are
-       not clipped. */
-    .fl-hero__text:focus-within {
-      display: block;
-      -webkit-line-clamp: unset;
-      overflow: visible;
+      font-size: 0.9375em;
+      line-height: 1.4;
     }
   }
 
@@ -357,8 +350,9 @@
     }
 
     .fl-hero__text {
-      -webkit-line-clamp: 1;
       margin-block: 4px;
+      font-size: 0.875em;
+      line-height: 1.35;
     }
 
     /* Desktop rhythm — 16 to 28px between every block, two stacked buttons —
@@ -390,22 +384,6 @@
   }
 {% endstylesheet %}
 
-{% javascript %}
-  if (!customElements.get('fl-hero')) {
-    customElements.define(
-      'fl-hero',
-      class extends HTMLElement {
-        connectedCallback() {
-          var el = this;
-          requestAnimationFrame(function () {
-            el.classList.add('is-vue');
-          });
-        }
-      }
-    );
-  }
-{% endjavascript %}
-
 {% schema %}
 {
   "name": "t:names.hero_split",
@@ -415,6 +393,10 @@
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:content.image"
     },
     {
       "type": "image_picker",
@@ -458,6 +440,10 @@
       "default": "viewport"
     },
     {
+      "type": "header",
+      "content": "t:content.content"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
@@ -468,7 +454,7 @@
       "id": "heading",
       "label": "t:labels.heading",
       "info": "t:info.each_line_of_this_field_becomes_one",
-      "default": "Clean lines,\nmade to last."
+      "default": "Clean lines,\nmade to last"
     },
     {
       "type": "select",
@@ -494,10 +480,14 @@
       "default": "<p>Wardrobe staples cut with care, in fabrics that hold their shape season after season.</p>"
     },
     {
+      "type": "header",
+      "content": "t:content.buttons"
+    },
+    {
       "type": "text",
       "id": "button_label",
       "label": "t:labels.first_button_label",
-      "default": "Shop the collection"
+      "default": "Shop collection"
     },
     {
       "type": "url",
@@ -508,7 +498,7 @@
       "type": "text",
       "id": "button_label_2",
       "label": "t:labels.second_button_label",
-      "default": "Our story"
+      "default": "Read our story"
     },
     {
       "type": "url",

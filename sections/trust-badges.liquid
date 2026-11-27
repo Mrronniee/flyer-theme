@@ -135,9 +135,11 @@
     text-decoration: none;
   }
 
-  a.fl-trust__badge:hover .fl-trust__heading {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) {
+    a.fl-trust__badge:hover .fl-trust__heading {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 
   .fl-trust__icon {

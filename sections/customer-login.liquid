@@ -42,14 +42,14 @@
       -%}
       {%- if form.errors -%}
         {%- assign recover_posted = true -%}
-        <div id="FlRecoverErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" autofocus>
+        <div id="FlRecoverErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               <li>
                 {%- case field -%}
                   {%- when 'email' -%}
                     <a href="#FlRecoverEmail">
-                      {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                      {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                     </a>
                   {%- when 'form' -%}
                     <a href="#FlRecoverEmail">{{ form.errors.messages[field] }}</a>
@@ -59,6 +59,9 @@
               </li>
             {%- endfor -%}
           </ul>
+          {%- if form.errors contains 'email' -%}
+          <p class="fl-form-status__line">{{ 'general.forms.email_format' | t }}</p>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
@@ -77,6 +80,7 @@
           autocomplete="email"
           autocapitalize="off"
           required
+          aria-required="true"
           {% if recover_email_invalid %}
             aria-invalid="true"
             aria-describedby="FlRecoverEmail-error"
@@ -85,7 +89,7 @@
         {%- if recover_email_invalid -%}
           <p class="fl-field__error" id="FlRecoverEmail-error">
             {%- if form.errors contains 'email' -%}
-              {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
+              {{- form.errors.translated_fields.email }} {{ form.errors.messages.email -}}
             {%- else -%}
               {{- form.errors.messages.form -}}
             {%- endif -%}
@@ -120,7 +124,7 @@
 
       {%- form 'customer_login', class: 'fl-account__form' -%}
         {%- if form.errors -%}
-          <div id="FlLoginErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" autofocus>
+          <div id="FlLoginErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
             <ul class="fl-form-status__list">
               {%- for field in form.errors -%}
                 {%- liquid
@@ -136,7 +140,7 @@
                 <li>
                   {%- if field_target != blank -%}
                     <a href="#{{ field_target }}">
-                      {{- form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] -}}
+                      {{- form.errors.translated_fields[field] }} {{ form.errors.messages[field] -}}
                     </a>
                   {%- else -%}
                     {{ form.errors.messages[field] }}
@@ -144,6 +148,12 @@
                 </li>
               {%- endfor -%}
             </ul>
+            {%- if form.errors contains 'email' -%}
+            <p class="fl-form-status__line">{{ 'general.forms.email_format' | t }}</p>
+            {%- endif -%}
+            {%- if form.errors contains 'password' -%}
+            <p class="fl-form-status__line">{{ 'general.forms.password_format' | t }}</p>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -162,6 +172,7 @@
             autocomplete="email"
             autocapitalize="off"
             required
+            aria-required="true"
             {% if form.errors contains 'email' %}
               aria-invalid="true"
               aria-describedby="FlLoginEmail-error"
@@ -169,7 +180,7 @@
           >
           {%- if form.errors contains 'email' -%}
             <p class="fl-field__error" id="FlLoginEmail-error">
-              {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
+              {{- form.errors.translated_fields.email }} {{ form.errors.messages.email -}}
             </p>
           {%- endif -%}
         </div>
@@ -186,6 +197,7 @@
             id="FlLoginPassword"
             autocomplete="current-password"
             required
+            aria-required="true"
             {% if form.errors contains 'password' %}
               aria-invalid="true"
               aria-describedby="FlLoginPassword-error"
@@ -193,7 +205,7 @@
           >
           {%- if form.errors contains 'password' -%}
             <p class="fl-field__error" id="FlLoginPassword-error">
-              {{- form.errors.translated_fields.password | capitalize }} {{ form.errors.messages.password -}}
+              {{- form.errors.translated_fields.password }} {{ form.errors.messages.password -}}
             </p>
           {%- endif -%}
         </div>
