@@ -96,21 +96,21 @@
       "fichier": "sections/collage.liquid",
       "ligne": 290,
       "extrait": "<a",
-      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:106) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
     },
     {
       "id": "T1190",
       "fichier": "sections/video.liquid",
       "ligne": 90,
       "extrait": "<button type=\"button\" class=\"fl-video__poster\" data-play aria-label=\"{{ play_label }}\">",
-      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:106) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
     },
     {
       "id": "T1190",
       "fichier": "snippets/media-player.liquid",
-      "ligne": 104,
+      "ligne": 103,
       "extrait": "<button type=\"button\" class=\"fl-btn fl-consent-video__load\" data-load>",
-      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:107) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
+      "raison": "L'aperçu nomme bien le fournisseur, la finalité et sa politique : le snippet video-notice est rendu juste à côté du bouton (sections/collage.liquid:305, sections/video.liquid:169, snippets/media-player.liquid:106) avec une seule clé, general.video.notice_html (« Hosted by {{ provider }}, which may set cookies when the video plays (see {{ provider }}’s privacy policy) », EN et FR), dont le lien mène à https://policies.google.com/privacy ou https://vimeo.com/privacy. Le contrôle ne lit que le fichier du bouton, pas le snippet rendu."
     },
     {
       "id": "T1503",
