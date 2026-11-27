@@ -432,7 +432,13 @@ a {
 .fl-form-consent--before {
   margin: 0 0 16px;
 }
+/* On its own line: an inline link inside the notice had its focus ring drawn
+   over the words beside it. 25px tall, a target of 24px at the least. */
 .fl-form-consent a {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  padding-block: 3px;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -741,17 +747,10 @@ h6 {
   opacity: 1;
 }
 
+/* A tap is not a hover: the second view only follows a real pointer. */
 @media (hover: hover) {
   .fl-card--flip:hover .fl-card__img--alt {
     opacity: 1;
-  }
-}
-/* A tap is not a hover: the second view stays hidden on a touch screen. */
-@media (hover: none) {
-  @media (hover: hover) {
-    .fl-card--flip:hover .fl-card__img--alt {
-      opacity: 0;
-    }
   }
 }
 /* Corner comes from the Badges theme setting; the four rules below are toggled
@@ -988,10 +987,13 @@ dialog {
     opacity: 0.85;
   }
 }
-/* On a photo the dark focus ring alone can vanish (dark pictures): a halo in
-   the background colour on both sides of it keeps it readable on any image. */
+/* On a photo a one-colour ring can vanish (dark ring on a dark picture, light
+   halo on a light one): a two-tone ring, ink then background colour, always
+   has one band that stands out (WCAG technique C40). The outline turns
+   transparent, so high contrast mode still draws it. */
 .fl-wishlist-btn--card:focus-visible {
-  box-shadow: 0 0 0 6px var(--color-bg);
+  outline-color: transparent;
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 5px var(--color-bg);
 }
 /* On the product page: heart beside the h1. */
 .fl-wishlist-row {

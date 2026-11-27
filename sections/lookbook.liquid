@@ -251,10 +251,9 @@
     fill: var(--color-muted);
   }
 
-  .fl-lookbook__item:focus-within .fl-lookbook__img {
-    transform: translate(-6px, -6px);
-  }
-
+  /* The lift follows a real pointer only. On focus the link's own ring is the
+     indicator: the picture moving with it changed the whole area around the
+     link, and the ring could no longer be told apart. */
   @media (hover: hover) {
     .fl-lookbook__item:hover .fl-lookbook__img {
       transform: translate(-6px, -6px);
@@ -314,10 +313,6 @@
   @media (prefers-reduced-motion: reduce) {
     .fl-lookbook__img {
       transition: none;
-    }
-
-    .fl-lookbook__item:focus-within .fl-lookbook__img {
-      transform: none;
     }
 
     @media (hover: hover) {

@@ -28,7 +28,10 @@
 {%- liquid
   case media.media_type
     when 'video'
-      assign player = media | video_tag: image_size: '1200x', controls: true, playsinline: true, preload: 'metadata'
+      # preload none: the poster stands in and nothing of the file is fetched
+      # before Play (a hidden slide's video was buffered whole, 2.4 MB, with
+      # preload metadata).
+      assign player = media | video_tag: image_size: '1200x', controls: true, playsinline: true, preload: 'none'
       # video_tag turns controls into controls="controls" but copies the
       # playsinline value straight through, so the true above lands in the
       # HTML. playsinline is a boolean attribute: its only valid values are
