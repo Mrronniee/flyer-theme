@@ -54,7 +54,7 @@
       data-minute-one="{{ 'sections.countdown.minute_count' | t: count: 1 | replace: '1', '[count]' }}"
       data-minute-other="{{ 'sections.countdown.minute_count' | t: count: 20 | replace: '20', '[count]' }}"
       data-time-left="{{ 'sections.countdown.time_left' | t: days: '[days]', hours: '[hours]', minutes: '[minutes]' }}"
-      {% unless section.settings.show_when_expired %}data-hide-expired{% endunless %}
+      {% if section.settings.hide_when_expired %}data-hide-expired{% endif %}
     >
       <div class="fl-countdown__timer" role="timer" data-timer>
         <div class="fl-countdown__unit">
@@ -93,7 +93,7 @@
   </div>
 </section>
 
-{%- if section.settings.show_when_expired == false and end_date != blank -%}
+{%- if section.settings.hide_when_expired and end_date != blank -%}
   {%- comment -%}
     An expired countdown set to hide is removed while the page is parsed, before
     the first paint: hidden later by the section script, it pulled everything
@@ -364,9 +364,9 @@
     },
     {
       "type": "checkbox",
-      "id": "show_when_expired",
-      "label": "t:labels.show_section_after_it_ends",
-      "default": true
+      "id": "hide_when_expired",
+      "label": "t:labels.show_only_until_the_offer_ends",
+      "default": false
     },
     {
       "type": "checkbox",
