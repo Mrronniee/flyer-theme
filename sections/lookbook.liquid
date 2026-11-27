@@ -1,7 +1,7 @@
 {% comment %}
   Lookbook.
   An editorial strip of images with a varied rhythm: up to 6 looks in a row,
-  every second one nudged down on desktop, a snap-scrolling strip on mobile.
+  every second one nudged down on desktop, two columns on phones.
   Each look carries a caption and, optionally, a product (title + price) or a
   plain link. Hover = S3 "plaque qui se soulève": the image slides up-left and
   reveals a hairline frame that stays put behind it.
@@ -13,9 +13,8 @@
     assign shop_label = 'sections.lookbook.shop_label' | t
   endif
   assign count = section.blocks.size
-  # Phones: each look is 78% of the scroller, which sits inside the page
-  # margins, so it is narrower than 78vw.
-  assign look_inset = settings.min_page_margin | times: 2
+  # Phones: two columns 16px apart inside the page margins.
+  assign look_inset = settings.min_page_margin | times: 2 | plus: 16
   # Above 749px the track is min(count, 4) columns 24px apart (CSS below) —
   # there is no tablet variant, so the old 50vw step between 750px and 989px
   # described no layout at all. A look is the content width (the page width
@@ -36,7 +35,7 @@
   assign look_gaps = look_cols | minus: 1 | times: 24
   assign look_inset_wide = look_gaps | plus: page_margins
   assign img_sizes_cap = content_px | minus: look_gaps | divided_by: look_cols
-  assign img_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: img_sizes_cap | append: 'px, (max-width: 749px) calc((100vw - ' | append: look_inset | append: 'px) * 0.78), calc((100vw - ' | append: look_inset_wide | append: 'px) / ' | append: look_cols | append: ')'
+  assign img_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: img_sizes_cap | append: 'px, (max-width: 749px) calc((100vw - ' | append: look_inset | append: 'px) / 2), calc((100vw - ' | append: look_inset_wide | append: 'px) / ' | append: look_cols | append: ')'
 -%}
 
 {%- comment -%}
@@ -67,34 +66,7 @@
   {%- endif -%}
 
   {%- if count > 0 -%}
-    {%- if count > 1 -%}
-      <fl-scroll-row class="fl-scroll-row">
-        <div class="fl-scroll-row__controls fl-lookbook__controls">
-          <button
-            type="button"
-            class="fl-scroll-row__btn"
-            data-scroll-prev
-            aria-controls="Lookbook-{{ section.id }}"
-            aria-label="{{ 'accessibility.previous' | t }}"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-              <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="fl-scroll-row__btn"
-            data-scroll-next
-            aria-controls="Lookbook-{{ section.id }}"
-            aria-label="{{ 'accessibility.next' | t }}"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-              <path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-    {%- endif -%}
-    <div id="Lookbook-{{ section.id }}" class="fl-lookbook__track" style="--cols: {{ count }}" data-scroll-track>
+    <div class="fl-lookbook__track" style="--cols: {{ count }}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign product = block.settings.product
@@ -174,21 +146,12 @@
         </div>
       {%- endfor -%}
     </div>
-    {%- if count > 1 -%}
-      </fl-scroll-row>
-      {% render 'scroll-row' %}
-    {%- endif -%}
   {%- endif -%}
 </section>
 
 {% stylesheet %}
   .fl-lookbook__inner,
   .fl-lookbook__track {
-    width: var(--content-width);
-    margin-inline: auto;
-  }
-
-  .fl-lookbook__controls {
     width: var(--content-width);
     margin-inline: auto;
   }
@@ -280,29 +243,13 @@
     font-size: 0.9375em;
   }
 
+  /* Phones: the looks sit in two columns. A sideways row moved under the
+     keyboard focus (each Tab scrolled the row by a whole look) and needed its
+     own buttons; the grid shows every look without either. */
   @media (max-width: 749px) {
     .fl-lookbook__track {
-      position: relative;
-      display: flex;
-      width: 100%;
-      padding-inline: var(--page-margin);
-      /* Room under the looks for a link's focus ring, which the scroller
-         would otherwise clip. */
-      padding-block-end: 6px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--page-margin);
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .fl-lookbook__track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .fl-lookbook__item {
-      flex: 0 0 78%;
-      scroll-snap-align: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 16px;
     }
 
     .fl-lookbook--offset .fl-lookbook__item:nth-child(even) {
@@ -322,17 +269,6 @@
     }
   }
 {% endstylesheet %}
-
-{% javascript %}
-  // Phones: the looks scroll sideways and snap. Tabbing to a look's link
-  // scrolled just enough to show the link, and the snap could pull the look
-  // back half out of view: bring the whole look in instead.
-  document.addEventListener('focusin', (event) => {
-    const item = event.target.closest ? event.target.closest('.fl-lookbook__item') : null;
-    if (!item || !window.matchMedia('(max-width: 749px)').matches) return;
-    item.scrollIntoView({ block: 'nearest', inline: 'start' });
-  });
-{% endjavascript %}
 
 {% schema %}
 {

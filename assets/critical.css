@@ -973,11 +973,13 @@ dialog {
 .fl-wishlist-btn[aria-pressed='true'] .fl-wishlist-btn__icon path {
   fill: currentColor;
 }
-/* On cards: top-right corner of the image, above the card's stretched link. */
+/* On cards: top-right corner of the image, above the card's stretched link.
+   10px in, so the whole 5px focus ring below stays inside the picture (at
+   6px the photo's edge clipped its light band on the right). */
 .fl-wishlist-btn--card {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 10px;
+  right: 10px;
   background: var(--color-bg);
   border-radius: 999px;
 }
