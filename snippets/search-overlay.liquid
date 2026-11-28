@@ -418,6 +418,16 @@
         }
       };
 
+      // Focus that lands on the page beneath the open search — a dialog that
+      // opened above it closed and gave the focus back to its own opener,
+      // under the search — comes back into the search field.
+      this._onFocusIn = (event) => {
+        if (!this.overlay || !this.overlay.classList.contains('is-open')) return;
+        if (this.coveredByDialog() || this.overlay.contains(event.target)) return;
+        const target = this.input || this.overlay.querySelector('a[href], button:not([disabled]), input:not([disabled])');
+        if (target) target.focus({ preventScroll: true });
+      };
+
       if (this.input && this.predictive) {
         // Combobox: focus stays in the field, the arrows move the active
         // suggestion (aria-activedescendant) and Enter follows it.
@@ -446,6 +456,7 @@
     disconnectedCallback() {
       document.removeEventListener('click', this._onDocClick);
       document.removeEventListener('keydown', this._onKeydown);
+      document.removeEventListener('focusin', this._onFocusIn, true);
       document.documentElement.style.overflow = '';
     }
 
@@ -457,6 +468,7 @@
       if (!this.overlay || this.isOpen()) return;
       this.lastFocus = opener || document.activeElement;
       document.addEventListener('keydown', this._onKeydown);
+      document.addEventListener('focusin', this._onFocusIn, true);
       this.overlay.hidden = false;
       void this.overlay.offsetWidth;
       this.overlay.classList.add('is-open');
@@ -473,6 +485,7 @@
     close() {
       if (!this.overlay || !this.isOpen()) return;
       document.removeEventListener('keydown', this._onKeydown);
+      document.removeEventListener('focusin', this._onFocusIn, true);
       this.overlay.classList.remove('is-open');
       document.documentElement.style.overflow = '';
       document.querySelectorAll('[data-search-open]').forEach((btn) => {
