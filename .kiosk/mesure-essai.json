@@ -1,10 +1,10 @@
 {
  "slug": "flyer",
- "version": "1.11.0",
- "commit": "393d9c8",
+ "version": "1.11.1",
+ "commit": "c41b190",
  "demo": "195174072646",
  "essai": true,
- "date": "2026-11-28T09:44:41",
+ "date": "2026-11-28T22:06:09",
  "pages": [
   "accueil",
   "collections/all",
@@ -16,7 +16,12 @@
   "blogs/journal/the-two-minute-morning",
   "pages/flyer-contact",
   "pages/flyer-wishlist",
-  "pages/flyer-all-sections"
+  "pages/flyer-all-sections",
+  "pages/kiosk-mesure-introuvable-404",
+  "pages/flyer-story",
+  "pages/flyer-contact?view=showcase",
+  "search?q=shirt",
+  "search?q=kiosk-aucun-resultat"
  ],
  "pages_perf": [
   "accueil",
@@ -30,21 +35,85 @@
   "blogs/journal/the-two-minute-morning",
   "pages/flyer-contact",
   "pages/flyer-wishlist",
-  "pages/flyer-all-sections"
+  "pages/flyer-all-sections",
+  "pages/kiosk-mesure-introuvable-404",
+  "pages/flyer-story",
+  "pages/flyer-contact?view=showcase",
+  "search?q=shirt",
+  "search?q=kiosk-aucun-resultat"
  ],
  "ecrans_perf": [
   "mobile",
   "bureau",
   "large"
  ],
+ "gabarits": [
+  "404",
+  "article",
+  "blog",
+  "cart",
+  "collection",
+  "index",
+  "list-collections",
+  "page",
+  "page.contact",
+  "page.showcase",
+  "page.toutes-sections",
+  "page.wishlist",
+  "product",
+  "search"
+ ],
+ "gabarits_pages": {
+  "404": "pages/kiosk-mesure-introuvable-404",
+  "article": "blogs/journal/the-two-minute-morning",
+  "blog": "blogs/journal",
+  "cart": "cart",
+  "collection": "collections/all",
+  "index": "accueil",
+  "list-collections": "collections",
+  "page": "pages/flyer-story",
+  "page.contact": "pages/flyer-contact",
+  "page.showcase": "pages/flyer-contact?view=showcase",
+  "page.toutes-sections": "pages/flyer-all-sections",
+  "page.wishlist": "pages/flyer-wishlist",
+  "product": "products/field-jacket",
+  "search": "search?q=shirt",
+  "search (sans résultat)": "search?q=kiosk-aucun-resultat"
+ },
+ "gabarits_sans_page": [],
  "complet": true,
  "incomplets": [],
  "reference": "flyer",
- "regressions": [],
- "absolus": [],
+ "regressions": [
+  "a11y accueil en 1440 : imgRendues 25 → 22",
+  "a11y accueil en 390 : imgRendues 25 → 22",
+  "a11y accueil en 320 : imgRendues 25 → 22",
+  "a11y accueil en 200% : imgRendues 25 → 22",
+  "a11y accueil en 400% : imgRendues 25 → 22",
+  "a11y accueil fr 390 : imgRendues 25 → 22",
+  "a11y accueil fr 320 : imgRendues 25 → 22",
+  "a11y accueil fr 200% : imgRendues 25 → 22",
+  "a11y accueil fr 400% : imgRendues 25 → 22",
+  "a11y accueil en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y collections en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y products/field-jacket en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y cart en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y blogs/journal en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y blogs/journal/the-two-minute-morning en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y pages/flyer-contact en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y pages/flyer-wishlist en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "a11y pages/flyer-all-sections en 320 : anneau sous 3:1 (nouveau) : #Footer-news-newsletter-1-email",
+  "a11y pages/flyer-all-sections en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
+  "perf accueil mobile : images affichées 25 → 22",
+  "perf accueil bureau : images affichées 25 → 22",
+  "perf accueil large : images affichées 25 → 22"
+ ],
+ "absolus": [
+  "a11y pages/flyer-all-sections en 320 [servie] : BLOQUANT anneau 2.4.7 / 1.4.11 #Footer-news-newsletter-1-email (px 14738)"
+ ],
  "variantes": {
-  "mesurees": 120,
+  "mesurees": 190,
   "non_reproductibles": 0,
-  "refusees": 0
+  "refusees": 9
  }
 }

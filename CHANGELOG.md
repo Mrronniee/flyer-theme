@@ -1,5 +1,87 @@
 # Changelog
 
+## 1.12.0 - 2026-11-28
+
+### Added
+- **Storefront events**: the theme reports page views, product views and
+  option changes, collection and search updates, cart views, cart changes,
+  note changes and cart errors in Shopify's standard event format, for apps
+  and analytics. Shopify's cart actions open and refresh the theme's cart
+  drawer instead of reloading the page.
+- **Product zoom**: each product image opens full screen in a larger size.
+  Double tap or double click zooms in where you touch, pinch works as usual,
+  and Back or Escape closes it.
+- **Swatches**: color and image swatches on the product page, the featured
+  product, the quick view and the product cards, where sold-out values are
+  struck through. Filters set to swatch display show the color or image next
+  to each value.
+- **Filters on phones**: filters open full screen as a dialog, with a "Show N
+  results" button that counts the products as you choose.
+- **Load more**: the collection page can show a "Load more" button instead of
+  page numbers, and shows 12 to 48 products per page.
+- **Back closes overlays**: the browser's Back button closes the cart drawer,
+  the quick view and the zoom without leaving the page.
+- **Quick view**: options as buttons with their availability, image
+  thumbnails, and videos or 3D models shown as the first media.
+- **Show password**: a button under every password field shows or hides what
+  was typed.
+- **Search**: from 10 results, the search page links to the collections the
+  products come from.
+- **Quantity**: the product page says how many of the selected variant are
+  already in the cart, and a maximum quantity counts them.
+- **3D models**: a "View in AR" button on devices that support augmented
+  reality.
+- **B2B**: a customer buying for a company with several locations can switch
+  location from the footer.
+- **Right-to-left languages**: Arabic, Hebrew, Persian, Urdu and the other
+  right-to-left languages set the page direction.
+- **Printing**: a printed page leaves out the header, the footer, the drawers
+  and the buttons, and does not split a card or a cart line across two pages.
+
+### Changed
+- **Home page**: the default home page no longer includes the Testimonials
+  section, because its sample reviews could pass for real customer reviews.
+  The section can still be added. The announcement bar, the home page and the
+  showcase page start with ready-to-use text instead of instructions.
+- **Footer selectors**: since 1.11.0 the footer's country and language
+  selectors are on by default. They appear once the store has more than one
+  country or language; turn them off in the Footer section if you prefer.
+- **Touch targets**: header icons are 48 px wide on phones, controls are at
+  least 48 px on touch screens, and buttons are at least 90 px wide. Under
+  420 px the wishlist heart moves from the header to the menu, so the shop
+  name keeps its room.
+- **Forms**: the browser's validation messages are in the page's language,
+  error summaries have a title, and a page shown again with errors starts its
+  title with "Error:".
+- **Predictive search**: the part you typed stays regular and the rest of the
+  suggestion is bold, the highlighted suggestion is copied into the field,
+  and each list shows 4 results.
+- **Menu**: the header menu is written once in the page; the mobile menu is
+  built from it when it first opens.
+- **Sharing**: link previews list the store's other languages and the product
+  price. Breadcrumb structured data is removed, because the theme shows no
+  breadcrumbs.
+- **Colors**: a browser's automatic dark mode no longer recolors the theme,
+  and the high contrast mode of Windows keeps the borders of buttons and
+  fields and rings the selected option.
+
+### Fixed
+- **Quantity and gift card errors**: a refused quantity returns to the cart's
+  value with its message under the field, in the cart drawer, the cart page,
+  the product page and the quick view; gift card recipient errors appear
+  under each field. An add that cannot reach the store (connection lost) says
+  so under the quantity, without opening the cart drawer.
+- **Keyboard**: closing the cart drawer or the quick view with Escape gives
+  the focus back to the button that opened it, also after the skip link.
+- **Bundles**: lines that belong to another line are indented in the cart.
+- **Countdown**: without an end date the section shows nothing on the
+  storefront, and the editor says to set one.
+- **Scroll lock**: opening a drawer no longer shifts the page sideways.
+- **Screen readers**: the buttons of each saved address and each shipment
+  tracking link have their own name, and the collage video names its content.
+- **Wording**: clearer English and French text in the footer, the buttons and
+  the related products heading.
+
 ## 1.11.1 - 2026-11-28
 
 ### Changed
