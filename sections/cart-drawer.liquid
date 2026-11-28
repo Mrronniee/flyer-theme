@@ -483,6 +483,12 @@
     <p class="fl-cart__status" role="status" aria-live="polite" data-cart-status></p>
     <p class="fl-cart__status fl-cart__status--error" role="alert" data-cart-error></p>
   </div>
+  {%- comment -%}
+    Outside the dialog: a failure shown on the page while the drawer stays
+    closed (an add sent offline, its message under the quantity field) is
+    read from here. The regions above live in the hidden panel.
+  {%- endcomment -%}
+  <p class="visually-hidden" role="alert" data-cart-page-alert></p>
 </fl-cart-drawer>
 
 {% stylesheet %}
@@ -1419,9 +1425,12 @@
         // with the message.
         if (linesEvent) linesEvent.reject(error);
         if (window.flEvents) window.flEvents.cartError(this, this.dataset.errorText);
-        const shownInForm = this.markQuantityError(form, this.dataset.errorText);
-        this.showError(this.dataset.errorText);
-        if (!shownInForm) this.open(button);
+        if (this.markQuantityError(form, this.dataset.errorText)) {
+          this.announcePage(this.dataset.errorText);
+        } else {
+          this.showError(this.dataset.errorText);
+          this.open(button);
+        }
       } finally {
         restore(added);
         this.isBusy = false;
@@ -1508,7 +1517,10 @@
     markQuantityError(form, message) {
       if (!form) return false;
       let input = form.querySelector('[name="quantity"]');
-      if (!input && form.id) input = document.querySelector('[name="quantity"][form="' + CSS.escape(form.id) + '"]');
+      // getAttribute: a product form holds an input named "id" (the variant),
+      // which shadows form.id.
+      const formId = form.getAttribute('id');
+      if (!input && formId) input = document.querySelector('[name="quantity"][form="' + CSS.escape(formId) + '"]');
       const error = input && input.id ? document.getElementById(input.id + '-error') : null;
       if (!error) return false;
       error.textContent = message;
@@ -1681,8 +1693,24 @@
       this.announce(message || this.dataset.errorText, true);
     }
 
+    // Read at once while the drawer stays closed (its own regions are in the
+    // hidden panel). Emptied first, then written, so the same message twice
+    // in a row is read twice.
+    announcePage(message) {
+      const region = this.querySelector('[data-cart-page-alert]');
+      if (!region || !message) return;
+      region.textContent = '';
+      const write = () => {
+        if (region.textContent !== message) region.textContent = message;
+      };
+      requestAnimationFrame(write);
+      window.setTimeout(write, 100);
+    }
+
     clearError() {
       this.clearFieldErrors();
+      const pageAlert = this.querySelector('[data-cart-page-alert]');
+      if (pageAlert) pageAlert.textContent = '';
       const errors = this.errorRegion();
       if (errors) errors.textContent = '';
       const region = this.liveRegion();
