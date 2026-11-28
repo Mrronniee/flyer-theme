@@ -137,14 +137,18 @@
             <ul class="fl-product-grid fl-searchpage__grid" role="list">
               {%- comment -%}
                 These cards open the page under a short message: the first row
-                loads eagerly, the first card at high priority.
+                of a phone (two cards) loads eagerly, the first card at high
+                priority; the other two wait, as they sit below a phone's first
+                screen.
               {%- endcomment -%}
               {%- for product in empty_collection.products limit: 4 -%}
                 <li class="fl-searchpage__cell">
                   {%- if forloop.first -%}
                     {% render 'product-card', product: product, heading_level: 'h3', loading: 'eager', priority: true %}
-                  {%- else -%}
+                  {%- elsif forloop.index <= 2 -%}
                     {% render 'product-card', product: product, heading_level: 'h3', loading: 'eager' %}
+                  {%- else -%}
+                    {% render 'product-card', product: product, heading_level: 'h3' %}
                   {%- endif -%}
                 </li>
               {%- endfor -%}
@@ -173,8 +177,11 @@
               <ul class="fl-product-grid fl-searchpage__grid" role="list">
                 {%- comment -%}
                   First row eager: it holds the LCP image on the results page.
-                  Only the first card loads at high priority, as in the
-                  featured collection: the 2nd to 4th cards stay eager without it.
+                  Liquid cannot know the screen width, so the first row is the
+                  shortest one: two cards on a phone (.fl-product-grid,
+                  --grid-cols-mobile 2 in critical.css), not the four of a
+                  desktop, which a phone would fetch eagerly below its first
+                  screen. Only the first card loads at high priority.
                 {%- endcomment -%}
                 {%- assign product_rank = 0 -%}
                 {%- for result in search.results -%}
@@ -183,7 +190,7 @@
                     <li class="fl-searchpage__cell">
                       {%- if product_rank == 1 -%}
                         {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true %}
-                      {%- elsif product_rank <= 4 -%}
+                      {%- elsif product_rank <= 2 -%}
                         {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager' %}
                       {%- else -%}
                         {% render 'product-card', product: result, heading_level: 'h2' %}

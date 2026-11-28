@@ -27,18 +27,28 @@
   assign img_inset = img_gaps | plus: page_margins
   assign img_inset_tablet = cols_tablet | minus: 1 | times: settings.spacing_grid_horizontal | plus: page_margins
   assign img_inset_mobile = cols_mobile_int | minus: 1 | times: 12 | plus: page_margins
-  assign img_sizes_cap = content_px | minus: img_gaps | divided_by: cols_desktop
-  assign img_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: img_sizes_cap | append: 'px, (max-width: 749px) calc((100vw - ' | append: img_inset_mobile | append: 'px) / ' | append: cols_mobile_int | append: '), (max-width: 989px) calc((100vw - ' | append: img_inset_tablet | append: 'px) / ' | append: cols_tablet | append: '), calc((100vw - ' | append: img_inset | append: 'px) / ' | append: cols_desktop | append: ')'
-
   assign swipe_basis = '46%'
+  assign swipe_share = '0.46'
   if cols_mobile == '1'
     assign swipe_basis = '78%'
+    assign swipe_share = '0.78'
   endif
 
   assign swipe = false
   if section.settings.swipe_on_mobile and section.blocks.size > cols_mobile_int
     assign swipe = true
   endif
+
+  # On a phone the swipe row sets each card to --swipe-basis of the row (CSS
+  # below), not to a grid column: announcing the column fetched a step too
+  # wide (450px file for a 167px card at 412px, 1.11.0).
+  assign img_sizes_mobile = 'calc((100vw - ' | append: img_inset_mobile | append: 'px) / ' | append: cols_mobile_int | append: ')'
+  if swipe
+    assign img_sizes_mobile = 'calc((100vw - ' | append: page_margins | append: 'px) * ' | append: swipe_share | append: ')'
+  endif
+
+  assign img_sizes_cap = content_px | minus: img_gaps | divided_by: cols_desktop
+  assign img_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: img_sizes_cap | append: 'px, (max-width: 749px) ' | append: img_sizes_mobile | append: ', (max-width: 989px) calc((100vw - ' | append: img_inset_tablet | append: 'px) / ' | append: cols_tablet | append: '), calc((100vw - ' | append: img_inset | append: 'px) / ' | append: cols_desktop | append: ')'
 
   case section.settings.image_ratio
     when 'portrait'

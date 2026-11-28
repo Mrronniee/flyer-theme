@@ -95,8 +95,8 @@
             {%- assign this_sizes = editorial_sizes -%}
           {%- endif -%}
           {%- comment -%}
-            Only when this section OPENS the page do its first four cards hold
-            the page's largest image: then they load eagerly, at high priority.
+            Only when this section OPENS the page does its first row hold the
+            page's largest image: then it loads eagerly, at high priority.
             `section.index <= 3` was too loose — behind a full-height hero, four
             cards were measured stealing about 560ms from the hero's own LCP
             (1.8.17). Anywhere else the whole grid stays lazy, as does
@@ -105,11 +105,16 @@
           {%- comment -%}
             Only the first card is fetched at high priority (one image per
             page may have it); the rest of the first row stays eager without
-            stealing priority.
+            stealing priority. Liquid cannot know the screen width, so the
+            first row is the shortest one: the desktop columns or the two of a
+            phone (--grid-cols-mobile: 2 above), whichever is fewer — a phone
+            would otherwise fetch the 3rd and 4th cards eagerly below its
+            first screen.
           {%- endcomment -%}
+          {%- assign eager_count = cols | at_most: 2 -%}
           {%- if section.index == 1 and forloop.first -%}
             {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager', priority: true %}
-          {%- elsif section.index == 1 and forloop.index <= 4 -%}
+          {%- elsif section.index == 1 and forloop.index <= eager_count -%}
             {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager' %}
           {%- else -%}
             {% render 'product-card', product: product, sizes: this_sizes %}
