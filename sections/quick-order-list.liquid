@@ -149,7 +149,7 @@
                               {% if variant.quantity_rule.max != nil %}
                                 max="{{ variant.quantity_rule.max }}"
                               {% endif %}
-                              aria-describedby="FlQol-{{ row_id }}-rules"
+                              aria-describedby="FlQol-{{ row_id }}-rules FlQolError-{{ section.id }}"
                               inputmode="numeric"
                               autocomplete="off"
                               data-qol-qty
@@ -184,7 +184,7 @@
             </button>
             <a class="fl-btn fl-btn--secondary" href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a>
             <p class="fl-qol__status" role="status" aria-live="polite" data-qol-status></p>
-            <p class="fl-qol__status fl-qol__status--error" role="alert" data-qol-error></p>
+            <p class="fl-qol__status fl-qol__status--error" id="FlQolError-{{ section.id }}" role="alert" data-qol-error></p>
           </div>
         </fl-quick-order>
 
@@ -519,11 +519,23 @@
               payload.sections = drawer.sectionId;
               payload.sections_url = window.location.pathname;
             }
+            const linesEvent = window.flEvents
+              ? window.flEvents.linesUpdate(
+                  this,
+                  'add',
+                  'product',
+                  items.map((item) => ({ merchandiseId: item.id, quantity: Number(item.quantity) }))
+                )
+              : null;
             const response = await fetch(this.dataset.addUrl + '.js', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify(payload)
             });
+            if (linesEvent) {
+              if (response.ok) linesEvent.resolveWith(null);
+              else linesEvent.reject(new Error('HTTP ' + response.status));
+            }
             if (!response.ok) {
               let message = this.dataset.errorText;
               try {

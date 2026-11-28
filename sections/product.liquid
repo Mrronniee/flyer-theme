@@ -48,7 +48,17 @@
   data-text-pickup-error="{{ 'products.product.pickup.error' | t }}"
   data-text-refresh="{{ 'general.refresh' | t }}"
   data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
 >
+  {%- comment -%}
+    shopify:product:view, once per load (context page); the selected variant
+    as JSON, read again from each Section Rendering answer for
+    shopify:product:select.
+  {%- endcomment -%}
+  <fl-view-event view-event-payload='{{ product | standard_event_data: 'view', context: 'page' | escape }}'></fl-view-event>
+  <script type="application/json" data-variant-json>{{ product.selected_variant | json }}</script>
   <div class="fl-product__grid">
     {%- comment -%} Gallery {%- endcomment -%}
     <div class="fl-product__gallery" role="group" aria-label="{{ 'products.product.media_label' | t }}">
@@ -80,13 +90,31 @@
                   | image_url: width: 1600
                   | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: load, fetchpriority: priority
                 }}
+                {%- comment -%}
+                  Zoom: the same photo, full screen, at 3000 px (snippets/media-zoom).
+                {%- endcomment -%}
+                {%- assign zoom_alt = media.alt | default: product.title -%}
+                <template data-zoom-template>
+                  {{
+                    media.preview_image
+                    | image_url: width: 3000
+                    | image_tag: widths: '1200, 2000, 3000', sizes: '100vw', alt: zoom_alt, loading: 'lazy', class: 'fl-zoom__img'
+                  }}
+                </template>
+                <button type="button" class="fl-gallery__zoom" data-zoom-open>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                    <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="m13 13 4.5 4.5M8.5 6v5M6 8.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="visually-hidden">{{ 'products.product.zoom_open' | t: index: forloop.index, total: forloop.length }}</span>
+                </button>
               {%- else -%}
                 {%- liquid
                   assign media_hidden = true
                   if forloop.first
                     assign media_hidden = false
                   endif
-                  render 'media-player', media: media, priority: forloop.first, hidden: media_hidden
+                  render 'media-player', media: media, priority: forloop.first, hidden: media_hidden, product_title: product.title
                 -%}
               {%- endif -%}
             </div>
@@ -181,7 +209,7 @@
               <div class="fl-product__block" data-variant-picker {{ block.shopify_attributes }}>
                 {%- for option in product.options_with_values -%}
                   {%- assign option_loop_index = forloop.index -%}
-                  <fieldset class="fl-product__option" data-option-fieldset>
+                  <fieldset class="fl-product__option" data-option-fieldset data-option-name="{{ option.name | escape }}">
                     <legend class="fl-product__legend">
                       {{ 'general.label_colon' | t: label: option.name }}
                       <span class="fl-product__legend-value" data-option-value>{{ option.selected_value | escape }}</span>
@@ -209,6 +237,11 @@
                           class="fl-product__value{% unless value.exists %} is-unavailable{% else %}{% unless value.available %} is-soldout{% endunless %}{% endunless %}"
                           for="{{ input_id }}"
                         >
+                          {%- if value.swatch.image -%}
+                            <span class="fl-product__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22, widths: '32, 64', sizes: '22px', class: 'fl-product__swatch-img' }}</span>
+                          {%- elsif value.swatch.color -%}
+                            <span class="fl-product__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                          {%- endif -%}
                           {{ value | escape }}
                           {%- unless value.exists -%}
                             <span class="visually-hidden">{{ 'products.product.unavailable' | t }}</span>
@@ -267,6 +300,15 @@
             {%- endunless -%}
 
           {%- when 'quantity' -%}
+            {%- liquid
+              # What the cart already holds of this variant: shown under the
+              # field, and taken off the maximum the rule allows.
+              assign in_cart = cart | item_count_for_variant: current_variant.id
+              assign qty_max = current_variant.quantity_rule.max
+              if qty_max != nil
+                assign qty_max = qty_max | minus: in_cart | at_least: 0
+              endif
+            -%}
             <div class="fl-product__block" {{ block.shopify_attributes }}>
               <label class="fl-label" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
               <div class="fl-qty">
@@ -286,10 +328,10 @@
                   value="{{ current_variant.quantity_rule.min }}"
                   min="{{ current_variant.quantity_rule.min }}"
                   step="{{ current_variant.quantity_rule.increment }}"
-                  {% if current_variant.quantity_rule.max != nil %}
-                    max="{{ current_variant.quantity_rule.max }}"
+                  {% if qty_max != nil %}
+                    max="{{ qty_max }}"
                   {% endif %}
-                  aria-describedby="QuantityRules-{{ section.id }}"
+                  aria-describedby="QuantityRules-{{ section.id }} InCart-{{ section.id }} Quantity-{{ section.id }}-error"
                   inputmode="numeric"
                   autocomplete="off"
                   form="{{ product_form_id }}"
@@ -306,6 +348,10 @@
               </div>
               {%- assign quantity_rules_id = 'QuantityRules-' | append: section.id -%}
               {% render 'quantity-rules', variant: current_variant, id: quantity_rules_id %}
+              <p class="fl-field__error" id="Quantity-{{ section.id }}-error" data-qty-error hidden></p>
+              <p class="fl-qty-incart" id="InCart-{{ section.id }}"{% if in_cart == 0 %} hidden{% endif %}>
+                {{- 'products.product.quantity_in_cart' | t: quantity: in_cart -}}
+              </p>
             </div>
 
           {%- when 'buy_buttons' -%}
@@ -419,6 +465,8 @@
   </div>
 
 </fl-product>
+{% render 'model-xr', product: product %}
+{% render 'media-zoom' %}
 
 {% stylesheet %}
   .fl-product {
@@ -441,6 +489,11 @@
 
   /* Border, radius and shadow come from the theme settings (Media), through
      .fl-media in critical.css. */
+
+  /* Holds the zoom button in its corner. */
+  .fl-gallery__media {
+    position: relative;
+  }
 
   .fl-gallery__media img,
   .fl-gallery__media video,
@@ -555,6 +608,7 @@
   /* Theme settings > Variant pills drive border / radius / shadow. */
   .fl-product__value {
     display: inline-flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     min-width: 44px;
@@ -609,6 +663,7 @@
   /* --- Quantity stepper --- */
   .fl-qty {
     display: inline-flex;
+    gap: 8px;
     align-items: stretch;
     overflow: hidden;
     border: 1px solid var(--color-control-border);
@@ -794,6 +849,31 @@
       top: var(--sticky-offset);
     }
   }
+
+  /* Colour or pattern of a value (Shopify swatch), next to its name, which
+     stays the accessible name. Kept as is in forced colours. */
+  .fl-product__swatch {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    forced-color-adjust: none;
+  }
+
+  .fl-product__swatch-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fl-qty-incart {
+    margin: 6px 0 0;
+    font-size: 0.8125em;
+    color: var(--color-muted);
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -802,6 +882,11 @@
       'fl-product',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.form = this.querySelector('[data-product-form]');
           this.variantInput = this.querySelector('[data-variant-input]');
           // Scripting is on, so this field is now the source of truth.
@@ -817,11 +902,11 @@
           // button, the quantity rule and the pickup line of that variant.
           this.picker = this.querySelector('[data-variant-picker]');
           if (this.picker) {
-            this.picker.addEventListener('change', (event) => this.onOptionChange(event));
+            this.picker.addEventListener('change', (event) => this.onOptionChange(event), { signal: this.flSignal });
           }
           this.addEventListener('click', (event) => {
             if (event.target.closest('[data-pickup-retry]')) this.renderVariant(this.lastFocusId);
-          });
+          }, { signal: this.flSignal });
 
           this.initGallery();
           this.initQuantity();
@@ -829,6 +914,8 @@
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this._onCartChange) document.removeEventListener('fl:cart:change', this._onCartChange);
           window.clearTimeout(this._revertTimer);
         }
@@ -943,6 +1030,19 @@
             : null;
           if (legendValue) legendValue.textContent = target.value;
           this.lastFocusId = target.id;
+          // shopify:product:select, from the product element, before the
+          // section is asked for the variant; resolved with its answer.
+          if (this._selectEvent) this._selectEvent.reject(new Error('superseded'));
+          this._selectEvent = window.flEvents
+            ? window.flEvents.productSelect(
+                this,
+                { id: this.dataset.productId, title: this.dataset.productTitle, handle: this.dataset.productHandle },
+                Array.from(this.querySelectorAll('[data-option-fieldset]')).map((fieldset) => {
+                  const checked = fieldset.querySelector('input:checked');
+                  return { name: fieldset.dataset.optionName || '', value: checked ? checked.value : '' };
+                })
+              )
+            : null;
           this.renderVariant(target.id);
         }
 
@@ -960,6 +1060,10 @@
             this.applyVariant(doc, focusId);
           } catch (error) {
             if (error && error.name === 'AbortError') return;
+            if (this._selectEvent) {
+              this._selectEvent.reject(error);
+              this._selectEvent = null;
+            }
             this.showPickupError();
           }
         }
@@ -971,6 +1075,17 @@
         }
 
         applyVariant(doc, focusId) {
+          if (this._selectEvent) {
+            let variant = null;
+            try {
+              const node = doc.querySelector('[data-variant-json]');
+              variant = node ? JSON.parse(node.textContent) : null;
+            } catch (error) {
+              variant = null;
+            }
+            this._selectEvent.resolveWith(variant);
+            this._selectEvent = null;
+          }
           this.swapInner(doc, '[data-price]');
           this.swapInner(doc, '[data-pickup]');
           this.swapInner(doc, '[data-variant-picker]');
@@ -1004,9 +1119,14 @@
             const min = parseInt(qty.getAttribute('min'), 10) || 1;
             if ((parseInt(qty.value, 10) || 0) < min) qty.value = min;
           }
-          const rules = qty ? document.getElementById(qty.getAttribute('aria-describedby')) : null;
-          const freshRules = rules ? doc.getElementById(rules.id) : null;
-          if (rules && freshRules) rules.replaceWith(freshRules);
+          // The field points to several paragraphs (rules, in cart, error):
+          // the rules and the in-cart line follow the new variant.
+          const described = qty ? (qty.getAttribute('aria-describedby') || '').split(' ').filter(Boolean) : [];
+          described.forEach((id) => {
+            const current = document.getElementById(id);
+            const fresh = doc.getElementById(id);
+            if (current && fresh && !current.hasAttribute('data-qty-error')) current.replaceWith(fresh);
+          });
 
           const media = this.variantInput ? this.variantInput.dataset.featuredMedia : '';
           if (media) this.showMedia(media);
@@ -1168,7 +1288,7 @@
           "type": "richtext",
           "id": "content",
           "label": "t:labels.content",
-          "default": "<p>Share care instructions, shipping details or sizing notes.</p>"
+          "default": "<p>Share care instructions, shipping details, or sizing notes.</p>"
         }
       ]
     },

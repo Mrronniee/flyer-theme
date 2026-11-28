@@ -17,6 +17,10 @@
   endif
 -%}
 
+{%- comment -%}
+  shopify:cart:view, once per load of the cart page (context page).
+{%- endcomment -%}
+<fl-view-event view-event-payload='{{ cart | standard_event_data: 'view', context: 'page' | escape }}'></fl-view-event>
 <fl-cart-page
   class="fl-cart-page"
   data-section-id="{{ section.id }}"
@@ -255,7 +259,7 @@
                     {% endif %}
                     name="updates[]"
                     value="{{ item.quantity }}"
-                    aria-describedby="FlCartQtyRules-{{ section.id }}-{{ forloop.index }}"
+                    aria-describedby="FlCartQtyRules-{{ section.id }}-{{ forloop.index }} FlCartQtyError-{{ section.id }}-{{ forloop.index }}"
                     data-qty-input
                     {% unless item.instructions.can_update_quantity %}
                       disabled
@@ -290,6 +294,7 @@
                   assign page_rules_id = 'FlCartQtyRules-' | append: section.id | append: '-' | append: forloop.index
                 -%}
                 {% render 'quantity-rules', variant: item.variant, id: page_rules_id %}
+                <p class="fl-field__error" id="FlCartQtyError-{{ section.id }}-{{ forloop.index }}" data-qty-error-for="{{ item.key }}" hidden></p>
               </div>
             </li>
           {%- endfor -%}
@@ -414,6 +419,21 @@
   <p class="visually-hidden" role="alert" data-cart-page-alert></p>
 </fl-cart-page>
 
+{%- comment -%}
+  Custom Liquid blocks under the cart (app snippets, a message about
+  delivery): what the merchant writes is rendered as is.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="fl-cart-page__custom">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'custom_liquid' -%}
+          <div class="fl-cart-page__custom-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
 {% stylesheet %}
   .fl-cart-page {
     display: block;
@@ -458,7 +478,18 @@
   }
 
   .fl-cart-page__item.fl-cart-page__item--nested {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    padding-block-start: 0;
     padding-inline-start: 24px;
+  }
+
+  /* No rule between a line and the lines attached to it; a smaller picture. */
+  .fl-cart-page__item:has(+ .fl-cart-page__item--nested) {
+    border-bottom: 0;
+  }
+
+  .fl-cart-page__item--nested .fl-cart-page__thumb {
+    width: 64px;
   }
 
   .fl-cart-page__components {
@@ -557,7 +588,7 @@
   .fl-cart-page__item-properties {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -580,6 +611,8 @@
 
   .fl-cart-page__qty {
     display: inline-flex;
+
+    gap: 8px;
     align-items: center;
     border: 1px solid var(--color-control-border);
     border-radius: var(--radius-btn);
@@ -621,7 +654,7 @@
   }
 
   .js .fl-cart-page:not(.is-static) .fl-cart-page__qty-input {
-    width: 40px;
+    width: 44px;
     padding: 0;
   }
 
@@ -793,6 +826,13 @@
       min-width: 90px;
     }
   }
+
+  .fl-cart-page__custom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-block-start: 32px;
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -803,6 +843,11 @@
   // the form natively.
   class FlCartPage extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.pending = {};
       this.timer = null;
       this.busy = false;
@@ -818,24 +863,26 @@
       this.onClick = this.handleClick.bind(this);
       this.onChange = this.handleChange.bind(this);
       this.onSubmit = this.handleSubmit.bind(this);
-      this.addEventListener('click', this.onClick);
-      this.addEventListener('change', this.onChange);
+      this.addEventListener('click', this.onClick, { signal: this.flSignal });
+      this.addEventListener('change', this.onChange, { signal: this.flSignal });
       // submit bubbles: one listener on the element survives every re-render.
-      this.addEventListener('submit', this.onSubmit);
+      this.addEventListener('submit', this.onSubmit, { signal: this.flSignal });
       // Back/forward from the browser's cache: re-read the cart.
       this.onPageShow = (event) => {
         if (event.persisted) this.resync();
       };
-      window.addEventListener('pageshow', this.onPageShow);
+      window.addEventListener('pageshow', this.onPageShow, { signal: this.flSignal });
       // A change refused while offline: show the real cart as soon as the
       // network is back.
       this.onOnline = () => this.resync();
-      window.addEventListener('online', this.onOnline);
+      window.addEventListener('online', this.onOnline, { signal: this.flSignal });
       const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       if (nav && nav.type === 'back_forward') this.resync();
     }
 
     disconnectedCallback() {
+
+      if (this.flListeners) this.flListeners.abort();
       window.clearTimeout(this.timer);
       this.removeEventListener('click', this.onClick);
       this.removeEventListener('change', this.onChange);
@@ -906,15 +953,18 @@
     handleChange(event) {
       // The order note is saved when the field is left, as in the cart drawer.
       if (event.target.matches('[name="note"]')) {
+        const noteEvent = window.flEvents ? window.flEvents.noteUpdate(this, 'cart', event.target.value) : null;
         fetch(this.dataset.updateUrl + '.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ note: event.target.value })
         })
-          .then((response) => {
+          .then(async (response) => {
             if (!response.ok) throw new Error('HTTP ' + response.status);
+            if (noteEvent) noteEvent.resolveWith(await response.json().catch(() => null));
           })
-          .catch(() => {
+          .catch((error) => {
+            if (noteEvent) noteEvent.reject(error);
             // Said aloud and on screen, so the note is not lost unnoticed.
             this.showError(this.dataset.noteErrorText);
           });
@@ -990,6 +1040,9 @@
         // /cart/update.js, it refuses a quantity over the stock, with
         // Shopify's reason.
         for (const [key, quantity] of Object.entries(updates)) {
+          const linesEvent = window.flEvents
+            ? window.flEvents.linesUpdate(this, Number(quantity) > 0 ? 'update' : 'remove', 'cart', [{ id: key, quantity: Number(quantity) }])
+            : null;
           const response = await fetch(this.dataset.changeUrl + '.js', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -999,7 +1052,9 @@
           if (response.ok && data) {
             cart = data;
             html = data.sections ? data.sections[this.dataset.sectionId] : null;
+            if (linesEvent) linesEvent.resolveWith(data);
           } else {
+            if (linesEvent) linesEvent.reject(new Error('HTTP ' + response.status));
             if (!error) {
               // A 422 refusal (stock) has a customer sentence, which Shopify
               // repeats in both `message` and `description`. A developer
@@ -1047,6 +1102,7 @@
         document.dispatchEvent(new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: cart.item_count } }));
       }
       this.showError(error, errorKey);
+      if (error && window.flEvents) window.flEvents.cartError(this, error);
       this.classList.remove('is-busy');
       this.busy = false;
       if (this.again || Object.keys(this.pending).length) {
@@ -1098,6 +1154,14 @@
         status.textContent = message;
         const line = key ? this.querySelector('[data-line-key="' + CSS.escape(key) + '"]') : null;
         if (line) line.appendChild(status);
+        // The line's own field is marked invalid and points to the message.
+        const fieldError = key ? this.querySelector('[data-qty-error-for="' + CSS.escape(key) + '"]') : null;
+        const input = line ? line.querySelector('[data-qty-input]') : null;
+        if (fieldError) {
+          fieldError.textContent = message;
+          fieldError.hidden = false;
+        }
+        if (input) input.setAttribute('aria-invalid', 'true');
       }, 60);
     }
   }
@@ -1110,6 +1174,20 @@
 {% schema %}
 {
   "name": "t:names.cart",
-  "settings": []
+  "settings": [],
+  "blocks": [
+    {
+      "type": "custom_liquid",
+      "name": "t:names.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:labels.custom_liquid",
+          "info": "t:info.add_app_snippets_or_other_liquid_code"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

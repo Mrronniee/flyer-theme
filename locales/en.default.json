@@ -68,7 +68,7 @@
     "newsletter": {
       "label": "Email address",
       "placeholder": "Email address",
-      "submit": "Subscribe",
+      "submit_button": "Subscribe",
       "success": "Thanks for signing up. Check your inbox to confirm.",
       "error": "Enter an email address like name@example.com",
       "consent": "By signing up, you agree to receive marketing emails. You can unsubscribe at any time."
@@ -95,9 +95,6 @@
       "tumblr_new_tab": "Tumblr (opens in a new tab)",
       "vimeo_new_tab": "Vimeo (opens in a new tab)"
     },
-    "breadcrumbs": {
-      "home": "Home"
-    },
     "forms": {
       "required_note": "* Required fields",
       "privacy_policy": "Privacy policy",
@@ -105,7 +102,23 @@
       "password_format": "Use at least 5 characters",
       "contact_notice": "{{ shop }} uses these details only to reply to your message",
       "account_notice": "{{ shop }} uses these details to create and manage your account",
-      "comment_notice": "{{ shop }} uses these details to publish and moderate your comment. Your email address is never shown."
+      "comment_notice": "{{ shop }} uses these details to publish and moderate your comment. Your email address is never shown.",
+      "error_title": "Error: {{ title }}",
+      "show_password": "Show password",
+      "validation": {
+        "required": "Fill in this field",
+        "choice": "Select an option",
+        "checkbox": "Check this box to continue",
+        "email": "Enter an email address like name@example.com",
+        "url": "Enter a web address that starts with https://",
+        "format": "Match the requested format",
+        "too_short": "Enter at least {{ min }} characters",
+        "too_long": "Enter at most {{ max }} characters",
+        "min": "Enter a value of {{ min }} or more",
+        "max": "Enter a value of {{ max }} or less",
+        "step": "Enter a value in steps of {{ step }}",
+        "number": "Enter a number"
+      }
     },
     "editor": {
       "empty_section": "This section is empty. Add content to it in the theme editor.",
@@ -192,6 +205,12 @@
         "other": "3D model {{ index }} of {{ count }}"
       },
       "view_details": "View full details",
+      "view_in_space": "View in AR",
+      "quantity_in_cart": "In your cart: {{ quantity }}",
+      "zoom_label": "Image zoom",
+      "zoom_toggle": "Zoom",
+      "zoom_hint": "Double-tap or pinch to zoom",
+      "zoom_open": "Zoom in on image {{ index }} of {{ total }}",
       "added_to_cart": "Added to cart",
       "adding": "Adding",
       "pickup": {
@@ -211,7 +230,7 @@
       "purchase_options": "Purchase options",
       "one_time_purchase": "One-time purchase",
       "unit_price_label_html": "Unit price: {{ price }} per {{ unit }}",
-      "unit_price_value_html": "{{ price }}/{{ unit }}",
+      "unit_price_value_html": "{{ price }}<span aria-hidden=\"true\">/</span><span class=\"visually-hidden\"> per </span>{{ unit }}",
       "nested_label": "{{ title }} for {{ parent_title }}",
       "plan_price_html": "{{ plan }}: {{ price }} per delivery, until you cancel",
       "plan_until_cancel_html": "{{ plan }}, until you cancel",
@@ -219,7 +238,7 @@
       "subscription_policy": "Subscription policy"
     },
     "related": {
-      "heading": "You may also like",
+      "heading": "You might also like",
       "error": "Suggestions couldn’t load. Refresh the page to try again."
     },
     "quick_order": {
@@ -242,7 +261,9 @@
       "view_all": "View all",
       "placeholder_title": "Example collection",
       "no_collections": "No collections found",
-      "view_all_products": "View all products"
+      "view_all_products": "View all products",
+      "load_more": "Load more",
+      "products_shown": "Products shown: {{ shown }} of {{ total }}"
     },
     "sorting": {
       "title": "Sort by",
@@ -250,6 +271,7 @@
     },
     "filters": {
       "title": "Filters",
+      "filter_button": "Filter",
       "remove_filter": "Remove filter: {{ name }}",
       "clear_all": "Clear all",
       "apply": "Apply",
@@ -260,6 +282,10 @@
       "selected": {
         "one": "{{ count }} selected",
         "other": "{{ count }} selected"
+      },
+      "show_results": {
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
       }
     }
   },
@@ -294,7 +320,7 @@
   "search": {
     "title": "Search",
     "placeholder": "Search products",
-    "submit": "Search",
+    "submit_button": "Search",
     "clear": "Clear search",
     "no_results_html": "No results found for “{{ terms }}”",
     "no_results_filters_html": "No results for “{{ terms }}” with these filters",
@@ -311,7 +337,8 @@
     "collections": "Collections",
     "retry_later": "Too many searches at once. Suggestions will be back in a few seconds.",
     "empty_products": "Products to explore",
-    "help_link": "Ask us for help"
+    "help_link": "Ask us for help",
+    "related_collections": "Related collections"
   },
   "blog": {
     "read_more": "Read more",
@@ -327,9 +354,9 @@
       "name": "Name",
       "email": "Email address",
       "body": "Comment",
-      "submit": "Post comment",
-      "moderated": "Please note, comments need to be approved before they are published",
-      "success": "Your comment was posted successfully. Thank you!",
+      "submit_button": "Post comment",
+      "moderated": "Comments need to be approved before they’re published",
+      "success": "Your comment was posted. Thank you.",
       "success_moderated": "Your comment was posted successfully. It will appear once approved."
     }
   },
@@ -340,9 +367,9 @@
       "email": "Email address",
       "phone": "Phone (optional)",
       "message": "Message",
-      "submit": "Send message",
+      "submit_button": "Send message",
       "success": "Thanks for reaching out. We’ll get back to you soon.",
-      "error": "Please correct the errors below"
+      "error": "Correct the errors below"
     }
   },
   "password": {
@@ -351,7 +378,7 @@
     "password": "Password",
     "enter": "Enter",
     "enter_store": "Enter store using password",
-    "admin_html": "Are you the store owner? <a href=\"/admin\">Sign in to your admin</a>.",
+    "admin_html": "Are you the store owner? <a href=\"{{ link }}\">Sign in to your admin</a>.",
     "error_hint": "Type the password exactly as you received it, for example with the same capital letters"
   },
   "gift_card": {
@@ -363,6 +390,9 @@
     "use_at_checkout": "Use this gift card at checkout"
   },
   "customer": {
+    "b2b": {
+      "buying_for": "Buying for: {{ location }}"
+    },
     "account": {
       "title": "Account",
       "orders": "Orders",
@@ -381,7 +411,7 @@
       "title": "Sign in",
       "email": "Email address",
       "password": "Password",
-      "submit": "Sign in",
+      "submit_button": "Sign in",
       "forgot_password": "Forgot your password?",
       "new_customer": "New customer?",
       "create_account": "Create account",
@@ -390,8 +420,8 @@
     },
     "recover_password": {
       "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "submit": "Send reset link",
+      "subtext": "We’ll send you an email to reset your password",
+      "submit_button": "Send reset link",
       "cancel": "Cancel",
       "success": "We’ve sent you an email with a link to update your password"
     },
@@ -401,7 +431,7 @@
       "last_name": "Last name (optional)",
       "email": "Email address",
       "password": "Password",
-      "submit": "Create account",
+      "submit_button": "Create account",
       "already_have_account": "Already have an account?",
       "log_in": "Sign in"
     },
@@ -410,14 +440,14 @@
       "subtext": "Enter a new password",
       "password": "Password",
       "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "submit_button": "Reset password"
     },
     "activate_account": {
       "title": "Activate account",
       "subtext": "Create your password to activate your account",
       "password": "Password",
       "password_confirm": "Confirm password",
-      "submit": "Activate account",
+      "submit_button": "Activate account",
       "cancel": "Decline invitation"
     },
     "addresses": {
@@ -509,7 +539,8 @@
         "one": "{{ count }} minute",
         "other": "{{ count }} minutes"
       },
-      "time_left": "{{ days }}, {{ hours }} and {{ minutes }} left"
+      "time_left": "{{ days }}, {{ hours }} and {{ minutes }} left",
+      "needs_end_date": "Set an end date in the section settings: without one, the countdown stays hidden from customers"
     },
     "size_guide": {
       "size": "Size",

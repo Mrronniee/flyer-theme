@@ -11,6 +11,7 @@
     'eager'. Pass 'eager' for the cards of the FIRST row of a grid: one of them
     holds the LCP image and lazy-loading it delays the largest paint. Never pass
     it to a whole grid.
+  @param {string} [view_context] - 'collection', 'search' or 'recommendation': the card sends shopify:product:view with that context once half of it is on screen
   @param {boolean} [priority] - adds fetchpriority="high", and only where a card
     really is the page's largest image: a collection or a search page. On a page
     that opens with a hero, four cards at high priority were measured stealing
@@ -105,8 +106,24 @@
   endcase
 -%}
 
+{%- liquid
+  # The filter only takes literal contexts (Theme Check ValidStandardEventData).
+  case view_context
+    when 'collection'
+      assign view_payload = product | standard_event_data: 'view', context: 'collection'
+    when 'search'
+      assign view_payload = product | standard_event_data: 'view', context: 'search'
+    when 'recommendation'
+      assign view_payload = product | standard_event_data: 'view', context: 'recommendation'
+    else
+      assign view_payload = blank
+  endcase
+-%}
 <article class="{{ card_classes }}">
   <div class="fl-card__media">
+    {%- if view_payload != blank -%}
+      <fl-view-event class="fl-card__view" view-event-trigger="intersect" view-event-payload='{{ view_payload | escape }}'></fl-view-event>
+    {%- endif -%}
     {%- if product.featured_media -%}
       {%- if img_priority -%}
         {{
@@ -173,6 +190,37 @@
       <a class="fl-card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
     </{{ card_heading }}>
     {% render 'price', product: product %}
+    {%- comment -%}
+      Swatches: the values of the first option that has Shopify swatches
+      (colour or pattern), one card per product. Not links: the card keeps a
+      single stop for the keyboard; the names are read with the list.
+    {%- endcomment -%}
+    {%- liquid
+      assign swatch_option = nil
+      for option in product.options_with_values
+        if option.values.first.swatch
+          assign swatch_option = option
+          break
+        endif
+      endfor
+    -%}
+    {%- if swatch_option -%}
+      <ul class="fl-card__swatches" role="list" aria-label="{{ swatch_option.name | escape }}">
+        {%- for value in swatch_option.values -%}
+          <li class="fl-card__swatch{% unless value.available %} is-unavailable{% endunless %}">
+            {%- if value.swatch.image -%}
+              {{ value.swatch.image | image_url: width: 48 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '24, 48', sizes: '18px', class: 'fl-card__swatch-img' }}
+            {%- elsif value.swatch.color -%}
+              <span class="fl-card__swatch-color" style="background-color: {{ value.swatch.color }}"></span>
+            {%- endif -%}
+            <span class="visually-hidden">
+              {{- value | escape -}}
+              {%- unless value.available %}, {{ 'products.product.sold_out' | t }}{% endunless -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
     {%- if quick and product.available -%}
       <div class="fl-card__quick">
         {% render 'quick-add', product: product %}

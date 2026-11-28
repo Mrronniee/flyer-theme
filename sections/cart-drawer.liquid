@@ -55,6 +55,11 @@
     data-cart-panel
   >
     <div class="fl-cart__inner" data-cart-inner>
+      {%- comment -%}
+        shopify:cart:view at each opening of the drawer (context dialog); the
+        payload is rendered again with the drawer, so it follows the cart.
+      {%- endcomment -%}
+      <fl-view-event view-event-trigger="manual" view-event-payload='{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}' data-cart-view></fl-view-event>
       <div class="fl-cart__head">
         <h2 class="fl-cart__title">
           <span id="FlCartDrawerHeading">{{ 'cart.drawer_title' | t }}</span>
@@ -313,7 +318,7 @@
                           max="{{ item.variant.quantity_rule.max }}"
                         {% endif %}
                         value="{{ item.quantity }}"
-                        aria-describedby="FlCartDrawerQtyRules-{{ forloop.index }}"
+                        aria-describedby="FlCartDrawerQtyRules-{{ forloop.index }} FlCartDrawerQtyError-{{ forloop.index }}"
                         data-cart-qty
                         data-key="{{ item.key }}"
                         {% unless item.instructions.can_update_quantity %}
@@ -355,6 +360,7 @@
                   </div>
                   {%- assign drawer_rules_id = 'FlCartDrawerQtyRules-' | append: forloop.index -%}
                   {% render 'quantity-rules', variant: item.variant, id: drawer_rules_id %}
+                  <p class="fl-field__error" id="FlCartDrawerQtyError-{{ forloop.index }}" data-qty-error-for="{{ item.key }}" hidden></p>
                 </div>
               </li>
             {%- endfor -%}
@@ -685,7 +691,7 @@
   .fl-cart__discounts {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -723,6 +729,8 @@
 
   .fl-cart__qty {
     display: inline-flex;
+
+    gap: 8px;
     align-items: center;
     border: 1px solid var(--color-control-border);
     border-radius: var(--radius-btn);
@@ -749,7 +757,7 @@
   }
 
   .fl-cart__qty-input {
-    width: 40px;
+    width: 44px;
     height: 44px;
     padding: 0;
     text-align: center;
@@ -868,7 +876,14 @@
 
   /* A line attached to another (add-on, bundle part) sits under its parent. */
   .fl-cart__item.fl-cart__item--nested {
+    margin-block-start: -12px;
     padding-inline-start: 24px;
+  }
+
+  /* The attached line reads as part of its parent: a smaller picture, closer. */
+  .fl-cart__item--nested .fl-cart__thumb {
+    flex-basis: 52px;
+    width: 52px;
   }
 
   .fl-cart__components {
@@ -920,6 +935,11 @@
 {% javascript %}
   class FlCartDrawer extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.sectionId = 'cart-drawer';
       this.panel = this.querySelector('[data-cart-panel]');
       this.statusEl = this.querySelector('[data-cart-status]');
@@ -932,26 +952,26 @@
       this.onFieldChange = this.handleFieldChange.bind(this);
       this.onFocusIn = this.handleFocusIn.bind(this);
 
-      document.addEventListener('click', this.onDocClick);
-      document.addEventListener('submit', this.onDocSubmit);
+      document.addEventListener('click', this.onDocClick, { signal: this.flSignal });
+      document.addEventListener('submit', this.onDocSubmit, { signal: this.flSignal });
       // Last line of defence for the focus trap: whatever moves focus out of an
       // open drawer — a Tab the page swallowed, a script, the cookie-consent
       // banner Shopify injects at the top of <body> — it comes straight back.
-      document.addEventListener('focusin', this.onFocusIn, true);
+      document.addEventListener('focusin', this.onFocusIn, { capture: true, signal: this.flSignal });
       // Escape / Tab are bound on the document, not on the element: after a
       // re-render the browser can park focus on <body>, and a listener scoped
       // to the drawer would then never see the key.
       // Capture phase: a third-party widget (consent banner, app embed) that
       // stops propagation on keydown must not be able to disarm the trap.
-      document.addEventListener('keydown', this.onKeydown, true);
-      this.addEventListener('change', this.onFieldChange);
+      document.addEventListener('keydown', this.onKeydown, { capture: true, signal: this.flSignal });
+      this.addEventListener('change', this.onFieldChange, { signal: this.flSignal });
       // Back/forward: the page can come from the browser's cache, with the
       // cart as it was when it was left. Re-read it so the count and the
       // drawer show the real cart.
       this.onPageShow = (event) => {
         if (event.persisted) this.refresh().catch(() => {});
       };
-      window.addEventListener('pageshow', this.onPageShow);
+      window.addEventListener('pageshow', this.onPageShow, { signal: this.flSignal });
       const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       if (nav && nav.type === 'back_forward') this.refresh().catch(() => {});
 
@@ -962,12 +982,14 @@
         this.onSectionDeselect = (event) => {
           if (event.target.contains(this)) this.close();
         };
-        document.addEventListener('shopify:section:select', this.onSectionSelect);
-        document.addEventListener('shopify:section:deselect', this.onSectionDeselect);
+        document.addEventListener('shopify:section:select', this.onSectionSelect, { signal: this.flSignal });
+        document.addEventListener('shopify:section:deselect', this.onSectionDeselect, { signal: this.flSignal });
       }
     }
 
     disconnectedCallback() {
+
+      if (this.flListeners) this.flListeners.abort();
       document.removeEventListener('click', this.onDocClick);
       document.removeEventListener('submit', this.onDocSubmit);
       document.removeEventListener('keydown', this.onKeydown, true);
@@ -1200,6 +1222,10 @@
         if (!this.openerEl) this.openerEl = document.activeElement;
         this.classList.add('is-open');
         document.documentElement.setAttribute('data-fl-cart-lock', '');
+        // Back closes the drawer and leaves the visitor on the page.
+        if (window.flHistory) window.flHistory.open('cart-drawer', () => this.close());
+        const view = this.querySelector('[data-cart-view]');
+        if (view && typeof view.dispatchViewEvent === 'function') view.dispatchViewEvent();
       }
       this.focusPanel();
     }
@@ -1225,6 +1251,7 @@
       }
       this.classList.remove('is-open');
       document.documentElement.removeAttribute('data-fl-cart-lock');
+      if (window.flHistory) window.flHistory.close('cart-drawer');
       if (this.openerEl && document.contains(this.openerEl) && typeof this.openerEl.focus === 'function') {
         this.openerEl.focus();
       } else {
@@ -1313,6 +1340,18 @@
       body.append('sections', this.sectionId);
       body.append('sections_url', window.location.pathname);
       let added = false;
+      // shopify:cart:lines-update (add), from the product element that holds
+      // the form; context dialog from the quick view, product elsewhere.
+      const variantId = body.get('id');
+      const linesEvent =
+        window.flEvents && variantId
+          ? window.flEvents.linesUpdate(
+              form.closest('fl-quick-view, fl-product, fl-featured-product, article, form') || form,
+              'add',
+              form.closest('fl-quick-view') ? 'dialog' : 'product',
+              [{ merchandiseId: variantId, quantity: Number(body.get('quantity')) || 1 }]
+            )
+          : null;
       try {
         const response = await fetch(this.dataset.addUrl, {
           method: 'POST',
@@ -1321,8 +1360,11 @@
         });
         if (!response.ok) {
           let message = this.dataset.errorText;
+          let fieldErrors = null;
           try {
             const data = await response.json();
+            // Field-by-field refusal (gift card recipient: email, name…).
+            if (data && data.errors && typeof data.errors === 'object') fieldErrors = data.errors;
             // A 422 refusal (stock, purchase limit) carries a sentence for
             // the customer, in the storefront language, and Shopify repeats it
             // in both `message` and `description`. A developer message comes in
@@ -1336,6 +1378,14 @@
           } catch (error) {
             // keep the generic fallback message
           }
+          // The form's own fields show a field-by-field refusal, next to the
+          // field and with the focus on it: the drawer stays closed.
+          if (fieldErrors && form.querySelector('fl-gift-recipient')) {
+            form.dispatchEvent(new CustomEvent('fl:cart:add-error', { bubbles: true, detail: { errors: fieldErrors } }));
+            if (linesEvent) linesEvent.reject(new Error(message));
+            if (window.flEvents) window.flEvents.cartError(this, message);
+            return;
+          }
           // Over the stock, Shopify adds what it has before refusing the rest:
           // re-read the cart so the drawer and the count show what is really
           // in it. The reason is shown after, as refresh() replaces the region.
@@ -1345,10 +1395,14 @@
             // the message below still explains the refusal
           }
           this.showError(message);
+          this.markQuantityError(form, message);
+          if (linesEvent) linesEvent.reject(new Error(message));
+          if (window.flEvents) window.flEvents.cartError(this, message);
           this.open(button);
           return;
         }
         this.clearError();
+        if (linesEvent) linesEvent.resolveWith(null);
         await this.refresh({ answer: await response.json().catch(() => null) });
         added = true;
         this.open(button);
@@ -1370,6 +1424,9 @@
       if (this.isBusy || !key) return;
       this.isBusy = true;
       this.classList.add('is-busy');
+      const linesEvent = window.flEvents
+        ? window.flEvents.linesUpdate(this, Number(quantity) > 0 ? 'update' : 'remove', 'dialog', [{ id: key, quantity: Number(quantity) }])
+        : null;
       try {
         // .js: the plain endpoint answers a refusal as { errors }, without the
         // description that says why (stock); the .js one has it.
@@ -1387,6 +1444,7 @@
         if (response.ok) {
           this.clearError();
           rendered = await response.json().catch(() => null);
+          if (linesEvent) linesEvent.resolveWith(rendered);
         } else {
           message = this.dataset.errorText;
           try {
@@ -1408,7 +1466,12 @@
         await this.refresh({ failed: Boolean(message), answer: rendered });
         // After refresh(): renderContents() replaces the status region, and a
         // message written before it was lost.
-        if (message) this.showError(message);
+        if (message) {
+          this.showError(message);
+          this.markLineError(key, message);
+          if (linesEvent) linesEvent.reject(new Error(message));
+          if (window.flEvents) window.flEvents.cartError(this, message);
+        }
       } catch (error) {
         this.showError(this.dataset.errorText);
       } finally {
@@ -1417,15 +1480,55 @@
       }
     }
 
+    // A refused quantity: the message goes under the line's field, which is
+    // marked invalid and keeps the focus (its value is back to the cart's).
+    markLineError(key, message) {
+      const error = this.querySelector('[data-qty-error-for="' + CSS.escape(key) + '"]');
+      const input = this.querySelector('[data-cart-qty][data-key="' + CSS.escape(key) + '"]');
+      if (error) {
+        error.textContent = message;
+        error.hidden = false;
+      }
+      if (input) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      }
+    }
+
+    // A refused add: the message also goes under the form's quantity field.
+    markQuantityError(form, message) {
+      if (!form) return;
+      let input = form.querySelector('[name="quantity"]');
+      if (!input && form.id) input = document.querySelector('[name="quantity"][form="' + CSS.escape(form.id) + '"]');
+      const error = input && input.id ? document.getElementById(input.id + '-error') : null;
+      if (!error) return;
+      error.textContent = message;
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    }
+
+    clearFieldErrors() {
+      document.querySelectorAll('[data-qty-error]:not([hidden]), [data-qty-error-for]:not([hidden])').forEach((error) => {
+        error.hidden = true;
+        error.textContent = '';
+      });
+      document.querySelectorAll('[name="quantity"][aria-invalid="true"], [data-cart-qty][aria-invalid="true"]').forEach((input) => {
+        input.removeAttribute('aria-invalid');
+      });
+    }
+
     async saveNote(note) {
+      const noteEvent = window.flEvents ? window.flEvents.noteUpdate(this, 'dialog', note) : null;
       try {
-        const response = await fetch(this.dataset.updateUrl, {
+        const response = await fetch(this.dataset.updateUrl + '.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ note: note })
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
+        if (noteEvent) noteEvent.resolveWith(await response.json().catch(() => null));
       } catch (error) {
+        if (noteEvent) noteEvent.reject(error);
         // Said aloud and on screen: the shopper would otherwise believe the
         // note was kept and leave for checkout without it.
         this.showError(this.dataset.noteErrorText);
@@ -1569,6 +1672,7 @@
     }
 
     clearError() {
+      this.clearFieldErrors();
       const errors = this.errorRegion();
       if (errors) errors.textContent = '';
       const region = this.liveRegion();

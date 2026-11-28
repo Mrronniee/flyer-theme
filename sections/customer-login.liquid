@@ -42,7 +42,8 @@
       -%}
       {%- if form.errors -%}
         {%- assign recover_posted = true -%}
-        <div id="FlRecoverErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
+        <div id="FlRecoverErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
+          <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               <li>
@@ -98,7 +99,7 @@
       </div>
 
       <div class="fl-account__actions">
-        <button type="submit" class="fl-btn">{{ 'customer.recover_password.submit' | t }}</button>
+        <button type="submit" class="fl-btn">{{ 'customer.recover_password.submit_button' | t }}</button>
         <a class="fl-account__link" href="#login" data-recover-hide>
           {{- 'customer.recover_password.cancel' | t -}}
         </a>
@@ -124,7 +125,8 @@
 
       {%- form 'customer_login', class: 'fl-account__form' -%}
         {%- if form.errors -%}
-          <div id="FlLoginErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
+          <div id="FlLoginErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
+            <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
             <ul class="fl-form-status__list">
               {%- for field in form.errors -%}
                 {%- liquid
@@ -203,6 +205,7 @@
               aria-describedby="FlLoginPassword-error"
             {% endif %}
           >
+          {% render 'password-toggle', field_id: 'FlLoginPassword' %}
           {%- if form.errors contains 'password' -%}
             <p class="fl-field__error" id="FlLoginPassword-error">
               {{- form.errors.translated_fields.password }} {{ form.errors.messages.password -}}
@@ -211,7 +214,7 @@
         </div>
 
         <div class="fl-account__actions">
-          <button type="submit" class="fl-btn">{{ 'customer.login.submit' | t }}</button>
+          <button type="submit" class="fl-btn">{{ 'customer.login.submit_button' | t }}</button>
           <a class="fl-account__link" href="#recover" data-recover-show>
             {{- 'customer.login.forgot_password' | t -}}
           </a>
@@ -262,10 +265,17 @@
       'fl-login',
       class FlLogin extends HTMLElement {
         connectedCallback() {
-          this.addEventListener('click', this._onClick);
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
+          this.addEventListener('click', this._onClick, { signal: this.flSignal });
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           this.removeEventListener('click', this._onClick);
         }
 

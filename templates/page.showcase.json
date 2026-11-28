@@ -79,15 +79,24 @@
       "blocks": {
         "column_1": {
           "type": "column",
-          "settings": {}
+          "settings": {
+            "heading": "Heavy cotton",
+            "text": "<p>Cut from heavy cotton and finished by hand, so each piece keeps its shape wash after wash.</p>"
+          }
         },
         "column_2": {
           "type": "column",
-          "settings": {}
+          "settings": {
+            "heading": "Small runs",
+            "text": "<p>Each style is made in short batches rather than mass-produced.</p>"
+          }
         },
         "column_3": {
           "type": "column",
-          "settings": {}
+          "settings": {
+            "heading": "Easy returns",
+            "text": "<p>Not the right size? The returns page explains each step, from the label to the refund.</p>"
+          }
         }
       },
       "block_order": [
@@ -102,15 +111,27 @@
       "blocks": {
         "row_1": {
           "type": "row",
-          "settings": {}
+          "settings": {
+            "caption": "The workshop",
+            "heading": "Sewn by a family workshop",
+            "text": "<p>Our pieces are sewn in small runs by a family workshop, from fabrics chosen for how they wear over the years.</p>"
+          }
         },
         "row_2": {
           "type": "row",
-          "settings": {}
+          "settings": {
+            "caption": "The fabrics",
+            "heading": "Fabrics chosen to last",
+            "text": "<p>Dense cottons and sturdy denim that soften with wear.</p>"
+          }
         },
         "row_3": {
           "type": "row",
-          "settings": {}
+          "settings": {
+            "caption": "The fit",
+            "heading": "Cut for everyday wear",
+            "text": "<p>Relaxed shapes with room to move, made to layer through the seasons.</p>"
+          }
         }
       },
       "block_order": [
@@ -298,19 +319,31 @@
       "blocks": {
         "collapsible_row_1": {
           "type": "collapsible_row",
-          "settings": {}
+          "settings": {
+            "heading": "Shipping and returns",
+            "row_content": "<p>Delivery times and return conditions depend on your country. The store’s policy pages give the details.</p>"
+          }
         },
         "collapsible_row_2": {
           "type": "collapsible_row",
-          "settings": {}
+          "settings": {
+            "heading": "Sizing",
+            "row_content": "<p>Each product page lists measurements in centimeters and inches. Between two sizes, take the larger one for a relaxed fit.</p>"
+          }
         },
         "collapsible_row_3": {
           "type": "collapsible_row",
-          "settings": {}
+          "settings": {
+            "heading": "Care",
+            "row_content": "<p>Wash cold, inside out, and dry flat to keep colors and shape.</p>"
+          }
         },
         "collapsible_row_4": {
           "type": "collapsible_row",
-          "settings": {}
+          "settings": {
+            "heading": "Payment",
+            "row_content": "<p>The payment methods available in your country are shown at checkout. Every payment is encrypted.</p>"
+          }
         }
       },
       "block_order": [

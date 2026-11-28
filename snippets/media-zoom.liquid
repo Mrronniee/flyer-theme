@@ -1,0 +1,230 @@
+{% doc %}
+  Full-screen zoom for the product gallery. Each image of the gallery carries a
+  button (data-zoom-open) and a <template data-zoom-template> holding the same
+  photo rendered by Liquid at up to 3000 px (srcset, sizes, its own alt); the
+  button opens this dialog with a copy of it. Double-tap (or double-click) zooms in where the finger lands and
+  back out; on a phone, pinching zooms the page as usual, and a zoomed photo
+  scrolls under the finger. A short hint names the gestures, then fades. The
+  Zoom button does the same from the keyboard; Escape, the close button and
+  the browser's Back button close it.
+
+  @example
+  {% render 'media-zoom' %}
+{% enddoc %}
+
+<fl-media-zoom>
+  <dialog class="fl-zoom" data-zoom-dialog data-scroll-lock aria-label="{{ 'products.product.zoom_label' | t }}">
+    <div class="fl-zoom__bar">
+      <button type="button" class="fl-zoom__btn" data-zoom-toggle aria-pressed="false">
+        {{- 'products.product.zoom_toggle' | t -}}
+      </button>
+      <button type="button" class="fl-zoom__btn fl-zoom__close" data-zoom-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      </button>
+    </div>
+    <div class="fl-zoom__stage" data-zoom-stage></div>
+    <p class="fl-zoom__hint" data-zoom-hint>{{ 'products.product.zoom_hint' | t }}</p>
+  </dialog>
+</fl-media-zoom>
+
+<script>
+  (function () {
+    if (customElements.get('fl-media-zoom')) return;
+
+    class FlMediaZoom extends HTMLElement {
+      connectedCallback() {
+        if (this.flListeners) this.flListeners.abort();
+        this.flListeners = new AbortController();
+        const signal = this.flListeners.signal;
+        this.dialog = this.querySelector('[data-zoom-dialog]');
+        this.stage = this.querySelector('[data-zoom-stage]');
+        this.hint = this.querySelector('[data-zoom-hint]');
+        this.toggleButton = this.querySelector('[data-zoom-toggle]');
+        if (!this.dialog || typeof this.dialog.showModal !== 'function') return;
+
+        document.addEventListener('click', (event) => {
+          const opener = event.target.closest('[data-zoom-open]');
+          if (opener) this.open(opener);
+        }, { signal });
+        this.querySelector('[data-zoom-close]').addEventListener('click', () => this.dialog.close(), { signal });
+        this.toggleButton.addEventListener('click', () => this.setZoom(!this.zoomed), { signal });
+        this.stage.addEventListener('dblclick', (event) => this.setZoom(!this.zoomed, event), { signal });
+        // Double-tap: two taps within 300 ms (dblclick does not fire on every
+        // touch browser once the page can zoom).
+        this.stage.addEventListener('pointerup', (event) => {
+          if (event.pointerType !== 'touch') return;
+          const now = Date.now();
+          if (this.lastTap && now - this.lastTap < 300) {
+            event.preventDefault();
+            this.setZoom(!this.zoomed, event);
+            this.lastTap = 0;
+          } else {
+            this.lastTap = now;
+          }
+        }, { signal });
+        this.dialog.addEventListener('close', () => {
+          if (window.flHistory) window.flHistory.close('zoom');
+          this.setZoom(false);
+          if (this.opener && document.contains(this.opener)) this.opener.focus();
+          this.opener = null;
+        }, { signal });
+      }
+
+      disconnectedCallback() {
+        if (this.flListeners) this.flListeners.abort();
+      }
+
+      open(opener) {
+        const template = opener.parentElement ? opener.parentElement.querySelector('template[data-zoom-template]') : null;
+        if (!template) return;
+        this.opener = opener;
+        this.stage.replaceChildren(template.content.cloneNode(true));
+        this.img = this.stage.querySelector('img');
+        if (this.img) this.img.loading = 'eager';
+        this.setZoom(false);
+        this.dialog.showModal();
+        if (window.flHistory) window.flHistory.open('zoom', () => this.dialog.close());
+        // The gesture hint shows for a moment, then fades.
+        this.hint.classList.add('is-shown');
+        clearTimeout(this.hintTimer);
+        this.hintTimer = setTimeout(() => this.hint.classList.remove('is-shown'), 2500);
+      }
+
+      setZoom(on, event) {
+        this.zoomed = on;
+        this.dialog.classList.toggle('is-zoomed', on);
+        if (this.toggleButton) this.toggleButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (!on || !event || !this.img) return;
+        // Bring the point under the finger (or the pointer) to the centre.
+        const rect = this.img.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        requestAnimationFrame(() => {
+          this.stage.scrollLeft = x * this.stage.scrollWidth - this.stage.clientWidth / 2;
+          this.stage.scrollTop = y * this.stage.scrollHeight - this.stage.clientHeight / 2;
+        });
+      }
+    }
+
+    customElements.define('fl-media-zoom', FlMediaZoom);
+  })();
+</script>
+
+{% stylesheet %}
+  .fl-zoom {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 0;
+  }
+
+  .fl-zoom[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fl-zoom::backdrop {
+    background: var(--color-bg);
+  }
+
+  .fl-zoom__bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .fl-zoom__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--color-ink);
+    background: none;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+  }
+
+  .fl-zoom__btn[aria-pressed='true'] {
+    color: var(--color-bg);
+    background: var(--color-ink);
+  }
+
+  .fl-zoom__stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    cursor: zoom-in;
+  }
+
+  .fl-zoom__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .fl-zoom.is-zoomed .fl-zoom__stage {
+    cursor: zoom-out;
+  }
+
+  .fl-zoom.is-zoomed .fl-zoom__img {
+    width: 250%;
+    max-width: none;
+    height: auto;
+  }
+
+  .fl-zoom__hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    margin: 0;
+    padding: 8px 14px;
+    color: var(--color-bg);
+    background: var(--color-ink);
+    border-radius: var(--radius-btn);
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .fl-zoom__hint.is-shown {
+    opacity: 1;
+  }
+
+  .fl-gallery__zoom {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    cursor: zoom-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fl-zoom__hint {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

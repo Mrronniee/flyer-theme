@@ -89,7 +89,7 @@
                 visible way to submit on touch keyboards that hide the Go key.
               {%- endcomment -%}
               <button type="submit" class="fl-search__submit">
-                {{- 'search.submit' | t -}}
+                {{- 'search.submit_button' | t -}}
               </button>
             {%- endunless -%}
           </form>
@@ -351,6 +351,11 @@
 {% javascript %}
   class FlSearch extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.overlay = this.querySelector('[data-search-overlay]');
       this.input = this.querySelector('[data-search-input]');
       this.results = this.querySelector('[data-search-results]');
@@ -385,10 +390,10 @@
           this.open(opener);
         }
       };
-      document.addEventListener('click', this._onDocClick);
+      document.addEventListener('click', this._onDocClick, { signal: this.flSignal });
 
       this.querySelectorAll('[data-search-close]').forEach((el) => {
-        el.addEventListener('click', () => this.close());
+        el.addEventListener('click', () => this.close(), { signal: this.flSignal });
       });
 
       const clearBtn = this.querySelector('[data-search-clear]');
@@ -397,7 +402,7 @@
           this.input.value = '';
           this.renderEmpty();
           this.input.focus();
-        });
+        }, { signal: this.flSignal });
       }
 
       // Bound on document only while the overlay is open: a click on a
@@ -445,15 +450,18 @@
             event.preventDefault();
             options[this.activeIndex].click();
           }
-        });
+        }, { signal: this.flSignal });
         this.input.addEventListener('input', () => {
+          this.typed = this.input.value;
           clearTimeout(this.debounceId);
           this.debounceId = setTimeout(() => this.search(this.input.value.trim()), 250);
-        });
+        }, { signal: this.flSignal });
       }
     }
 
     disconnectedCallback() {
+
+      if (this.flListeners) this.flListeners.abort();
       document.removeEventListener('click', this._onDocClick);
       document.removeEventListener('keydown', this._onKeydown);
       document.removeEventListener('focusin', this._onFocusIn, true);
@@ -573,10 +581,14 @@
         if (active) option.scrollIntoView({ block: 'nearest' });
       });
       if (!this.input) return;
+      // The active suggestion is copied into the field; back on no option,
+      // the field gets back what the visitor typed.
       if (index > -1 && options[index]) {
         this.input.setAttribute('aria-activedescendant', options[index].id);
+        this.input.value = options[index].getAttribute('data-text') || options[index].textContent.trim();
       } else {
         this.input.removeAttribute('aria-activedescendant');
+        if (typeof this.typed === 'string' && this.input.value !== this.typed) this.input.value = this.typed;
       }
     }
 
@@ -601,7 +613,7 @@
       const url = new URL(this.predictiveUrl, window.location.origin);
       url.searchParams.set('q', query);
       url.searchParams.set('resources[type]', 'query,product,collection,page,article');
-      url.searchParams.set('resources[limit]', '8');
+      url.searchParams.set('resources[limit]', '4');
       url.searchParams.set('resources[limit_scope]', 'each');
       url.searchParams.set('resources[options][unavailable_products]', 'last');
       url.searchParams.set('section_id', 'predictive-search');

@@ -7,7 +7,7 @@ Installing takes about two minutes.
 
 1. In your Shopify admin, go to **Online Store → Themes**.
 2. Under **Theme library**, click **Add theme → Upload zip file**.
-3. Select `flyer-theme.zip` (the file inside this download — not the outer zip).
+3. Select `flyer-theme.zip` (the file inside this download, not the outer zip).
 4. Wait for the upload to finish. FLYER appears in your theme library as a
    draft. **Your live theme is untouched.**
 
@@ -33,7 +33,7 @@ at the bottom of the left sidebar):
 
 | Where | What you get |
 | --- | --- |
-| Colors | Five color schemes. Edit them, or add your own — each section can then pick which one it uses. |
+| Colors | Five color schemes. Edit them, or add your own. Each section can then pick which one it uses. |
 | Typography | Heading and body fonts, sizes, scale, uppercase headings |
 | Layout | Page width, margins, spacing between sections, grid gaps |
 | Buttons / Inputs / Variant pills | Corner radius, border thickness and opacity, shadows |
@@ -46,35 +46,38 @@ at the bottom of the left sidebar):
 ### Color schemes, in one sentence
 
 Instead of picking colors section by section, you define a handful of schemes
-once (background, text, button, button label, shadow), then each section just
+once (background, text, button, button label, shadow). Each section then
 chooses a scheme. Change a scheme and everything using it updates at once.
 
 ## 5. Build your pages
 
-Click **Add section** on any template. FLYER ships 32 sections: slideshow, hero
-split, image banner, image with text, multicolumn, collage, multirow, rich text,
-lookbook, featured collection, collection list, featured product, related
-products, featured blog, collapsible content, FAQ, comparison table,
-testimonials, trust badges, countdown, video, email signup banner, newsletter,
-contact form, page content, quick order list, size guide, wishlist, announcement
-bar, country and language selectors, custom Liquid, and an app container.
+Click **Add section** on any template. FLYER ships 32 sections. Layout and
+media: slideshow, hero split, image banner, image with text, multicolumn,
+collage, multirow, rich text, lookbook. Products and blog: featured collection,
+collection list, featured product, related products, featured blog. Content:
+collapsible content, FAQ, comparison table, testimonials, trust badges,
+countdown, video. Forms: email signup banner, newsletter, contact form. Pages
+and tools: page content, quick order list, size guide, wishlist. Store-wide and
+advanced: announcement bar, country and language selectors, custom Liquid, and
+an app container.
 
 ## 6. Sell in the European Union
 
 - **Price reductions.** A struck-through price comes from the product's
-  *compare-at price*. When you sell in the EU and announce a reduction, enter
-  as compare-at price the lowest price you charged in the 30 days before the
-  reduction (Omnibus Directive 2019/2161, article 6a of Directive 98/6/EC).
+  *compare-at price*. When you sell in the EU, an announced reduction follows
+  a rule. Enter as compare-at price the lowest price you charged in the 30 days
+  before the reduction. The rule comes from the Omnibus Directive 2019/2161
+  (article 6a of Directive 98/6/EC).
 - **Lowest prior price, shown next to the struck price.** Create a product and
-  a variant metafield definition with namespace and key `flyer.prior_price`,
-  type *Money*, and turn on storefront access (Settings → Custom data). Fill it
-  on a product or a variant on sale: FLYER shows "Lowest price in the 30 days
-  before the reduction" with that amount.
+  a variant metafield definition with namespace and key `flyer.prior_price`.
+  Use type *Money* and turn on storefront access (Settings → Custom data). Fill
+  it on a product or a variant on sale. FLYER then shows "Lowest price in the
+  30 days before the reduction" with that amount.
 - **Right of withdrawal.** The footer shows a "Withdraw from contract here"
-  link: set the page or form in the footer section (it links your refund
+  link. Set the page or form in the footer section (it links your refund
   policy until you do). The same link appears in the customer account page.
 - **Accessibility statement and cookies.** The footer can link your
-  accessibility statement and opens the cookie banner preferences when the
+  accessibility statement. It also opens the cookie banner preferences when the
   banner is turned on (Settings → Customer privacy).
 
 ## 7. Publish

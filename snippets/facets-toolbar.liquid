@@ -17,6 +17,7 @@
   @param {string} clear_url - "Clear all" destination, sort kept
   @param {string} wrapper_class - class of the <fl-collection-filters> element
   @param {string} [terms] - search terms; only then are q and options[prefix] carried
+  @param {string} [section_id] - id of the section that renders the toolbar: on phones the filter sheet asks it for the number of results before applying
 
   @example
   {% render 'facets-toolbar', results: collection, form_id: 'Facets', action: collection.url, count_text: count, clear_url: clear, wrapper_class: 'fl-collection__toolbar' %}
@@ -24,6 +25,8 @@
 
 {%- liquid
   assign sort_by = results.sort_by | default: results.default_sort_by
+  # Collection: the products matching the filters; search: the results.
+  assign results_count = results.products_count | default: results.results_count | default: 0
 
   assign active_count = 0
   for f in results.filters
@@ -39,7 +42,17 @@
 
 <script src="{{ 'facets-toolbar.js' | asset_url }}" defer></script>
 
-<fl-collection-filters class="{{ wrapper_class }}">
+<fl-collection-filters
+  class="{{ wrapper_class }}"
+  data-section-id="{{ section_id }}"
+  data-results-count="{{ results_count }}"
+  {%- if terms == blank %}
+    data-collection-id="{{ results.id }}"
+    data-collection-handle="{{ results.handle }}"
+  {%- endif %}
+  data-show-one="{{ 'collections.filters.show_results.one' | t: count: '[count]' }}"
+  data-show-other="{{ 'collections.filters.show_results.other' | t: count: '[count]' }}"
+>
   <form
     id="{{ form_id }}"
     class="fl-toolbar"
@@ -60,7 +73,7 @@
     {%- if results.filters.size > 0 -%}
       <details class="fl-toolbar__drawer" data-facets-drawer>
         <summary class="fl-toolbar__drawer-toggle">
-          <span>{{ 'collections.filters.title' | t }}</span>
+          <span>{{ 'collections.filters.filter_button' | t }}</span>
           {%- if active_count > 0 -%}
             <span class="fl-facet__badge" aria-hidden="true">{{ active_count }}</span>
             <span class="visually-hidden">{{ 'collections.filters.selected' | t: count: active_count }}</span>
@@ -69,6 +82,18 @@
         </summary>
 
         <div class="fl-toolbar__facets">
+          {%- comment -%}
+            Phones: the facets open as a full-screen sheet, with its own title
+            and close button on top and, at the bottom, one button that applies
+            every choice at once and says how many results it will show.
+          {%- endcomment -%}
+          <div class="fl-toolbar__sheet-head">
+            <span class="fl-toolbar__sheet-title">{{ 'collections.filters.title' | t }}</span>
+            <button type="button" class="fl-toolbar__sheet-close" data-facets-close>
+              <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+              <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
           {%- for filter in results.filters -%}
             {%- if filter.type == 'price_range' -%}
               {%- liquid
@@ -168,6 +193,20 @@
                             {% if value.active %}checked{% endif %}
                             {% if value.count == 0 and value.active == false %}disabled{% endif %}
                           >
+                          {%- comment -%}
+                            Swatch filters (Search & Discovery: Color, Pattern…)
+                            show their colour or image next to the name, which
+                            stays the accessible name.
+                          {%- endcomment -%}
+                          {%- if filter.presentation == 'swatch' and value.swatch -%}
+                            {%- if value.swatch.image -%}
+                              <span class="fl-facet__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 20, height: 20, widths: '32, 64', sizes: '20px', class: 'fl-facet__swatch-img' }}</span>
+                            {%- elsif value.swatch.color -%}
+                              <span class="fl-facet__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                            {%- endif -%}
+                          {%- elsif filter.presentation == 'image' and value.image -%}
+                            <span class="fl-facet__swatch" aria-hidden="true">{{ value.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 20, height: 20, widths: '32, 64', sizes: '20px', class: 'fl-facet__swatch-img' }}</span>
+                          {%- endif -%}
                           <span class="fl-facet__option-label">{{ value.label | escape }}</span>
                           <span class="fl-facet__option-count">{{ value.count }}</span>
                         </label>
@@ -187,8 +226,17 @@
               {{ 'collections.filters.apply' | t }}
             </button>
           </noscript>
+          <div class="fl-toolbar__sheet-foot">
+            <button type="submit" class="fl-btn fl-toolbar__show" data-facets-show>
+              {{- 'collections.filters.show_results' | t: count: results_count -}}
+            </button>
+          </div>
         </div>
       </details>
+      <button type="button" class="fl-btn fl-toolbar__float" data-facets-float hidden>
+        {{- 'collections.filters.filter_button' | t -}}
+        {%- if active_count > 0 %} ({{ active_count }}){% endif -%}
+      </button>
     {%- endif -%}
 
     <div class="fl-toolbar__end">

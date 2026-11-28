@@ -12,16 +12,58 @@
     assign current_variant = product.selected_or_first_available_variant
     assign qv_id = 'FlQv-' | append: product.id
   -%}
-  <div class="fl-qv" data-qv>
-    <div class="fl-qv__media fl-media">
-      {%- if product.featured_media -%}
-        {{
-          product.featured_media
-          | image_url: width: 900
-          | image_tag: widths: '450, 700, 900', sizes: '(max-width: 749px) 100vw, 440px', alt: product.featured_media.alt, loading: 'eager'
-        }}
-      {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'fl-qv__placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
+  <div
+    class="fl-qv"
+    data-qv
+    data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+    data-product-title="{{ product.title | escape }}"
+  >
+    {%- comment -%} shopify:product:view at each opening (context dialog). {%- endcomment -%}
+    <fl-view-event view-event-trigger="dialog" view-event-payload='{{ product | standard_event_data: 'view', context: 'dialog' | escape }}'></fl-view-event>
+    <div class="fl-qv__gallery">
+      <div class="fl-qv__media fl-media">
+        {%- if product.featured_media.media_type == 'image' -%}
+          {%- assign qv_main_alt = product.featured_media.alt | default: product.title -%}
+          {{
+            product.featured_media
+            | image_url: width: 900
+            | image_tag: widths: '450, 700, 900', sizes: '(max-width: 749px) 100vw, 440px', alt: qv_main_alt, loading: 'eager', class: 'fl-qv__main-img'
+          }}
+        {%- elsif product.featured_media -%}
+          {%- comment -%}
+            A video or a 3D model first: the same player as on the product page.
+          {%- endcomment -%}
+          {% render 'media-player', media: product.featured_media, product_title: product.title %}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'fl-qv__placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
+        {%- endif -%}
+      </div>
+      {%- comment -%}
+        Up to four images of the product, as thumbnails: one tap shows it in
+        the main frame, without leaving the quick view.
+      {%- endcomment -%}
+      {%- assign qv_images = product.media | where: 'media_type', 'image' -%}
+      {%- if qv_images.size > 1 -%}
+        {%- assign qv_thumb_count = qv_images.size | at_most: 4 -%}
+        <ul class="fl-qv__thumbs" role="list">
+          {%- for media in qv_images limit: 4 -%}
+            <li>
+              <button
+                type="button"
+                class="fl-qv__thumb"
+                data-qv-thumb
+                data-src="{{ media | image_url: width: 900 }}"
+                data-srcset="{{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 700 }} 700w, {{ media | image_url: width: 900 }} 900w"
+                data-alt="{{ media.alt | default: product.title | escape }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                {{ media | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', widths: '80, 120, 160', sizes: '56px', class: 'fl-qv__thumb-img' }}
+                <span class="visually-hidden">{{ 'products.product.media_item' | t: index: forloop.index, count: qv_thumb_count }}</span>
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
       {%- endif -%}
     </div>
 
@@ -70,25 +112,48 @@
         class="fl-qv__form"
         data-quick-add
       >
-        {%- if product.variants.size > 1 -%}
-          <div class="fl-field">
-            <label class="fl-label" for="{{ qv_id }}-variant">{{ 'products.product.choose_variant' | t }}</label>
-            <select id="{{ qv_id }}-variant" name="id" class="fl-select" data-qv-variant>
-              {%- for variant in product.variants -%}
-                <option
-                  value="{{ variant.id }}"
-                  {% if variant.id == current_variant.id %}selected{% endif %}
-                  {% unless variant.available %}disabled{% endunless %}
-                >
-                  {{ variant.title | escape }}
-                  {%- unless variant.available %} — {{ 'products.product.sold_out' | t }}{% endunless -%}
-                </option>
-              {%- endfor -%}
-            </select>
-          </div>
+        {%- unless product.has_only_default_variant -%}
+          {%- comment -%}
+            Each option as a row of choices, as on the product page: a sold-out
+            size is seen at once (struck through, and said to screen readers),
+            instead of being hidden in a list. The variant id follows.
+          {%- endcomment -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-qv-variant-id>
+          <script type="application/json" data-qv-variants>
+            {{ product.variants | json }}
+          </script>
+          {%- for option in product.options_with_values -%}
+            {%- assign option_index = forloop.index0 -%}
+            <fieldset class="fl-qv__option" data-option-name="{{ option.name | escape }}">
+              <legend class="fl-label">{{ option.name | escape }}</legend>
+              <div class="fl-qv__values">
+                {%- for value in option.values -%}
+                  {%- assign value_id = qv_id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                  <input
+                    type="radio"
+                    class="fl-qv__radio visually-hidden"
+                    id="{{ value_id }}"
+                    name="{{ qv_id }}-option-{{ option.position }}"
+                    value="{{ value | escape }}"
+                    data-qv-option="{{ option_index }}"
+                    {% if option.selected_value == value %}checked{% endif %}
+                  >
+                  <label class="fl-qv__value{% unless value.available %} is-unavailable{% endunless %}" for="{{ value_id }}">
+                    {%- if value.swatch.color -%}
+                      <span class="fl-qv__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                    {%- elsif value.swatch.image -%}
+                      <span class="fl-qv__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '32, 64', sizes: '18px', class: 'fl-qv__swatch-img' }}</span>
+                    {%- endif -%}
+                    {{- value | escape -}}
+                    {%- unless value.available %}<span class="visually-hidden fl-qv__soldout">, {{ 'products.product.sold_out' | t }}</span>{% endunless -%}
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
         {%- else -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}">
-        {%- endif -%}
+        {%- endunless -%}
 
         {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
 
@@ -105,10 +170,11 @@
             {% if current_variant.quantity_rule.max != nil %}
               max="{{ current_variant.quantity_rule.max }}"
             {% endif %}
-            aria-describedby="{{ qv_rules_id }}"
+            aria-describedby="{{ qv_rules_id }} {{ qv_id }}-qty-error"
             class="fl-input fl-qv__qty"
           >
           {% render 'quantity-rules', variant: current_variant, id: qv_rules_id %}
+          <p class="fl-field__error" id="{{ qv_id }}-qty-error" data-qty-error hidden></p>
         </div>
 
         <button type="submit" class="fl-btn fl-qv__submit"{% unless product.available %} disabled{% endunless %}>

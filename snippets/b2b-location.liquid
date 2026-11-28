@@ -1,0 +1,57 @@
+{% doc %}
+  Company location picker for B2B buyers who can buy for more than one
+  location of their company: the current one is named, and each other one
+  is a link that makes it the current location (url_to_set_as_current).
+  Renders nothing for other customers.
+
+  @example
+  {% render 'b2b-location' %}
+{% enddoc %}
+
+{%- if customer.b2b? and customer.company_available_locations.size > 1 -%}
+  <details class="fl-b2b">
+    <summary class="fl-b2b__toggle">
+      {{- 'customer.b2b.buying_for' | t: location: customer.current_location.name -}}
+    </summary>
+    <ul class="fl-b2b__list" role="list">
+      {%- for location in customer.company_available_locations -%}
+        <li>
+          {%- if location.current? -%}
+            <span class="fl-b2b__current" aria-current="true">{{ location.name | escape }}</span>
+          {%- else -%}
+            <a class="fl-b2b__link" href="{{ location.url_to_set_as_current }}">{{ location.name | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </details>
+{%- endif -%}
+
+{% stylesheet %}
+  .fl-b2b__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    cursor: pointer;
+  }
+
+  .fl-b2b__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-b2b__link,
+  .fl-b2b__current {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  .fl-b2b__current {
+    font-weight: 600;
+  }
+{% endstylesheet %}

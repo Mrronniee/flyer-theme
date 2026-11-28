@@ -1,0 +1,59 @@
+{% doc %}
+  "View in your space" for the 3D models of a product. The models are handed
+  to Shopify's XR viewer (shopify-xr, loaded through Shopify.loadFeatures);
+  the buttons media-player renders under each model carry data-shopify-xr and
+  stay hidden (data-shopify-xr-hidden) on devices without augmented reality.
+  Rendered once per product section, only when the product has a model.
+
+  @param {object} product - the product whose models are viewed
+
+  @example
+  {% render 'model-xr', product: product %}
+{% enddoc %}
+
+{%- assign xr_models = product.media | where: 'media_type', 'model' -%}
+{%- if xr_models.size > 0 -%}
+  <script type="application/json" data-xr-models>
+    {{ xr_models | json }}
+  </script>
+  <script>
+    (function () {
+      function onReady() {
+        setup();
+      }
+      function setup(errors) {
+        if (errors) return;
+        if (!window.ShopifyXR) {
+          // One waiting listener per page, taken back if the editor unloads
+          // the section before the viewer is ready.
+          if (window.flXrWaiting) return;
+          window.flXrWaiting = true;
+          document.addEventListener('shopify_xr_initialized', onReady, { once: true });
+          document.addEventListener('shopify:section:unload', function () {
+            document.removeEventListener('shopify_xr_initialized', onReady);
+            window.flXrWaiting = false;
+          }, { once: true });
+          return;
+        }
+        document.querySelectorAll('script[data-xr-models]').forEach(function (node) {
+          try {
+            window.ShopifyXR.addModels(JSON.parse(node.textContent));
+          } catch {
+            return;
+          }
+          node.removeAttribute('data-xr-models');
+        });
+        window.ShopifyXR.setupXRElements();
+      }
+      function load() {
+        if (!window.Shopify || typeof window.Shopify.loadFeatures !== 'function') return;
+        window.Shopify.loadFeatures([{ name: 'shopify-xr', version: '1.0', onLoad: setup }]);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', load, { once: true });
+      } else {
+        load();
+      }
+    })();
+  </script>
+{%- endif -%}

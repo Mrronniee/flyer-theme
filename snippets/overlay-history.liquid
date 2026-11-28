@@ -1,0 +1,64 @@
+{% doc %}
+  Back button for the layers that open over the page: the cart drawer and the
+  quick view. Opening one adds a history entry, so the browser's Back button
+  (or the phone's back gesture) closes it instead of leaving the page.
+  Closing it another way (close button, Escape, backdrop) takes that entry
+  back off. When one layer gives way to the other (an add from the quick view
+  opens the cart), the same entry is handed over, never stacked.
+
+  window.flHistory.open(name, onBack) — call when the layer opens; onBack
+  closes it without touching the history.
+  window.flHistory.close(name) — call when the layer closes by itself.
+
+  @example
+  {% render 'overlay-history' %}
+{% enddoc %}
+
+<script>
+  (function () {
+    if (window.flHistory) return;
+    var owner = null;
+    var handlers = {};
+    var pendingBack = null;
+    var skipPop = false;
+
+    window.addEventListener('popstate', function () {
+      if (skipPop) {
+        skipPop = false;
+        return;
+      }
+      if (!owner) return;
+      var name = owner;
+      owner = null;
+      if (handlers[name]) handlers[name]();
+    });
+
+    window.flHistory = {
+      open: function (name, onBack) {
+        handlers[name] = onBack;
+        if (pendingBack || owner) {
+          if (pendingBack) {
+            clearTimeout(pendingBack);
+            pendingBack = null;
+          }
+          owner = name;
+          history.replaceState({ flOverlay: name }, '');
+          return;
+        }
+        owner = name;
+        history.pushState({ flOverlay: name }, '');
+      },
+      close: function (name) {
+        if (owner !== name) return;
+        owner = null;
+        // Deferred a moment: a layer that opens right after (the cart after a
+        // quick add) takes the entry over instead.
+        pendingBack = setTimeout(function () {
+          pendingBack = null;
+          skipPop = true;
+          history.back();
+        }, 60);
+      }
+    };
+  })();
+</script>

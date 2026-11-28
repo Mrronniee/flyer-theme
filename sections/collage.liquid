@@ -258,11 +258,24 @@
                     assign video_src = 'https://www.youtube-nocookie.com/embed/' | append: video_id | append: '?autoplay=1'
                     assign video_href = 'https://www.youtube.com/watch?v=' | append: video_id
                   endif
+                  # The frame's title says what the video shows: the merchant's
+                  # description, else the cover's alt text, else the section
+                  # heading. The generic action name is the last resort.
+                  assign video_title = block.settings.description | strip
+                  if video_title == blank
+                    assign video_title = block.settings.cover_image.alt | strip
+                  endif
+                  if video_title == blank
+                    assign video_title = section.settings.heading | strip
+                  endif
+                  if video_title == blank
+                    assign video_title = video_label
+                  endif
                 -%}
                 <fl-video-tile
                   class="fl-collage__tile{% if boxed %} fl-collage__tile--card color-{{ settings.card_color_scheme }}{% endif %}"
                   data-video-src="{{ video_src }}"
-                  data-video-title="{{ video_label }}"
+                  data-video-title="{{ video_title | escape_once }}"
                 >
                   <div class="fl-collage__media{% unless boxed %} fl-media{% endunless %}" data-video-holder>
                     {%- if block.settings.cover_image -%}
@@ -297,7 +310,13 @@
                             <path d="M19 11 1 21.4V.6L19 11Z" fill="currentColor"/>
                           </svg>
                         </span>
-                        <span class="visually-hidden">{{ video_label }}</span>
+                        <span class="visually-hidden">
+                          {%- if video_title != video_label -%}
+                            {{ 'accessibility.play_video_named' | t: description: video_title }}
+                          {%- else -%}
+                            {{ video_label }}
+                          {%- endif -%}
+                        </span>
                       </a>
                     {%- endif -%}
                   </div>
@@ -749,6 +768,12 @@
           "label": "t:labels.video_link",
           "info": "t:info.plays_inside_the_tile_opens_on_youtube",
           "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "t:labels.video_alt_text",
+          "info": "t:info.describe_the_video_for_customers_using_a"
         },
         {
           "type": "richtext",

@@ -122,6 +122,7 @@
                     {%- if line_item.fulfillment.tracking_url %}
                       <a href="{{ line_item.fulfillment.tracking_url }}">
                         {{- 'customer.order.track_shipment' | t -}}
+                        <span class="visually-hidden">, {{ line_item.title | escape }}</span>
                       </a>
                     {%- endif -%}
                   </span>

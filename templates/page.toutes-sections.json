@@ -22,7 +22,7 @@
       "type": "video",
       "settings": {
         "heading": "A closer look",
-        "description": "Two minutes on how the collection is cut, sewn and finished."
+        "description": "Two minutes on how the collection is cut, sewn, and finished."
       }
     },
     "countdown": {
@@ -34,7 +34,7 @@
     "custom_liquid": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<p>Custom Liquid renders whatever you paste here: HTML, Liquid or an app embed. Example output: {{ shop.name }}.</p>"
+        "custom_liquid": "<p>Custom Liquid renders whatever you paste here: HTML, Liquid, or an app embed. Example output: {{ shop.name }}.</p>"
       }
     },
     "disclosures": {

@@ -20,6 +20,7 @@
   @param {object} media - a product media whose media_type is not 'image'
   @param {boolean} [priority] - true for the first media of the first section
   @param {boolean} [hidden] - true when the media starts on a hidden slide
+  @param {string} [product_title] - title of the product, named by the "View in your space" button of a 3D model
 
   @example
   {% render 'media-player', media: media, priority: true %}
@@ -111,9 +112,33 @@
   </fl-consent-video>
 {%- else -%}
   {{ player }}
+  {%- if media.media_type == 'model' -%}
+    {%- comment -%}
+      Augmented reality on phones that support it (see snippets/model-xr):
+      hidden until Shopify's XR viewer says the device can show it.
+    {%- endcomment -%}
+    <button
+      type="button"
+      class="fl-btn fl-btn--secondary fl-xr-button"
+      data-shopify-xr
+      data-shopify-model3d-id="{{ media.id }}"
+      data-shopify-title="{{ product_title | escape }}"
+      data-shopify-xr-hidden
+    >
+      {{- 'products.product.view_in_space' | t -}}
+    </button>
+  {%- endif -%}
 {%- endif -%}
 
 {% stylesheet %}
+  .fl-xr-button {
+    margin-block-start: 12px;
+  }
+
+  .fl-xr-button[data-shopify-xr-hidden] {
+    display: none;
+  }
+
   .fl-consent-video {
     position: relative;
     display: grid;
@@ -158,19 +183,26 @@
       'fl-consent-video',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.button = this.querySelector('[data-load]');
           this.onClick = () => this.load(true);
-          if (this.button) this.button.addEventListener('click', this.onClick);
+          if (this.button) this.button.addEventListener('click', this.onClick, { signal: this.flSignal });
           // Marketing cookies already accepted, or accepted later in the
           // banner: the player can be put in place without a click.
           this.onConsent = (event) => {
             if (event && event.detail && event.detail.marketingAllowed) this.load(false);
           };
-          document.addEventListener('visitorConsentCollected', this.onConsent);
+          document.addEventListener('visitorConsentCollected', this.onConsent, { signal: this.flSignal });
           this.checkConsent();
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this.button) this.button.removeEventListener('click', this.onClick);
           document.removeEventListener('visitorConsentCollected', this.onConsent);
         }

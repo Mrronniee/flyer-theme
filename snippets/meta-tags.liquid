@@ -19,8 +19,6 @@
       assign meta_type = 'product'
     when 'article'
       assign meta_type = 'article'
-    when 'password'
-      assign meta_url = request.origin
   endcase
 
   # Falls back to the merchant's brand image so shared links are never bare.
@@ -41,6 +39,12 @@
 
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:locale" content="{{ request.locale.iso_code | split: '-' | first }}_{{ localization.country.iso_code }}">
+{%- comment -%} Every other published language, one tag each, never the current one. {%- endcomment -%}
+{%- for shop_locale in shop.published_locales -%}
+  {%- if shop_locale.iso_code != request.locale.iso_code -%}
+    <meta property="og:locale:alternate" content="{{ shop_locale.iso_code | split: '-' | first }}_{{ localization.country.iso_code }}">
+  {%- endif -%}
+{%- endfor -%}
 <meta property="og:url" content="{{ meta_url }}">
 <meta property="og:title" content="{{ meta_title | escape }}">
 <meta property="og:type" content="{{ meta_type }}">
@@ -59,6 +63,8 @@
   {%- comment -%} A machine number with a decimal point, never the shop's money format. {%- endcomment -%}
   <meta property="og:price:amount" content="{{ product.price | divided_by: 100.0 }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+  <meta property="product:price:amount" content="{{ product.price | divided_by: 100.0 }}">
+  <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}
 
 <meta name="twitter:card" content="{% if share_image %}summary_large_image{% else %}summary{% endif %}">
@@ -79,8 +85,9 @@
 {%- comment -%}
   Site-level and navigational structured data. Product and article bodies come
   from Shopify's structured_data filter above; this adds what it does not
-  emit: the organisation, the site search action, breadcrumbs and the list of
-  products shown on a collection page.
+  emit: the organisation, the site search action and the list of products
+  shown on a collection page. No BreadcrumbList: FLYER shows no breadcrumb
+  trail, and only visible content is marked up.
 {%- endcomment -%}
 {%- if request.page_type == 'index' -%}
   <script type="application/ld+json">
@@ -120,67 +127,6 @@
         },
         "query-input": "required name=search_term_string"
       }
-    }
-  </script>
-{%- endif -%}
-
-{%- liquid
-  # Breadcrumb trail: Home, then the collection or blog the page belongs to.
-  assign crumbs_names = ''
-  assign crumbs_urls = ''
-  case request.page_type
-    when 'product'
-      if collection
-        assign crumbs_names = collection.title
-        assign crumbs_urls = collection.url
-      endif
-      assign crumbs_names = crumbs_names | append: '|' | append: product.title
-      assign crumbs_urls = crumbs_urls | append: '|' | append: product.url
-    when 'collection'
-      assign crumbs_names = collection.title
-      assign crumbs_urls = collection.url
-    when 'article'
-      assign crumbs_names = blog.title | append: '|' | append: article.title
-      assign crumbs_urls = blog.url | append: '|' | append: article.url
-    when 'blog'
-      assign crumbs_names = blog.title
-      assign crumbs_urls = blog.url
-    when 'page'
-      assign crumbs_names = page.title
-      assign crumbs_urls = page.url
-  endcase
--%}
-{%- if crumbs_names != blank -%}
-  {%- assign crumb_names = crumbs_names | split: '|' -%}
-  {%- assign crumb_urls = crumbs_urls | split: '|' -%}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": {{ 'general.breadcrumbs.home' | t | json }},
-          "item": {{ request.origin | json }}
-        }
-        {%- comment -%}
-          A product reached without a collection leaves an empty first crumb:
-          the positions are counted, not taken from the loop, so they still
-          run 1, 2, 3 with no gap.
-        {%- endcomment -%}
-        {%- assign crumb_position = 1 -%}
-        {%- for name in crumb_names -%}
-          {%- if name == blank -%}{%- continue -%}{%- endif -%}
-          {%- assign crumb_position = crumb_position | plus: 1 -%}
-          , {
-            "@type": "ListItem",
-            "position": {{ crumb_position }},
-            "name": {{ name | json }},
-            "item": {{ request.origin | append: crumb_urls[forloop.index0] | json }}
-          }
-        {%- endfor -%}
-      ]
     }
   </script>
 {%- endif -%}

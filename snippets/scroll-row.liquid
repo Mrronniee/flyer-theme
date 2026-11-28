@@ -60,6 +60,11 @@
       'fl-scroll-row',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.track = this.querySelector('[data-scroll-track]');
           this.prev = this.querySelector('[data-scroll-prev]');
           this.next = this.querySelector('[data-scroll-next]');
@@ -74,13 +79,15 @@
               this.update();
             });
           };
-          this.prev.addEventListener('click', this.onPrev);
-          this.next.addEventListener('click', this.onNext);
-          this.track.addEventListener('scroll', this.onScroll, { passive: true });
+          this.prev.addEventListener('click', this.onPrev, { signal: this.flSignal });
+          this.next.addEventListener('click', this.onNext, { signal: this.flSignal });
+          this.track.addEventListener('scroll', this.onScroll, { signal: this.flSignal, passive: true });
           this.update();
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (!this.track) return;
           this.prev.removeEventListener('click', this.onPrev);
           this.next.removeEventListener('click', this.onNext);

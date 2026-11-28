@@ -7,7 +7,10 @@
   {% render 'quick-view-dialog' %}
 {% enddoc %}
 
-<fl-quick-view>
+<fl-quick-view
+  data-add-label="{{ 'products.product.add_to_cart' | t }}"
+  data-sold-out-label="{{ 'products.product.sold_out' | t }}"
+>
   <dialog class="fl-popup fl-qv-dialog" data-quick-view data-scroll-lock aria-label="{{ 'products.quick_view.title' | t }}">
     <button type="button" class="fl-qv-dialog__close" data-quick-view-close>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">

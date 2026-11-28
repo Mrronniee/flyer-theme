@@ -399,13 +399,17 @@
     "show_follow_on_shop": "Afficher le bouton de suivi de la boutique",
     "withdrawal_link": "Lien de rétractation",
     "accessibility_link": "Lien de la déclaration d’accessibilité",
-    "show_cookie_preferences": "Afficher le lien Gérer les cookies",
+    "show_cookie_preferences": "Afficher le lien Gérer les témoins de connexion",
     "auto_rotate_announcements": "Faire défiler les annonces automatiquement",
     "show_only_until_the_offer_ends": "Afficher seulement jusqu’à la fin de l’offre",
     "transcript": "Transcription",
     "show_collection_image": "Afficher l’image de la collection",
     "suggested_products": "Produits suggérés",
-    "help_page": "Page d’aide"
+    "help_page": "Page d’aide",
+    "products_per_page": "Produits par page",
+    "pagination_style": "Pagination",
+    "load_more_button": "Bouton Afficher plus",
+    "page_numbers": "Numéros de page"
   },
   "names": {
     "404_page": "Page 404",

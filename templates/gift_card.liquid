@@ -1,7 +1,17 @@
 {% layout none %}
 
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+{%- liquid
+  # Right-to-left languages (Arabic, Hebrew, Persian, Urdu…) set the page's
+  # direction; the theme's logical properties then follow it.
+  assign text_dir = 'ltr'
+  assign rtl_languages = 'ar,arc,ckb,dv,fa,he,ku,ps,sd,ug,ur,yi' | split: ','
+  assign locale_base = request.locale.iso_code | split: '-' | first
+  if rtl_languages contains locale_base
+    assign text_dir = 'rtl'
+  endif
+-%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ text_dir }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

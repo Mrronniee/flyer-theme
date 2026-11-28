@@ -111,6 +111,11 @@
 {% javascript %}
   class FlWishlistPage extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.grid = this.querySelector('[data-wishlist-grid]');
       this.empty = this.querySelector('[data-wishlist-empty]');
       this.clearBtn = this.querySelector('[data-wishlist-clear]');
@@ -118,15 +123,17 @@
       this.root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
 
       this._onChange = () => this.prune();
-      document.addEventListener('fl:wishlist:change', this._onChange);
+      document.addEventListener('fl:wishlist:change', this._onChange, { signal: this.flSignal });
       if (this.clearBtn) {
         this._onClear = () => this.clear();
-        this.clearBtn.addEventListener('click', this._onClear);
+        this.clearBtn.addEventListener('click', this._onClear, { signal: this.flSignal });
       }
       this.load();
     }
 
     disconnectedCallback() {
+
+      if (this.flListeners) this.flListeners.abort();
       document.removeEventListener('fl:wishlist:change', this._onChange);
       if (this.clearBtn) this.clearBtn.removeEventListener('click', this._onClear);
     }

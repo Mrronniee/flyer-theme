@@ -8,11 +8,13 @@
         "announcement-1": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store"
+            "text": "New season pieces are now in the shop"
           }
         }
       },
-      "block_order": ["announcement-1"],
+      "block_order": [
+        "announcement-1"
+      ],
       "settings": {
         "color_scheme": "scheme-3"
       }
@@ -26,5 +28,8 @@
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

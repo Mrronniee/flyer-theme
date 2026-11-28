@@ -153,16 +153,19 @@
                     <div
                       class="fl-form-status fl-form-status--error fl-footer__news__status"
                       id="{{ news_id }}-error"
-                      role="alert"
+                      tabindex="-1"
+                      data-autofocus
                     >
+                      <div role="alert">
                       {%- for field in form.errors -%}
                         {%- unless field == 'email' -%}
                           <p class="fl-form-status__line">{{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}</p>
                         {%- endunless -%}
                       {%- endfor -%}
                       {%- if form.errors contains 'email' -%}
-                        <p class="fl-form-status__line">{{ 'general.newsletter.error' | t }}</p>
+                        <p class="fl-form-status__line"><a href="#{{ news_id }}-email">{{ 'general.newsletter.error' | t }}</a></p>
                       {%- endif -%}
+                      </div>
                     </div>
                   {%- endif -%}
                   <p class="fl-form-note fl-footer__news__note">{{ 'general.forms.required_note' | t }}</p>
@@ -190,7 +193,7 @@
                         aria-describedby="{{ news_id }}-error"
                       {% endif %}
                     >
-                    <button type="submit" class="fl-btn">{{ 'general.newsletter.submit' | t }}</button>
+                    <button type="submit" class="fl-btn">{{ 'general.newsletter.submit_button' | t }}</button>
                   </div>
                   <p class="fl-form-consent fl-footer__news__consent">
                     {{ 'general.newsletter.consent' | t }}
@@ -234,6 +237,8 @@
           {%- if show_follow -%}
             <div class="fl-footer__follow">{{ shop | login_button: action: 'follow' }}</div>
           {%- endif -%}
+
+          {% render 'b2b-location' %}
 
           {%- if show_country or show_language -%}
             <div class="fl-footer__localization">
@@ -345,6 +350,8 @@
 
   .fl-footer__menu {
     display: flex;
+
+    gap: 8px;
     flex-direction: column;
     margin: 0;
     padding: 0;

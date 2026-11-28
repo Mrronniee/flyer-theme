@@ -24,6 +24,18 @@ main {
   min-width: 0;
 }
 
+/* The theme draws its own light and dark schemes: the browser must not darken
+   it again (Chrome Android auto dark, Samsung Internet night mode). The
+   scrollbar's place is kept, so locking the page under a drawer or a dialog
+   does not shift the content sideways. */
+:root {
+  color-scheme: only light;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
 html:has(dialog[data-scroll-lock][open], details[data-scroll-lock][open]) {
   overflow: hidden;
 }
@@ -215,6 +227,8 @@ a {
   gap: 8px;
   padding: 12px 24px;
   min-height: 44px;
+  /* A one-word label ("OK", "Go") still makes a button wide enough to hit. */
+  min-width: 90px;
   font: inherit;
   font-weight: 500;
   line-height: 1.2;
@@ -711,6 +725,13 @@ h6 {
   }
 }
 
+/* The view element of a card covers its picture, so it counts as seen once
+   half of the picture is on screen. */
+.fl-card__view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .fl-card__media {
   position: relative;
   overflow: hidden;
@@ -798,6 +819,49 @@ h6 {
 .fl-card__vendor {
   font-size: 0.8125em;
   color: var(--color-muted);
+}
+/* Swatches under the price: every one is shown, on as many lines as it
+   takes (nothing hidden in a row that only a swipe would reveal). */
+.fl-card__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-card__swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-control-border);
+  border-radius: 50%;
+  forced-color-adjust: none;
+}
+.fl-card__swatch-img,
+.fl-card__swatch-color {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  forced-color-adjust: none;
+}
+.fl-card__swatch.is-unavailable {
+  position: relative;
+  border-style: dashed;
+  opacity: 0.55;
+}
+/* Sold out: struck through, not only paler. */
+.fl-card__swatch.is-unavailable::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  right: -2px;
+  height: 1px;
+  background: var(--color-ink);
+  transform: rotate(-45deg);
 }
 .fl-card__info {
   display: flex;
@@ -1099,9 +1163,93 @@ dialog {
   gap: 32px;
   padding: 24px;
 }
+.fl-qv__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  align-self: start;
+}
 .fl-qv__media {
   min-width: 0;
   align-self: start;
+}
+.fl-qv__thumbs {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-qv__thumb {
+  display: block;
+  width: 56px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+}
+.fl-qv__thumb[aria-pressed='true'] {
+  border-color: var(--color-ink);
+}
+.fl-qv__thumb-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--card-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-btn);
+}
+.fl-qv__option {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+.fl-qv__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fl-qv__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+}
+.fl-qv__value.is-unavailable {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+.fl-qv__radio:checked + .fl-qv__value {
+  color: var(--color-bg);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  outline: 2px solid transparent;
+}
+.fl-qv__radio:focus-visible + .fl-qv__value {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.fl-qv__swatch {
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-control-border);
+  border-radius: 50%;
+  /* The colour is the information: forced colours must not repaint it. */
+  forced-color-adjust: none;
+}
+.fl-qv__swatch-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .fl-qv__media img,
 .fl-qv__placeholder {
@@ -1263,4 +1411,194 @@ dialog {
   padding: 24px;
   border: 1px dashed currentColor;
   text-align: center;
+}
+
+/* Form error summary title, and the show / hide password button. */
+.fl-form-status__title {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.fl-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.fl-password-toggle[hidden] {
+  display: none;
+}
+
+/* Touch screens (any coarse pointer): every button, icon button, field,
+   option and action link is at least 48 x 48 px, the size Shopify's guide
+   and Material ask for; a mouse keeps the 44 px targets. */
+@media (any-pointer: coarse) {
+  .fl-btn,
+  .fl-form-status__list a,
+  .fl-pagination__item,
+  .fl-card__qv,
+  .fl-wishlist-btn,
+  .fl-qv-dialog__close,
+  .fl-qv__value,
+  .fl-qv__details,
+  .fl-password-toggle,
+  .fl-announce__toggle,
+  .fl-article__back a,
+  .fl-article__pagination a,
+  .fl-cart__close,
+  .fl-cart__qty-btn,
+  .fl-cart__qty-input,
+  .fl-cart__remove,
+  .fl-cart__note-toggle,
+  .fl-cart-page__qty-btn,
+  .fl-cart-page__qty-input,
+  .fl-cart-page__remove,
+  .fl-cart-page__continue,
+  .fl-collage__transcript > summary,
+  .fl-toolbar__drawer-toggle,
+  .fl-facet__toggle,
+  .fl-toolbar__sort-apply,
+  .fl-active-filters__pill,
+  .fl-active-filters__clear,
+  .fl-account__pagination a,
+  .fl-featblog__viewall,
+  .fl-featured__viewall,
+  .fl-featprod__value,
+  .fl-featprod__qty-btn,
+  .fl-featprod__qty-input,
+  .fl-featprod__link,
+  .fl-footer__link,
+  .fl-header__logo,
+  .fl-header__link,
+  .fl-header__sublink,
+  .fl-header__icon-btn,
+  .fl-header__account::part(signed-out-avatar),
+  .fl-header__drawer-account,
+  .fl-banner__btn,
+  .fl-multicol__col > .fl-multicol__link,
+  .fl-search__link,
+  .fl-product__value,
+  .fl-qty__btn,
+  .fl-qty__input,
+  .fl-slideshow__arrow,
+  .fl-slideshow__dot,
+  .fl-slideshow__toggle,
+  .fl-testimonials__nav,
+  .fl-video__transcript > summary,
+  .fl-wishlist__continue,
+  .fl-account__cell > a,
+  .fl-account__back,
+  .fl-account__link,
+  .fl-pickup__summary,
+  .fl-scroll-row__btn,
+  .fl-search__clear,
+  .fl-search__close,
+  .fl-search__submit,
+  .fl-search__viewall,
+  .fl-social__link {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .fl-form-status__list a,
+  .fl-article__back a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* A one-word button keeps its 90 px floor (see .fl-btn). */
+  .fl-btn {
+    min-width: 90px;
+  }
+
+  .fl-facet__checkbox {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Forced colours (Windows contrast themes): backgrounds and shadows are
+   dropped, so every control keeps a border, and a chosen option keeps a
+   ring of its own. */
+@media (forced-colors: active) {
+  button,
+  [role='button'],
+  select,
+  textarea,
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']) {
+    /* Any colour is replaced by the system's here: the border only has to
+       exist, at least 1 px even when the theme draws none. */
+    border: max(1px, var(--btn-border-width, 1px)) solid rgba(var(--color-accent-rgb), var(--btn-border-opacity, 1));
+  }
+
+  .fl-product__radio:checked + .fl-product__value,
+  .fl-featprod__radio:checked + .fl-featprod__value,
+  .fl-qv__radio:checked + .fl-qv__value {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .fl-search__link.is-active,
+  .fl-search__product.is-active {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Print: the page's content only, without the header, menus, drawers, footer,
+   videos or action buttons; content waiting for its reveal animation is shown,
+   and cards, figures and cart lines are not cut between two pages. */
+@media print {
+  .shopify-section-group-header-group,
+  .shopify-section-group-footer-group,
+  .skip-link,
+  dialog,
+  fl-cart-drawer,
+  fl-search,
+  .fl-search__overlay,
+  .fl-toolbar__float,
+  .fl-load-more,
+  .fl-pagination,
+  video,
+  iframe,
+  .fl-consent-video,
+  .fl-product__buy,
+  .fl-card__quick,
+  .fl-toolbar,
+  .fl-active-filters,
+  .fl-cart-page__checkout,
+  .fl-gallery__zoom,
+  .fl-xr-button {
+    display: none !important;
+  }
+
+  .fl-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fl-card,
+  figure,
+  .fl-cart__item,
+  .fl-cart-page__item,
+  tr {
+    break-inside: avoid;
+  }
+}
+
+/* Right to left: arrows and chevrons that point "next" or "previous" turn
+   round with the reading direction. */
+[dir='rtl'] .fl-slideshow__arrow svg,
+[dir='rtl'] .fl-scroll-row__btn svg,
+[dir='rtl'] .fl-testimonials__nav svg,
+[dir='rtl'] .fl-pagination__item--label svg,
+[dir='rtl'] .fl-icon-arrow {
+  transform: scaleX(-1);
 }

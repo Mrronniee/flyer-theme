@@ -37,6 +37,9 @@
     {%- if blog.articles.size == 0 -%}
       <div class="fl-blog__empty">
         <p class="fl-blog__empty-text">{{ 'blog.no_articles' | t }}</p>
+        <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
+          {{- 'cart.continue_shopping' | t -}}
+        </a>
       </div>
     {%- else -%}
       <ul class="fl-blog__grid" role="list">

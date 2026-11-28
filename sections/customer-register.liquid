@@ -18,7 +18,8 @@
         preset), so its ids stay fixed.
       {%- endcomment -%}
       {%- if form.errors -%}
-        <div id="FlRegisterErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
+        <div id="FlRegisterErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
+          <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               {%- liquid
@@ -147,6 +148,7 @@
             aria-describedby="FlRegisterPassword-error"
           {% endif %}
         >
+        {% render 'password-toggle', field_id: 'FlRegisterPassword' %}
         {%- if form.errors contains 'password' -%}
           <p class="fl-field__error" id="FlRegisterPassword-error">
             {{- form.errors.translated_fields.password }} {{ form.errors.messages.password -}}
@@ -161,7 +163,7 @@
             <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
           {%- endif -%}
         </p>
-        <button type="submit" class="fl-btn">{{ 'customer.register.submit' | t }}</button>
+        <button type="submit" class="fl-btn">{{ 'customer.register.submit_button' | t }}</button>
       </div>
     {%- endform -%}
 

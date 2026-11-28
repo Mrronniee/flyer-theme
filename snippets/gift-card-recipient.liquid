@@ -53,6 +53,7 @@
         required
         aria-required="true"
       >
+      <p class="fl-field__error" id="{{ id_prefix }}-email-error" data-gift-error="email" hidden></p>
     </div>
 
     <div class="fl-field">
@@ -67,6 +68,7 @@
         maxlength="255"
         autocomplete="off"
       >
+      <p class="fl-field__error" id="{{ id_prefix }}-name-error" data-gift-error="name" hidden></p>
     </div>
 
     <div class="fl-field">
@@ -85,6 +87,7 @@
       <span class="fl-gift-recipient__help" id="{{ id_prefix }}-message-help">
         {{- 'products.product.gift_card.message_limit' | t -}}
       </span>
+      <p class="fl-field__error" id="{{ id_prefix }}-message-error" data-gift-error="message" hidden></p>
       <span
         class="fl-gift-recipient__help"
         id="{{ id_prefix }}-message-count"
@@ -111,6 +114,7 @@
       <span class="fl-gift-recipient__help" id="{{ id_prefix }}-send-on-help">
         {{- 'products.product.gift_card.send_on_limit' | t -}}
       </span>
+      <p class="fl-field__error" id="{{ id_prefix }}-send-on-error" data-gift-error="send_on" hidden></p>
     </div>
   </fieldset>
 </fl-gift-recipient>
@@ -152,24 +156,76 @@
       'fl-gift-recipient',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.toggle = this.querySelector('[data-gift-switch]');
           this.fields = this.querySelector('[data-gift-fields]');
           this.message = this.querySelector('[data-gift-message]');
           this.counter = this.querySelector('[data-gift-count]');
           if (!this.toggle || !this.fields) return;
           this.onToggle = () => this.sync();
-          this.toggle.addEventListener('change', this.onToggle);
+          this.toggle.addEventListener('change', this.onToggle, { signal: this.flSignal });
+          // A refusal of the add to cart (422) names the recipient fields it
+          // rejects: each message goes under its field, linked to it, and the
+          // first field takes the focus. What was typed stays.
+          const form = this.closest('form');
+          if (form) {
+            form.addEventListener('fl:cart:add-error', (event) => this.showErrors(event.detail && event.detail.errors), { signal: this.flSignal });
+          }
+          this.fields.addEventListener('change', (event) => this.clearError(event.target), { signal: this.flSignal });
           if (this.message && this.counter) {
             this.onInput = () => this.scheduleCount();
-            this.message.addEventListener('input', this.onInput);
+            this.message.addEventListener('input', this.onInput, { signal: this.flSignal });
           }
           this.sync();
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this.toggle) this.toggle.removeEventListener('change', this.onToggle);
           if (this.message && this.onInput) this.message.removeEventListener('input', this.onInput);
           window.clearTimeout(this.timer);
+        }
+
+        fieldFor(key) {
+          const error = this.querySelector('[data-gift-error="' + key + '"]');
+          if (!error) return null;
+          const field = document.getElementById(error.id.replace(/-error$/, ''));
+          return field ? { error, field } : null;
+        }
+
+        showErrors(errors) {
+          if (!errors || typeof errors !== 'object') return false;
+          let first = null;
+          for (const [key, value] of Object.entries(errors)) {
+            const pair = this.fieldFor(key);
+            if (!pair) continue;
+            pair.error.textContent = Array.isArray(value) ? value.join(', ') : String(value);
+            pair.error.hidden = false;
+            pair.field.setAttribute('aria-invalid', 'true');
+            const described = (pair.field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+            if (!described.includes(pair.error.id)) described.push(pair.error.id);
+            pair.field.setAttribute('aria-describedby', described.join(' '));
+            if (!first) first = pair.field;
+          }
+          if (first) first.focus();
+          return Boolean(first);
+        }
+
+        clearError(field) {
+          if (!field || field.getAttribute('aria-invalid') !== 'true') return;
+          const error = document.getElementById(field.id + '-error');
+          field.removeAttribute('aria-invalid');
+          if (!error) return;
+          error.hidden = true;
+          error.textContent = '';
+          const described = (field.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== error.id);
+          if (described.length) field.setAttribute('aria-describedby', described.join(' '));
+          else field.removeAttribute('aria-describedby');
         }
 
         // Unticked: the fields are hidden and disabled, so nothing is sent and

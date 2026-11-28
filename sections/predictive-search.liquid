@@ -44,8 +44,13 @@
                     role="option"
                     aria-selected="false"
                     tabindex="-1"
+                    data-text="{{ query.text | escape }}"
                   >
-                    {{- query.text | escape -}}
+                    {%- comment -%}
+                      styled_text wraps the part already typed in <mark>: it
+                      stays regular, the predicted completion is bold.
+                    {%- endcomment -%}
+                    <span class="fl-search__query">{{- query.styled_text -}}</span>
                   </a>
                 </li>
                 {%- assign option_index = option_index | plus: 1 -%}
@@ -67,6 +72,7 @@
                     role="option"
                     aria-selected="false"
                     tabindex="-1"
+                    data-text="{{ product.title | escape }}"
                   >
                     {%- if product.featured_image -%}
                       {%- assign thumb_style = 'object-position: ' | append: product.featured_image.presentation.focal_point | append: ';' -%}
@@ -243,8 +249,21 @@
     overflow-wrap: anywhere;
   }
 
+  .fl-search__query {
+    font-weight: 600;
+  }
+
+  .fl-search__query mark {
+    font-weight: 400;
+    color: inherit;
+    background: none;
+  }
+
+  /* The suggestion picked with the arrow keys: a tinted background, plus the
+     ring for forced colours, where backgrounds are dropped. */
   .fl-search__link.is-active,
   .fl-search__product.is-active {
+    background: var(--color-surface);
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
   }

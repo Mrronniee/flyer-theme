@@ -386,59 +386,14 @@
       {%- if menu.links.size > 0 or header_country or header_language -%}
         <div class="fl-header__drawer-body">
           {%- if menu.links.size > 0 -%}
+            {%- comment -%}
+              One menu in the page: the drawer's copy is built from the bar's
+              menu above (same links, same order, same current page) the first
+              time the drawer opens. Without JavaScript the drawer never opens,
+              and the bar's menu is shown on phones instead.
+            {%- endcomment -%}
             <nav class="fl-header__drawer-nav" aria-label="{{ 'accessibility.main_menu' | t }}">
-              <ul class="fl-header__drawer-menu">
-                {%- for link in menu.links -%}
-                  <li>
-                    {%- if link.links.size > 0 -%}
-                      <details class="fl-header__drawer-details">
-                        <summary class="fl-header__drawer-link fl-header__drawer-summary">
-                          <span>{{ link.title | escape }}</span>
-                          <svg class="fl-header__caret" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
-                            <path d="m2 3.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                        </summary>
-                        <ul class="fl-header__drawer-sub">
-                          {%- for child in link.links -%}
-                            <li>
-                              <a
-                                class="fl-header__drawer-sublink"
-                                href="{{ child.url }}"
-                                {% if child.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >{{ child.title | escape }}</a>
-                              {%- if child.links.size > 0 -%}
-                                <ul class="fl-header__drawer-sub fl-header__drawer-sub--nested">
-                                  {%- for grand in child.links -%}
-                                    <li>
-                                      <a
-                                        class="fl-header__drawer-sublink fl-header__drawer-sublink--nested"
-                                        href="{{ grand.url }}"
-                                        {% if grand.current %}
-                                          aria-current="page"
-                                        {% endif %}
-                                      >{{ grand.title | escape }}</a>
-                                    </li>
-                                  {%- endfor -%}
-                                </ul>
-                              {%- endif -%}
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      </details>
-                    {%- else -%}
-                      <a
-                        class="fl-header__drawer-link"
-                        href="{{ link.url }}"
-                        {% if link.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >{{ link.title | escape }}</a>
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
+              <ul class="fl-header__drawer-menu" data-drawer-menu></ul>
             </nav>
           {%- endif -%}
 
@@ -715,7 +670,7 @@
   .fl-header__icons {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 8px;
     margin-left: auto;
   }
 
@@ -727,10 +682,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    /* Narrower on small phones only (see the 419px query), never under 36px
-       wide nor under 44px high: well above the 24 x 24px target minimum. */
+    /* 44 x 44 on desktop, 48 x 48 on phones (see the 749px query): the
+       touch size Material asks for, never under Apple's and Shopify's 44. */
     width: var(--fl-header-icon-width, 44px);
-    height: 44px;
+    height: var(--fl-header-icon-height, 44px);
     padding: 0;
     border: 0;
     border-radius: var(--radius-btn);
@@ -797,13 +752,13 @@
     align-items: center;
     justify-content: center;
     min-width: var(--fl-header-icon-width, 44px);
-    height: 44px;
+    height: var(--fl-header-icon-height, 44px);
     color: var(--color-ink);
   }
 
   .fl-header__account::part(signed-out-avatar) {
     width: var(--fl-header-icon-width, 44px);
-    height: 44px;
+    height: var(--fl-header-icon-height, 44px);
     padding: 0;
     border: 0;
     border-radius: var(--radius-btn);
@@ -1071,15 +1026,21 @@
     }
   }
 
-  /* Small phones: the account icon stays in the bar next to search, wishlist
-     and cart, so the icons give up some width (never height) to leave the
-     shop name about as much room as before, and a name that still does not
-     fit ends with an ellipsis instead of running under the icons. The
-     country / language globe is not among them: under 750px it moves to the
-     menu drawer (see the Markets rules below). */
+  /* Phones: every icon button is a 48 x 48 touch target (burger, search,
+     account, wishlist, cart). */
+  @media (max-width: 749px) {
+    .fl-header__bar {
+      --fl-header-icon-width: 48px;
+      --fl-header-icon-height: 48px;
+    }
+  }
+
+  /* Small phones: the icons keep their 48 x 48 size; the gaps shrink, and a
+     shop name that does not fit ends with an ellipsis instead of running
+     under the icons. The country / language globe is not among them: under
+     750px it moves to the menu drawer (see the Markets rules below). */
   @media (max-width: 419px) {
     .fl-header__bar {
-      --fl-header-icon-width: 40px;
       gap: 8px;
     }
 
@@ -1089,15 +1050,14 @@
     }
   }
 
-  /* The bar's own inline padding shrinks too: the icon buttons carry 8px of
-     inner space around their glyph, so the burger and cart glyphs still line
-     up with the 24px page margin, and "My Store" fits in full at 320px next
-     to the burger, search, account and cart. As a fifth icon the globe cut
-     it to "My…" at 360 and 320px (1.8.9): on phones it lives in the drawer. */
+  /* The bar's own inline padding shrinks too: the icon buttons carry inner
+     space around their glyph, so the burger and cart glyphs still line up
+     with the page margin. As a fifth icon the globe cut the shop name short
+     at 360 and 320px (1.8.9): on phones it lives in the drawer. */
   @media (max-width: 359px) {
     .fl-header__bar {
-      --fl-header-icon-width: 36px;
-      padding-inline: min(var(--page-margin), 16px);
+      gap: 8px;
+      padding-inline: min(var(--page-margin), 12px);
     }
   }
 
@@ -1185,6 +1145,11 @@
 {% javascript %}
   class FlHeader extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.nav = this.querySelector('.fl-header__nav');
       this.menu = this.nav ? this.nav.querySelector('.fl-header__menu') : null;
       if (this.nav && this.menu && 'ResizeObserver' in window) {
@@ -1203,7 +1168,7 @@
       this.dropdowns = Array.from(this.querySelectorAll('[data-dropdown]'));
 
       if (this.burger && this.drawer) {
-        this.burger.addEventListener('click', () => this.openDrawer());
+        this.burger.addEventListener('click', () => this.openDrawer(), { signal: this.flSignal });
         this.drawer.addEventListener('click', (event) => {
           if (event.target === this.drawer) {
             this.drawer.close();
@@ -1221,12 +1186,12 @@
           ) {
             this.drawer.close();
           }
-        });
+        }, { signal: this.flSignal });
         this.drawer.addEventListener('close', () => {
           this.burger.setAttribute('aria-expanded', 'false');
-        });
+        }, { signal: this.flSignal });
         this.querySelectorAll('[data-menu-close]').forEach((btn) => {
-          btn.addEventListener('click', () => this.drawer.close());
+          btn.addEventListener('click', () => this.drawer.close(), { signal: this.flSignal });
         });
       }
 
@@ -1236,23 +1201,23 @@
         dropdown.addEventListener('toggle', () => {
           if (summary) summary.setAttribute('aria-expanded', String(dropdown.open));
           if (dropdown.open) this.closeDropdowns(dropdown);
-        });
+        }, { signal: this.flSignal });
         dropdown.addEventListener('focusout', (event) => {
           if (!dropdown.open) return;
           if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
-        });
+        }, { signal: this.flSignal });
         // A link to a section of the page under the panel (/#lookbook on the
         // home page) loads nothing new: close the panel so the section shows.
         dropdown.addEventListener('click', (event) => {
           if (event.target.closest('a[href]')) dropdown.open = false;
-        });
+        }, { signal: this.flSignal });
         dropdown.addEventListener('keydown', (event) => {
           if (event.key === 'Escape' && dropdown.open) {
             event.preventDefault();
             dropdown.open = false;
             if (summary) summary.focus();
           }
-        });
+        }, { signal: this.flSignal });
       });
 
       this._onDocClick = (event) => {
@@ -1260,10 +1225,10 @@
           if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
         });
       };
-      document.addEventListener('click', this._onDocClick);
+      document.addEventListener('click', this._onDocClick, { signal: this.flSignal });
 
       this._onCartChange = (event) => this.updateCartCount(event);
-      document.addEventListener('fl:cart:change', this._onCartChange);
+      document.addEventListener('fl:cart:change', this._onCartChange, { signal: this.flSignal });
 
       // Back/forward from the browser's cache shows the count as it was. The
       // cart drawer re-reads the cart itself; without it (cart page setting,
@@ -1271,7 +1236,7 @@
       this._onPageShow = (event) => {
         if (event.persisted) this.resyncCount();
       };
-      window.addEventListener('pageshow', this._onPageShow);
+      window.addEventListener('pageshow', this._onPageShow, { signal: this.flSignal });
       const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       if (nav && nav.type === 'back_forward') this.resyncCount();
 
@@ -1284,11 +1249,13 @@
           const bottom = Math.max(0, Math.round(this.getBoundingClientRect().bottom));
           this.account.style.setProperty('--shopify-account-dialog-position-top', bottom + 'px');
         };
-        this.account.addEventListener('open', this._onAccountOpen, true);
+        this.account.addEventListener('open', this._onAccountOpen, { capture: true, signal: this.flSignal });
       }
     }
 
     disconnectedCallback() {
+
+      if (this.flListeners) this.flListeners.abort();
       if (this._resizeObserver) this._resizeObserver.disconnect();
       document.removeEventListener('click', this._onDocClick);
       document.removeEventListener('fl:cart:change', this._onCartChange);
@@ -1320,7 +1287,67 @@
         .catch(() => {});
     }
 
+    // The drawer menu, built once from the bar's menu (see the markup).
+    buildDrawerMenu() {
+      const target = this.querySelector('[data-drawer-menu]');
+      const source = this.querySelector('.fl-header__menu');
+      if (!target || !source || target.childElementCount > 0) return;
+      for (const item of source.children) {
+        const li = document.createElement('li');
+        const dropdown = item.querySelector(':scope > details');
+        if (dropdown) {
+          const details = document.createElement('details');
+          details.className = 'fl-header__drawer-details';
+          const summary = document.createElement('summary');
+          summary.classList.add('fl-header__drawer-link', 'fl-header__drawer-summary');
+          const sourceSummary = dropdown.querySelector(':scope > summary');
+          const label = document.createElement('span');
+          const sourceLabel = sourceSummary ? sourceSummary.querySelector('span') : null;
+          label.textContent = sourceLabel ? sourceLabel.textContent : sourceSummary ? sourceSummary.textContent.trim() : '';
+          summary.appendChild(label);
+          const caret = sourceSummary ? sourceSummary.querySelector('svg') : null;
+          if (caret) summary.appendChild(caret.cloneNode(true));
+          details.appendChild(summary);
+          const sub = document.createElement('ul');
+          sub.className = 'fl-header__drawer-sub';
+          for (const childItem of dropdown.querySelectorAll(':scope > .fl-header__panel > li')) {
+            const childLi = document.createElement('li');
+            const childLink = childItem.querySelector(':scope > a');
+            if (childLink) childLi.appendChild(this.drawerLink(childLink, 'fl-header__drawer-sublink'));
+            const group = childItem.querySelector(':scope > .fl-header__subgroup');
+            if (group) {
+              const nested = document.createElement('ul');
+              nested.classList.add('fl-header__drawer-sub', 'fl-header__drawer-sub--nested');
+              for (const grandLink of group.querySelectorAll(':scope > li > a')) {
+                const grandLi = document.createElement('li');
+                grandLi.appendChild(this.drawerLink(grandLink, 'fl-header__drawer-sublink', 'fl-header__drawer-sublink--nested'));
+                nested.appendChild(grandLi);
+              }
+              childLi.appendChild(nested);
+            }
+            sub.appendChild(childLi);
+          }
+          details.appendChild(sub);
+          li.appendChild(details);
+        } else {
+          const link = item.querySelector(':scope > a');
+          if (link) li.appendChild(this.drawerLink(link, 'fl-header__drawer-link'));
+        }
+        target.appendChild(li);
+      }
+    }
+
+    drawerLink(source, ...classNames) {
+      const link = document.createElement('a');
+      link.classList.add(...classNames);
+      link.href = source.getAttribute('href');
+      link.textContent = source.textContent.trim();
+      if (source.hasAttribute('aria-current')) link.setAttribute('aria-current', source.getAttribute('aria-current'));
+      return link;
+    }
+
     openDrawer() {
+      this.buildDrawerMenu();
       if (typeof this.drawer.showModal === 'function') {
         this.drawer.showModal();
       } else {

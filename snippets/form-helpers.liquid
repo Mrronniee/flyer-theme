@@ -1,0 +1,109 @@
+{% doc %}
+  Form behaviour shared by every form of the theme.
+
+  Validation messages: the browser's own bubbles speak the browser's
+  language, not the page's (an English browser on /fr shows "Please fill out
+  this field"). Each field the browser finds invalid gets a translated
+  message through setCustomValidity, chosen from the rule that failed (empty,
+  e-mail format, too short, under the minimum…), and the message is cleared
+  as soon as the visitor edits the field. The native constraints (required,
+  type, min, max) are kept, so the form still cannot be sent invalid.
+
+  Password fields: the show / hide button rendered by password-toggle is
+  revealed and switches the field between password and text.
+
+  @example
+  {% render 'form-helpers' %}
+{% enddoc %}
+
+<script>
+  (function () {
+    var messages = {
+      required: {{ 'general.forms.validation.required' | t | json }},
+      choice: {{ 'general.forms.validation.choice' | t | json }},
+      checkbox: {{ 'general.forms.validation.checkbox' | t | json }},
+      email: {{ 'general.forms.validation.email' | t | json }},
+      url: {{ 'general.forms.validation.url' | t | json }},
+      format: {{ 'general.forms.validation.format' | t | json }},
+      tooShort: {{ 'general.forms.validation.too_short' | t: min: '[min]' | json }},
+      tooLong: {{ 'general.forms.validation.too_long' | t: max: '[max]' | json }},
+      min: {{ 'general.forms.validation.min' | t: min: '[min]' | json }},
+      max: {{ 'general.forms.validation.max' | t: max: '[max]' | json }},
+      step: {{ 'general.forms.validation.step' | t: step: '[step]' | json }},
+      number: {{ 'general.forms.validation.number' | t | json }}
+    };
+
+    function messageFor(field) {
+      var v = field.validity;
+      var type = (field.getAttribute('type') || '').toLowerCase();
+      if (v.valueMissing) {
+        if (type === 'checkbox') return messages.checkbox;
+        if (type === 'radio' || field.tagName === 'SELECT') return messages.choice;
+        return messages.required;
+      }
+      if (v.badInput) return messages.number;
+      if (v.typeMismatch) return type === 'email' ? messages.email : type === 'url' ? messages.url : messages.format;
+      if (v.patternMismatch) return messages.format;
+      if (v.tooShort) return messages.tooShort.replace('[min]', field.minLength);
+      if (v.tooLong) return messages.tooLong.replace('[max]', field.maxLength);
+      if (v.rangeUnderflow) return messages.min.replace('[min]', field.min);
+      if (v.rangeOverflow) return messages.max.replace('[max]', field.max);
+      if (v.stepMismatch) return messages.step.replace('[step]', field.step);
+      return '';
+    }
+
+    // "invalid" does not bubble: it is caught on the way down.
+    document.addEventListener('invalid', function (event) {
+      var field = event.target;
+      if (!field || !field.validity || typeof field.setCustomValidity !== 'function') return;
+      // A message set by another script is left as it is.
+      if (field.validity.customError && !field.hasAttribute('data-fl-validity')) return;
+      if (field.hasAttribute('data-fl-validity')) field.setCustomValidity('');
+      var message = messageFor(field);
+      if (!message) return;
+      field.setCustomValidity(message);
+      field.setAttribute('data-fl-validity', '');
+    }, true);
+
+    function clearOwnMessage(event) {
+      var field = event.target;
+      if (!field || !field.hasAttribute || !field.hasAttribute('data-fl-validity')) return;
+      field.setCustomValidity('');
+      field.removeAttribute('data-fl-validity');
+    }
+    document.addEventListener('input', clearOwnMessage, true);
+    document.addEventListener('change', clearOwnMessage, true);
+
+    // A value changed by a script (a quantity stepper, a clamped price) fires
+    // no input event: before the browser checks a form being sent, the
+    // messages set here are taken off, so only the current values count.
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('button, input[type="submit"]') : null;
+      if (!button || !button.form || (button.type && button.type !== 'submit')) return;
+      var fields = button.form.elements;
+      for (var i = 0; i < fields.length; i++) {
+        if (fields[i].hasAttribute && fields[i].hasAttribute('data-fl-validity')) {
+          fields[i].setCustomValidity('');
+          fields[i].removeAttribute('data-fl-validity');
+        }
+      }
+    }, true);
+
+    function revealToggles() {
+      var toggles = document.querySelectorAll('[data-password-toggle][hidden]');
+      for (var i = 0; i < toggles.length; i++) toggles[i].hidden = false;
+    }
+    revealToggles();
+    document.addEventListener('shopify:section:load', revealToggles);
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-password-toggle]') : null;
+      if (!button) return;
+      var field = document.getElementById(button.getAttribute('aria-controls'));
+      if (!field) return;
+      var show = field.type === 'password';
+      field.type = show ? 'text' : 'password';
+      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+    });
+  })();
+</script>

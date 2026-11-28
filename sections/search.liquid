@@ -8,7 +8,15 @@
   <header class="fl-searchpage__head">
     <h1 class="fl-searchpage__title">{{ 'search.title' | t }}</h1>
 
-    <form action="{{ routes.search_url }}" method="get" role="search" class="fl-searchpage__form">
+    <form
+      action="{{ routes.search_url }}"
+      method="get"
+      role="search"
+      class="fl-searchpage__form"
+      data-search-update
+      data-section-id="{{ section.id }}"
+      data-results-count="{{ search.results_count }}"
+    >
       <label class="visually-hidden" for="FlSearchInput-{{ section.id }}">
         {{ 'search.title' | t }}
       </label>
@@ -20,7 +28,7 @@
         value="{{ search.terms | escape }}"
         placeholder="{{ 'search.placeholder' | t }}"
       >
-      <button type="submit" class="fl-btn fl-searchpage__submit">{{ 'search.submit' | t }}</button>
+      <button type="submit" class="fl-btn fl-searchpage__submit">{{ 'search.submit_button' | t }}</button>
     </form>
   </header>
 
@@ -85,7 +93,8 @@
           action: routes.search_url,
           clear_url: search_clear_url,
           wrapper_class: 'fl-searchpage__toolbar',
-          terms: search.terms
+          terms: search.terms,
+          section_id: section.id
         %}
       {%- endif -%}
 
@@ -169,6 +178,55 @@
             endfor
           -%}
 
+          {%- liquid
+            # Many results: the collections they come from are offered as a way
+            # to narrow down (up to four, in the order of the results). Under
+            # ten results the list is short enough to read whole.
+            assign related_handles = ''
+            assign related_count = 0
+            if search.results_count >= 10
+              for result in search.results
+                if result.object_type == 'product'
+                  for result_collection in result.collections
+                    if related_count >= 4
+                      break
+                    endif
+                    if result_collection.handle == 'all' or result_collection.handle == 'frontpage'
+                      continue
+                    endif
+                    assign related_key = ',' | append: result_collection.handle | append: ','
+                    if related_handles contains related_key
+                      continue
+                    endif
+                    assign related_handles = related_handles | append: related_key
+                    assign related_count = related_count | plus: 1
+                  endfor
+                endif
+              endfor
+            endif
+          -%}
+          {%- if related_count > 0 -%}
+            <nav class="fl-searchpage__related" aria-labelledby="FlSearchRelated-{{ section.id }}">
+              <h2 class="fl-eyebrow fl-searchpage__related-title" id="FlSearchRelated-{{ section.id }}">
+                {{- 'search.related_collections' | t -}}
+              </h2>
+              <ul class="fl-searchpage__related-list" role="list">
+                {%- assign related_list = related_handles | split: ',' -%}
+                {%- for related_handle in related_list -%}
+                  {%- if related_handle == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign related_collection = collections[related_handle] -%}
+                  {%- if related_collection.url != blank -%}
+                    <li>
+                      <a class="fl-btn fl-btn--secondary" href="{{ related_collection.url }}">
+                        {{- related_collection.title | escape -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+
           {%- if has_products -%}
             <div class="fl-searchpage__group">
               {%- if has_other -%}
@@ -189,11 +247,11 @@
                     {%- assign product_rank = product_rank | plus: 1 -%}
                     <li class="fl-searchpage__cell">
                       {%- if product_rank == 1 -%}
-                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true %}
+                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true, view_context: 'search' %}
                       {%- elsif product_rank <= 2 -%}
-                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager' %}
+                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', view_context: 'search' %}
                       {%- else -%}
-                        {% render 'product-card', product: result, heading_level: 'h2' %}
+                        {% render 'product-card', product: result, heading_level: 'h2', view_context: 'search' %}
                       {%- endif -%}
                     </li>
                   {%- endif -%}
@@ -276,6 +334,19 @@
 </div>
 
 {% stylesheet %}
+  .fl-searchpage__related {
+    margin-block-end: 32px;
+  }
+
+  .fl-searchpage__related-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .fl-searchpage {
     padding-block: 48px 80px;
   }

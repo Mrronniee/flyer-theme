@@ -94,6 +94,19 @@
     // clearing now keeps a foreign error from ever being shown.
     if (sent) clearForeignReplies(sent);
 
+    // A page that comes back with errors says so first in its title, the
+    // first thing a screen reader announces on load. Replayed when the theme
+    // editor reloads a section that holds a form.
+    var errorTitle = {{ 'general.forms.error_title' | t: title: '[title]' | json }};
+    var errorStart = errorTitle.split('[title]')[0];
+    function markErrorTitle() {
+      if (!document.querySelector('.fl-form-status--error')) return;
+      if (errorStart && document.title.indexOf(errorStart) === 0) return;
+      document.title = errorTitle.replace('[title]', document.title);
+    }
+    markErrorTitle();
+    document.addEventListener('shopify:section:load', markErrorTitle);
+
     if (document.readyState === 'complete') {
       focusSummary(sent);
     } else {

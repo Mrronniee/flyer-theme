@@ -93,8 +93,8 @@
           with the field's own visible label instead.
         {%- endcomment -%}
         {%- if form.errors -%}
-          <div id="FlCommentErrors" class="fl-form-status fl-form-status--error" role="alert" tabindex="-1" data-autofocus>
-            <p>{{ 'contact.form.error' | t }}</p>
+          <div id="FlCommentErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
+            <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
             <ul class="fl-form-status__list">
               {%- for field in form.errors -%}
                 {%- liquid
@@ -224,7 +224,7 @@
             <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
           {%- endif -%}
         </p>
-        <button type="submit" class="fl-btn">{{ 'blog.comment_form.submit' | t }}</button>
+        <button type="submit" class="fl-btn">{{ 'blog.comment_form.submit_button' | t }}</button>
       {%- endform -%}
     </section>
   {%- endif -%}

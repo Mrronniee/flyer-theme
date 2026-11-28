@@ -54,6 +54,9 @@
 {%- endcomment -%}
 {%- if feat_product != blank or request.design_mode -%}
 <fl-featured-product
+  data-product-id="{{ feat_product.id }}"
+  data-product-handle="{{ feat_product.handle }}"
+  data-product-title="{{ feat_product.title | escape }}"
   class="fl-featprod full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
@@ -145,7 +148,7 @@
                       if forloop.first
                         assign media_hidden = false
                       endif
-                      render 'media-player', media: media, priority: media_first, hidden: media_hidden
+                      render 'media-player', media: media, priority: media_first, hidden: media_hidden, product_title: feat_product.title
                     -%}
                   {%- endif -%}
                 </div>
@@ -242,7 +245,7 @@
                   <div class="fl-featprod__block" {{ block.shopify_attributes }}>
                     {%- for option in feat_product.options_with_values -%}
                       {%- assign option_loop_index = forloop.index -%}
-                      <fieldset class="fl-featprod__option" data-option-fieldset>
+                      <fieldset class="fl-featprod__option" data-option-fieldset data-option-name="{{ option.name | escape }}">
                         <legend class="fl-featprod__legend">
                           {{ 'general.label_colon' | t: label: option.name }}
                           <span class="fl-featprod__legend-value" data-option-value>
@@ -263,6 +266,11 @@
                               {% endif %}
                             >
                             <label class="fl-featprod__value" for="{{ input_id }}">
+                              {%- if value.swatch.image -%}
+                                <span class="fl-featprod__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22, widths: '32, 64', sizes: '22px', class: 'fl-featprod__swatch-img' }}</span>
+                              {%- elsif value.swatch.color -%}
+                                <span class="fl-featprod__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                              {%- endif -%}
                               {{ value | escape }}
                               <span class="visually-hidden" data-value-status></span>
                             </label>
@@ -337,7 +345,7 @@
                       {% if current_variant.quantity_rule.max != nil %}
                         max="{{ current_variant.quantity_rule.max }}"
                       {% endif %}
-                      aria-describedby="FeaturedQuantityRules-{{ section.id }}"
+                      aria-describedby="FeaturedQuantityRules-{{ section.id }} FeaturedQuantity-{{ section.id }}-error"
                       inputmode="numeric"
                       autocomplete="off"
                       form="{{ form_id }}"
@@ -354,6 +362,7 @@
                   </div>
                   {%- assign quantity_rules_id = 'FeaturedQuantityRules-' | append: section.id -%}
                   {% render 'quantity-rules', variant: current_variant, id: quantity_rules_id %}
+                  <p class="fl-field__error" id="FeaturedQuantity-{{ section.id }}-error" data-qty-error hidden></p>
                 </div>
 
               {%- when 'buy_buttons' -%}
@@ -465,6 +474,7 @@
     {%- endif -%}
   </div>
 </fl-featured-product>
+{% render 'model-xr', product: feat_product %}
 {%- endif -%}
 
 {% stylesheet %}
@@ -606,6 +616,7 @@
 
   .fl-featprod__value {
     display: inline-flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     min-width: 44px;
@@ -660,6 +671,7 @@
   /* --- Quantity stepper --- */
   .fl-featprod__qty {
     display: inline-flex;
+    gap: 8px;
     align-items: stretch;
     overflow: hidden;
     border: 1px solid var(--color-control-border);
@@ -768,6 +780,25 @@
     }
 
   }
+
+  /* Colour or pattern of a value (Shopify swatch), next to its name, which
+     stays the accessible name. Kept as is in forced colours. */
+  .fl-featprod__swatch {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    forced-color-adjust: none;
+  }
+
+  .fl-featprod__swatch-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -776,6 +807,11 @@
       'fl-featured-product',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.form = this.querySelector('[data-product-form]');
           this.variantInput = this.querySelector('[data-variant-input]');
           if (this.variantInput) this.variantInput.disabled = false;
@@ -798,7 +834,7 @@
 
           this.fieldsets = Array.from(this.querySelectorAll('[data-option-fieldset]'));
           this.fieldsets.forEach((fieldset) => {
-            fieldset.addEventListener('change', () => this.onOptionChange());
+            fieldset.addEventListener('change', () => this.onOptionChange(), { signal: this.flSignal });
           });
           if (this.fieldsets.length) this.refreshCombos();
 
@@ -808,6 +844,8 @@
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this._onCartChange) document.removeEventListener('fl:cart:change', this._onCartChange);
           window.clearTimeout(this._revertTimer);
         }
@@ -923,6 +961,17 @@
 
         onOptionChange() {
           const variant = this.currentVariant();
+          // shopify:product:select from the product element.
+          if (window.flEvents) {
+            const values = this.selectedOptions();
+            window.flEvents
+              .productSelect(
+                this,
+                { id: this.dataset.productId, title: this.dataset.productTitle, handle: this.dataset.productHandle },
+                this.fieldsets.map((fieldset, i) => ({ name: fieldset.dataset.optionName || '', value: values[i] || '' }))
+              )
+              .resolveWith(variant);
+          }
           this.refreshCombos();
           this.updatePrice(variant);
           this.updateButton(variant);

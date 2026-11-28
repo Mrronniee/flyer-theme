@@ -43,6 +43,8 @@
   assign card_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: card_sizes_cap | append: 'px, (max-width: 749px) ' | append: sizes_mobile | append: ', (max-width: 989px) calc((100vw - ' | append: card_inset_tablet | append: 'px) / 3), calc((100vw - ' | append: card_inset | append: 'px) / ' | append: cols_count | append: ')'
 -%}
 
+{%- comment -%} shopify:collection:view, once per load. {%- endcomment -%}
+<fl-view-event view-event-payload='{{ collection | standard_event_data: 'view' | escape }}'></fl-view-event>
 <div
   class="fl-collection"
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
@@ -96,10 +98,11 @@
     action: collection.url,
     count_text: count_text,
     clear_url: clear_url,
-    wrapper_class: 'fl-collection__toolbar'
+    wrapper_class: 'fl-collection__toolbar',
+    section_id: section.id
   %}
 
-  {%- paginate collection.products by 24 -%}
+  {%- paginate collection.products by section.settings.products_per_page -%}
     {%- if collection.products.size == 0 -%}
       <div class="fl-collection__empty">
         {%- if active_count > 0 -%}
@@ -150,17 +153,35 @@
               sizes: card_sizes,
               heading_level: 'h2',
               loading: 'eager',
-              priority: true
+              priority: true,
+              view_context: 'collection'
             %}
           {%- elsif forloop.index <= eager_count -%}
-            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager' %}
+            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager', view_context: 'collection' %}
           {%- else -%}
-            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2' %}
+            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', view_context: 'collection' %}
           {%- endif -%}
         {%- endfor -%}
       </div>
 
-      {%- if paginate.pages > 1 -%}
+      {%- comment -%}
+        Load more: a real link to the next page, so it still works without
+        JavaScript; with it, the next products are added under the grid, the
+        address follows (Back returns to it) and the count is announced.
+      {%- endcomment -%}
+      {%- if section.settings.pagination_style == 'load_more' -%}
+        {%- if paginate.next -%}
+          {%- assign shown_count = paginate.current_offset | plus: collection.products.size -%}
+          <fl-load-more class="fl-load-more" data-section-id="{{ section.id }}" data-total="{{ paginate.items }}" data-shown-template="{{ 'collections.general.products_shown' | t: shown: '[shown]', total: '[total]' }}">
+            <p class="fl-load-more__count" role="status" data-load-more-status>
+              {{- 'collections.general.products_shown' | t: shown: shown_count, total: paginate.items -}}
+            </p>
+            <a class="fl-btn fl-btn--secondary fl-load-more__btn" href="{{ paginate.next.url }}" data-load-more>
+              {{- 'collections.general.load_more' | t -}}
+            </a>
+          </fl-load-more>
+        {%- endif -%}
+      {%- elsif paginate.pages > 1 -%}
         {%- assign current_page_str = paginate.current_page | append: '' -%}
         <nav class="fl-pagination" aria-label="{{ 'general.pagination.label' | t }}">
           {%- if paginate.previous -%}
@@ -275,6 +296,128 @@
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     box-shadow: 0 8px 40px rgb(0 0 0 / 12%);
+  }
+
+  /* Filter sheet parts: phones only (see the 749px query below). */
+  .fl-toolbar__sheet-head,
+  .fl-toolbar__sheet-foot {
+    display: none;
+  }
+
+  .fl-toolbar__sheet-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-inline-end: -12px;
+    padding: 0;
+    color: var(--color-ink);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fl-toolbar__float[hidden] {
+    display: none;
+  }
+
+  .fl-facet__swatch {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    /* The colour is the information: forced colours must not repaint it. */
+    forced-color-adjust: none;
+  }
+
+  .fl-facet__swatch-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* A filter or a sort just sent: the grid dims until the next page shows. */
+  .fl-product-grid.is-loading {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .fl-toolbar.is-loading {
+    cursor: progress;
+  }
+
+  @media (max-width: 749px) {
+    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] > .fl-toolbar__facets {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] .fl-toolbar__sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      margin-inline: -16px;
+      padding-inline: 16px;
+      background: var(--color-bg);
+      border-block-end: 1px solid var(--color-line);
+    }
+
+    .fl-toolbar__sheet-title {
+      font-weight: 600;
+    }
+
+    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] .fl-toolbar__sheet-foot {
+      position: sticky;
+      bottom: 0;
+      display: block;
+      margin-block-start: auto;
+      margin-inline: -16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: var(--color-bg);
+      border-block-start: 1px solid var(--color-line);
+    }
+
+    .fl-toolbar__show {
+      width: 100%;
+    }
+
+    /* One button applies everything in the sheet. */
+    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline) .fl-facet__apply,
+    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline) .fl-facet__price-apply {
+      display: none;
+    }
+
+    .fl-toolbar__float {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 50%;
+      z-index: 150;
+      transform: translateX(-50%);
+      box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+    }
+
+    html.fl-facets-sheet-open {
+      overflow: hidden;
+    }
   }
 
   .fl-facet {
@@ -604,7 +747,81 @@
   .fl-collection__app {
     margin-block-end: 24px;
   }
+
+  .fl-load-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-block-start: 40px;
+  }
+
+  .fl-load-more__count {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .fl-load-more__btn[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.6;
+  }
 {% endstylesheet %}
+
+{% javascript %}
+  class FlLoadMore extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) return;
+      this.ready = true;
+      this.link = this.querySelector('[data-load-more]');
+      this.status = this.querySelector('[data-load-more-status]');
+      if (this.link) this.link.addEventListener('click', (event) => this.load(event));
+    }
+
+    async load(event) {
+      const grid = this.closest('.fl-collection')?.querySelector('.fl-collection__grid') || document.querySelector('.fl-collection__grid');
+      if (!grid || !this.link || this.busy) return;
+      event.preventDefault();
+      this.busy = true;
+      this.link.setAttribute('aria-busy', 'true');
+      const pageUrl = new URL(this.link.href, window.location.origin);
+      const fetchUrl = new URL(pageUrl);
+      fetchUrl.searchParams.set('section_id', this.dataset.sectionId);
+      try {
+        const response = await fetch(fetchUrl.toString());
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const freshGrid = doc.querySelector('.fl-collection__grid');
+        const cards = freshGrid ? Array.from(freshGrid.children) : [];
+        for (const card of cards) grid.appendChild(document.adoptNode(card));
+        // One history entry per page added: Back returns here.
+        history.pushState({ flLoadMore: true }, '', pageUrl.pathname + pageUrl.search);
+        const nextLink = doc.querySelector('[data-load-more]');
+        const shown = grid.children.length;
+        if (this.status && this.dataset.shownTemplate) {
+          this.status.textContent = this.dataset.shownTemplate.replace('[shown]', shown).replace('[total]', this.dataset.total);
+        }
+        // The keyboard lands on the first product just added.
+        const firstLink = cards.length ? cards[0].querySelector('a[href]') : null;
+        if (firstLink) firstLink.focus({ preventScroll: false });
+        if (nextLink) {
+          this.link.href = nextLink.getAttribute('href');
+        } else {
+          this.link.remove();
+          this.link = null;
+        }
+      } catch (error) {
+        // The link still leads to the next page.
+        window.location.href = pageUrl.toString();
+      } finally {
+        this.busy = false;
+        if (this.link) this.link.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  if (!customElements.get('fl-load-more')) customElements.define('fl-load-more', FlLoadMore);
+{% endjavascript %}
 
 {% schema %}
 {
@@ -674,6 +891,31 @@
         }
       ],
       "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:labels.products_per_page",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:labels.load_more_button"
+        },
+        {
+          "value": "numbered",
+          "label": "t:labels.page_numbers"
+        }
+      ],
+      "default": "load_more"
     },
     {
       "type": "header",

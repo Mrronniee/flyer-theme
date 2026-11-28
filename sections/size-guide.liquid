@@ -133,7 +133,7 @@
 
   .fl-size-guide__units {
     display: flex;
-    gap: 4px;
+    gap: 8px;
     margin: 0 0 16px;
     padding: 0;
     border: 0;
@@ -228,14 +228,23 @@
 {% javascript %}
   class FlSizeGuide extends HTMLElement {
     connectedCallback() {
+      // Listeners set here are removed together on disconnect, so a
+      // re-inserted element never stacks a second copy of them.
+      if (this.flListeners) this.flListeners.abort();
+      this.flListeners = new AbortController();
+      this.flSignal = this.flListeners.signal;
       this.units = this.querySelector('[data-units]');
       if (!this.units) return;
       this.units.hidden = false;
       this.querySelectorAll('.fl-size-guide__sep').forEach((el) => {
         el.hidden = true;
       });
-      this.units.addEventListener('change', () => this.apply());
+      this.units.addEventListener('change', () => this.apply(), { signal: this.flSignal });
       this.apply();
+    }
+
+    disconnectedCallback() {
+      if (this.flListeners) this.flListeners.abort();
     }
 
     apply() {

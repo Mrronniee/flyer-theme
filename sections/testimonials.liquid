@@ -365,6 +365,11 @@
       'fl-testimonials',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.track = this.querySelector('[data-track]');
           this.prev = this.querySelector('[data-prev]');
           this.next = this.querySelector('[data-next]');
@@ -374,8 +379,8 @@
           if (this.items.length < 2) return;
 
           this.classList.add('is-enhanced');
-          this.prev.addEventListener('click', () => this.step(-1));
-          this.next.addEventListener('click', () => this.step(1));
+          this.prev.addEventListener('click', () => this.step(-1), { signal: this.flSignal });
+          this.next.addEventListener('click', () => this.step(1), { signal: this.flSignal });
           // One update per frame while the row scrolls, not one per event.
           this.frame = 0;
           this.track.addEventListener(
@@ -387,9 +392,13 @@
                 this.update();
               });
             },
-            { passive: true }
+            { signal: this.flSignal, passive: true }
           );
           this.update();
+        }
+
+        disconnectedCallback() {
+          if (this.flListeners) this.flListeners.abort();
         }
 
         step(direction) {

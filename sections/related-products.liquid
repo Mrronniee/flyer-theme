@@ -37,7 +37,7 @@
         </div>
         <div class="fl-product-grid" style="--grid-cols: 4; --grid-cols-tablet: 3; --grid-cols-mobile: 2">
           {%- for rec in recommendations.products -%}
-            {% render 'product-card', product: rec %}
+            {% render 'product-card', product: rec, view_context: 'recommendation' %}
           {%- endfor -%}
         </div>
       </div>

@@ -21,6 +21,20 @@
   endif
 -%}
 
+{%- comment -%}
+  No end date, no countdown: the urgency heading would promise a deadline that
+  does not exist. Customers see nothing; the theme editor shows the merchant
+  what to set.
+{%- endcomment -%}
+{%- if end_date == blank -%}
+  {%- if request.design_mode -%}
+    <section class="fl-countdown full-width color-{{ section.settings.color_scheme }}" style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px">
+      <div class="fl-countdown__inner">
+        <p class="fl-countdown__setup">{{ 'sections.countdown.needs_end_date' | t }}</p>
+      </div>
+    </section>
+  {%- endif -%}
+{%- else -%}
 <section
   class="fl-countdown full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
@@ -81,17 +95,16 @@
         </p>
       {%- endif -%}
 
-      {%- if end_date != blank -%}
-        <noscript>
-          <p class="fl-countdown__noscript">
-            {%- capture end_label -%}{%- render 'date-long', date: end_date -%}{%- endcapture -%}
-            {{ 'sections.countdown.ends_on' | t: date: end_label }}
-          </p>
-        </noscript>
-      {%- endif -%}
+      <noscript>
+        <p class="fl-countdown__noscript">
+          {%- capture end_label -%}{%- render 'date-long', date: end_date -%}{%- endcapture -%}
+          {{ 'sections.countdown.ends_on' | t: date: end_label }}
+        </p>
+      </noscript>
     </fl-countdown>
   </div>
 </section>
+{%- endif -%}
 
 {%- if section.settings.hide_when_expired and end_date != blank -%}
   {%- comment -%}

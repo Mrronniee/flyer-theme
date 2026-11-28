@@ -264,6 +264,11 @@
       'fl-announcement-bar',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.messages = Array.from(this.querySelectorAll('[data-announcement]'));
           this.rotator = this.querySelector('[data-rotator]');
           if (this.messages.length < 2) return;
@@ -290,18 +295,18 @@
             }
             this.syncToggle();
           };
-          this.reducedMotion.addEventListener('change', this.onMotionChange);
+          this.reducedMotion.addEventListener('change', this.onMotionChange, { signal: this.flSignal });
 
           const prev = this.querySelector('[data-prev]');
           const next = this.querySelector('[data-next]');
           if (prev) prev.addEventListener('click', () => {
             this.stopForGood();
             this.step(-1);
-          });
+          }, { signal: this.flSignal });
           if (next) next.addEventListener('click', () => {
             this.stopForGood();
             this.step(1);
-          });
+          }, { signal: this.flSignal });
 
           if (this.toggle) {
             this.toggle.addEventListener('click', () => {
@@ -312,16 +317,16 @@
                 this.play();
               }
               this.syncToggle();
-            });
+            }, { signal: this.flSignal });
           }
 
           // Hover or focus stops the rotation for good: only the rotation
           // button starts it again.
-          this.addEventListener('mouseenter', () => this.stopForGood());
+          this.addEventListener('mouseenter', () => this.stopForGood(), { signal: this.flSignal });
           this.addEventListener('focusin', (event) => {
             if (this.toggle && event.target === this.toggle) return;
             this.stopForGood();
-          });
+          }, { signal: this.flSignal });
 
           if (window.Shopify && window.Shopify.designMode) {
             this.onBlockSelect = (event) => {
@@ -334,8 +339,8 @@
             this.onBlockDeselect = (event) => {
               if (this.messages.indexOf(event.target) > -1) this.play();
             };
-            document.addEventListener('shopify:block:select', this.onBlockSelect);
-            document.addEventListener('shopify:block:deselect', this.onBlockDeselect);
+            document.addEventListener('shopify:block:select', this.onBlockSelect, { signal: this.flSignal });
+            document.addEventListener('shopify:block:deselect', this.onBlockDeselect, { signal: this.flSignal });
           }
 
           // A hidden tab rotates for nobody: pause, then resume on return.
@@ -347,13 +352,15 @@
               this.play();
             }
           };
-          document.addEventListener('visibilitychange', this.onVisibility);
+          document.addEventListener('visibilitychange', this.onVisibility, { signal: this.flSignal });
 
           this.play();
           this.syncToggle();
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this.timer) clearInterval(this.timer);
           if (this.onVisibility) document.removeEventListener('visibilitychange', this.onVisibility);
           if (this.reducedMotion && this.onMotionChange) {

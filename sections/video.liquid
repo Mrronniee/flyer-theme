@@ -327,17 +327,24 @@
       'fl-video',
       class extends HTMLElement {
         connectedCallback() {
+          // Listeners set here are removed together on disconnect, so a
+          // re-inserted element never stacks a second copy of them.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.flSignal = this.flListeners.signal;
           this.button = this.querySelector('[data-play]');
           this.stage = this.querySelector('[data-stage]');
           this.template = this.querySelector('template');
           if (!this.button || !this.stage || !this.template) return;
 
           this.onClick = () => this.load();
-          this.button.addEventListener('click', this.onClick);
+          this.button.addEventListener('click', this.onClick, { signal: this.flSignal });
           this.classList.add('is-enhanced');
         }
 
         disconnectedCallback() {
+
+          if (this.flListeners) this.flListeners.abort();
           if (this.button && this.onClick) this.button.removeEventListener('click', this.onClick);
         }
 
