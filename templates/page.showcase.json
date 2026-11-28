@@ -320,28 +320,24 @@
         "collapsible_row_1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Shipping and returns",
             "row_content": "<p>Delivery times and return conditions depend on your country. The store’s policy pages give the details.</p>"
           }
         },
         "collapsible_row_2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Sizing",
             "row_content": "<p>Each product page lists measurements in centimeters and inches. Between two sizes, take the larger one for a relaxed fit.</p>"
           }
         },
         "collapsible_row_3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Care",
             "row_content": "<p>Wash cold, inside out, and dry flat to keep colors and shape.</p>"
           }
         },
         "collapsible_row_4": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Payment",
             "row_content": "<p>The payment methods available in your country are shown at checkout. Every payment is encrypted.</p>"
           }
         }

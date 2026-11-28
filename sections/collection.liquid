@@ -464,10 +464,13 @@
     padding: 0;
   }
 
+  /* The whole row is the target of a filter value (box or swatch inside):
+     44 x 44 at least. */
   .fl-facet__option {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 44px;
     min-height: 44px;
     cursor: pointer;
   }

@@ -103,7 +103,7 @@
       "contact_notice": "{{ shop }} uses these details only to reply to your message",
       "account_notice": "{{ shop }} uses these details to create and manage your account",
       "comment_notice": "{{ shop }} uses these details to publish and moderate your comment. Your email address is never shown.",
-      "error_title": "Error: {{ title }}",
+      "error_title": "Error: {{ title }}, check the highlighted fields",
       "show_password": "Show password",
       "validation": {
         "required": "Fill in this field",

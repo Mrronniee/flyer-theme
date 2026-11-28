@@ -105,7 +105,7 @@
       "contact_notice": "{{ shop }} utilise ces informations uniquement pour répondre à votre message.",
       "account_notice": "{{ shop }} utilise ces informations pour créer et gérer votre compte.",
       "comment_notice": "{{ shop }} utilise ces informations pour publier et modérer votre commentaire. Votre adresse électronique n’est jamais affichée.",
-      "error_title": "Erreur : {{ title }}",
+      "error_title": "Erreur : {{ title }}, vérifiez les champs signalés",
       "show_password": "Afficher le mot de passe",
       "validation": {
         "required": "Remplissez ce champ",
