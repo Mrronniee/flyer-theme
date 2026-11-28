@@ -1706,7 +1706,11 @@
       "etat": "corrige",
       "ou": "sections/countdown.liquid:367",
       "commit": "b7ebe78",
-      "raison": "B1 : un marchand qui avait coché « Hide section once expired » garde son choix : l'id hide_when_expired est rétabli avec son sens (countdown.liquid:57 et :96), libellé positif conforme à L0393 ; ids de 9ad5fbc absents de main : avant 2 (hide_when_expired, show_kiosk_credit), après 1 (show_kiosk_credit, retrait voulu, « Important: » au CHANGELOG 1.11.1 avec l'étape : rien à faire). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+      "raison": "B1 : un marchand qui avait coché « Hide section once expired » garde son choix : l'id hide_when_expired est rétabli avec son sens (countdown.liquid:57 et :96), libellé positif conforme à L0393 ; ids de 9ad5fbc absents de main : avant 2 (hide_when_expired, show_kiosk_credit), après 1 (show_kiosk_credit, retrait voulu, « Important: » au CHANGELOG 1.11.1 avec l'étape : rien à faire). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json. Fichier de cette correction (demande 914482e8) : locales/en.default.schema.json:404 : libellé de l'éditeur du réglage hide_when_expired rétabli, clé labels.show_only_until_the_offer_ends « Show only until the offer ends » à la place de labels.show_section_after_it_ends (lue par sections/countdown.liquid:368 ; traduction française à locales/fr.schema.json:404, même commit b7ebe78). Avant (049c97e) : id show_when_expired, sens inversé, choix du marchand perdu à la mise à jour ; après : id de la 1.10.10 et libellé positif (L0393) ; contrôle du code complet au commit 68becc1 : « libelles de l editeur traduits (t:) » et « cles de traduction resolues » OK, 0 ECHEC, aucune ligne L0393.",
+      "mesure_sur": [
+        "locales/en.default.schema.json:404",
+        "locales/fr.schema.json:404"
+      ]
     },
     {
       "id": "audit-theme-editeur-checker-valeurs-defaut@1.11.0-049c97e-20261127",
