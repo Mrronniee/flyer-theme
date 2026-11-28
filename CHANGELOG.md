@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.11.1 - 2026-11-28
+
+### Changed
+- Important: 1.11.0 removed the footer's theme credit setting, a link to the
+  theme's developer. After updating there is nothing to set again: the link is
+  gone and your other footer settings are kept.
+
+### Fixed
+- **Countdown**: the setting that hides the section once the offer ends keeps
+  the identifier it had in 1.10, so a choice made before 1.11.0 carries over
+  again; in the editor it reads "Show only until the offer ends".
+- **Keyboard**: the slideshow controls sit at the top of the slides, so the
+  focus moves down the slideshow in reading order. A dialog opened over the
+  search or the cart drawer keeps the keyboard, and closing it brings the
+  focus back to the search.
+- **Valid HTML**: the header's no-JavaScript rules move from a style element
+  inside noscript to the stylesheet.
+- **Images**: the collection list fetches the right image size in its swipe
+  row on phones, and the search page and the featured collection load only
+  a phone's first row of cards eagerly.
+- **French storefront**: a non-breaking space between a number and its unit of
+  time ("30 jours", "2 heures").
+
 ## 1.11.0 - 2026-11-27
 
 ### Added

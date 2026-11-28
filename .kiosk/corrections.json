@@ -1658,6 +1658,174 @@
       "mesure_sur": [
         "sections/lookbook.liquid:251"
       ]
+    },
+    {
+      "id": "audit-theme-bilingue-checker-resume@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "locales/fr.json:154",
+      "commit": "f1eaed1",
+      "raison": "ALERTE A1 : 8 espaces ordinaires U+0020 entre un nombre et une unité de temps (fr.json:154, 501, 502, 505, 506, 509, 510 ; fr.schema.json:32). Corrigé : U+00A0. Mesure, la même que l'audit (relecture octet par octet des trois fichiers français) : avant 8, après 0 nombre suivi d'une espace ordinaire puis d'une unité ; contrôle du code complet 0 ECHEC. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "locales/fr.schema.json:32"
+      ]
+    },
+    {
+      "id": "audit-theme-bilingue-checker-francais-reel@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "locales/fr.json:154",
+      "commit": "f1eaed1",
+      "raison": "Même défaut A1 (francais-reel) : U+00A0 entre le nombre et l'unité de temps dans fr.json:154, 501-510 et fr.schema.json:32 ; relecture des fichiers français : 8 avant, 0 après. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "locales/fr.schema.json:32"
+      ]
+    },
+    {
+      "id": "audit-theme-bilingue-checker-typographie-fr@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "locales/fr.json:154",
+      "commit": "f1eaed1",
+      "raison": "Même défaut A1 (typographie-fr) : insécable entre le nombre et l'unité (« 30 jours », « {{ count }} heures », « 24 heures ») ; relecture de fr.json, fr.schema.json et .kiosk/contenu-fr.json : 8 avant, 0 après. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "locales/fr.schema.json:32"
+      ]
+    },
+    {
+      "id": "audit-theme-editeur-checker-resume@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/countdown.liquid:367",
+      "commit": "b7ebe78",
+      "raison": "B1 : identifiant hide_when_expired de la 1.10.10 rétabli (même sens, défaut false), libellé « Show only until the offer ends » ; comparaison id par id des schémas 9ad5fbc → main : avant 2 ids supprimés, après 1 seul, show_kiosk_credit, retiré exprès (crédit du développeur, T0002) et annoncé par « Important: » au CHANGELOG 1.11.1. A1 : fausse alerte de l'outil (collapsible-content.liquid:36, boucle de comptage). A2 : démo — pages/showcase, collection-list avec flyer-essentials et coming-soon et swipe_on_mobile, rail rendu (2 boutons). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "audit-theme-editeur-checker-editeur-mise-a-jour@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/countdown.liquid:367",
+      "commit": "b7ebe78",
+      "raison": "B1 : un marchand qui avait coché « Hide section once expired » garde son choix : l'id hide_when_expired est rétabli avec son sens (countdown.liquid:57 et :96), libellé positif conforme à L0393 ; ids de 9ad5fbc absents de main : avant 2 (hide_when_expired, show_kiosk_credit), après 1 (show_kiosk_credit, retrait voulu, « Important: » au CHANGELOG 1.11.1 avec l'étape : rien à faire). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "audit-theme-editeur-checker-valeurs-defaut@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "defaut_outil",
+      "ou": "sections/collapsible-content.liquid:36",
+      "commit": "980b2e2",
+      "raison": "L'ALERTE « aide de l editeur cachee en boutique, section vide expliquee » (aide_editeur_section_vide.py) relève la ligne 36 = « assign faq_rows = 0 », début d'une boucle de comptage dans {% liquid %} qui n'écrit rien ; la section est gardée par « if has_rows or request.design_mode » (ligne 59), les rangées du préréglage ont un row_content par défaut, et la démo sert 4 rangées pleines ; acceptée au registre (alertes_code_acceptees)."
+    },
+    {
+      "id": "audit-theme-a11y-auditor-resume@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/slideshow.liquid:433",
+      "commit": "8a1ae75",
+      "raison": "A1 : barre de commandes du diaporama en haut (top: 12px). Mesure ciblée a11y.cjs (origin/main f68d6b2) sur pages/showcase, EN et FR, à 1440 et 390 : sautsArriere 0 sur les 4 relevés (avant, 049c97e : remontée de 236 px à 1440 et de 219 px à 390, pastille → flèche précédente, 6 sauts), cycle Tab complet jusqu'au body, 46 arrêts à 1440 et 42 à 390, nonAtteints 0, ciblesSous24 0, contrasteMin 4,74:1 (geste voisin : tout le cycle de la page). A2 : Mesure ciblée sur le HTML servi par la démo (pot de cookies, schema_version 1.11.0 relu) : /en/pages/showcase, /en, / et /en/collections/all — 0 <noscript> du corps qui contienne un <style> (avant, 049c97e : 1 par page, sections/header.liquid:76-99, html-validate element-permitted-content sur 7 pages) ; les règles html:not(.js) .fl-header__burger, __nav, __loc et __js-only sont dans la feuille compilée servie (compiled_assets/styles.css). A3 : Mesure ciblée interactions.cjs --gestes=superposes,calques sur collections/flyer-essentials (EN, 1440) et l'accueil (FR, 1440), au commit 980b2e2 envoyé sur la démo : recherche ouverte puis aperçu rapide (dialog modal) ouvert au-dessus → 20 Tab, 7 arrêts distincts, 17 dans l'aperçu, focus_fige false (avant, 049c97e : 1 seul arrêt, focus figé) ; 1er Échap ferme l'aperçu et rend le focus au champ #FlSearchOverlayInput (focus_dans_a true ; à 393d9c8 il partait sur button.fl-card__qv sous la recherche, superposes-focus-perdu, corrigé en 980b2e2) ; 2e Échap ferme la recherche et rend le focus au bouton Search ; defauts null ; geste voisin : chaque calque de l'en-tête et chaque aperçu ouvert, piège et Échap sans défaut. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "sections/header.liquid:1163",
+        "snippets/search-overlay.liquid:424",
+        "sections/cart-drawer.liquid:1107"
+      ]
+    },
+    {
+      "id": "audit-theme-a11y-auditor-clavier@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/slideshow.liquid:433",
+      "commit": "8a1ae75",
+      "raison": "A1 (ordre du focus du diaporama) : Mesure ciblée a11y.cjs (origin/main f68d6b2) sur pages/showcase, EN et FR, à 1440 et 390 : sautsArriere 0 sur les 4 relevés (avant, 049c97e : remontée de 236 px à 1440 et de 219 px à 390, pastille → flèche précédente, 6 sauts), cycle Tab complet jusqu'au body, 46 arrêts à 1440 et 42 à 390, nonAtteints 0, ciblesSous24 0, contrasteMin 4,74:1 (geste voisin : tout le cycle de la page). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "audit-theme-a11y-auditor-clavier-complet@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "snippets/search-overlay.liquid:424",
+      "commit": "980b2e2",
+      "raison": "A3 : Mesure ciblée interactions.cjs --gestes=superposes,calques sur collections/flyer-essentials (EN, 1440) et l'accueil (FR, 1440), au commit 980b2e2 envoyé sur la démo : recherche ouverte puis aperçu rapide (dialog modal) ouvert au-dessus → 20 Tab, 7 arrêts distincts, 17 dans l'aperçu, focus_fige false (avant, 049c97e : 1 seul arrêt, focus figé) ; 1er Échap ferme l'aperçu et rend le focus au champ #FlSearchOverlayInput (focus_dans_a true ; à 393d9c8 il partait sur button.fl-card__qv sous la recherche, superposes-focus-perdu, corrigé en 980b2e2) ; 2e Échap ferme la recherche et rend le focus au bouton Search ; defauts null ; geste voisin : chaque calque de l'en-tête et chaque aperçu ouvert, piège et Échap sans défaut. A1 : Mesure ciblée a11y.cjs (origin/main f68d6b2) sur pages/showcase, EN et FR, à 1440 et 390 : sautsArriere 0 sur les 4 relevés (avant, 049c97e : remontée de 236 px à 1440 et de 219 px à 390, pastille → flèche précédente, 6 sauts), cycle Tab complet jusqu'au body, 46 arrêts à 1440 et 42 à 390, nonAtteints 0, ciblesSous24 0, contrasteMin 4,74:1 (geste voisin : tout le cycle de la page).",
+      "mesure_sur": [
+        "sections/slideshow.liquid:433",
+        "sections/cart-drawer.liquid:1107"
+      ]
+    },
+    {
+      "id": "audit-theme-a11y-auditor-titres-formulaires-html@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/header.liquid:1163",
+      "commit": "8a1ae75",
+      "raison": "A2 : Mesure ciblée sur le HTML servi par la démo (pot de cookies, schema_version 1.11.0 relu) : /en/pages/showcase, /en, / et /en/collections/all — 0 <noscript> du corps qui contienne un <style> (avant, 049c97e : 1 par page, sections/header.liquid:76-99, html-validate element-permitted-content sur 7 pages) ; les règles html:not(.js) .fl-header__burger, __nav, __loc et __js-only sont dans la feuille compilée servie (compiled_assets/styles.css). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "audit-theme-a11y-auditor-attributs-html-valides@1.11.0-049c97e-20261127",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/header.liquid:1163",
+      "commit": "8a1ae75",
+      "raison": "A2 : Mesure ciblée sur le HTML servi par la démo (pot de cookies, schema_version 1.11.0 relu) : /en/pages/showcase, /en, / et /en/collections/all — 0 <noscript> du corps qui contienne un <style> (avant, 049c97e : 1 par page, sections/header.liquid:76-99, html-validate element-permitted-content sur 7 pages) ; les règles html:not(.js) .fl-header__burger, __nav, __loc et __js-only sont dans la feuille compilée servie (compiled_assets/styles.css). Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
+    },
+    {
+      "id": "audit-theme-parcours-tester-resume@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "snippets/search-overlay.liquid:424",
+      "commit": "980b2e2",
+      "raison": "A1 (pièges de focus superposés) : Mesure ciblée interactions.cjs --gestes=superposes,calques sur collections/flyer-essentials (EN, 1440) et l'accueil (FR, 1440), au commit 980b2e2 envoyé sur la démo : recherche ouverte puis aperçu rapide (dialog modal) ouvert au-dessus → 20 Tab, 7 arrêts distincts, 17 dans l'aperçu, focus_fige false (avant, 049c97e : 1 seul arrêt, focus figé) ; 1er Échap ferme l'aperçu et rend le focus au champ #FlSearchOverlayInput (focus_dans_a true ; à 393d9c8 il partait sur button.fl-card__qv sous la recherche, superposes-focus-perdu, corrigé en 980b2e2) ; 2e Échap ferme la recherche et rend le focus au bouton Search ; defauts null ; geste voisin : chaque calque de l'en-tête et chaque aperçu ouvert, piège et Échap sans défaut. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "sections/cart-drawer.liquid:1107"
+      ]
+    },
+    {
+      "id": "audit-theme-parcours-tester-pieges-a-focus-superposes@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "snippets/search-overlay.liquid:424",
+      "commit": "980b2e2",
+      "raison": "Mesure ciblée interactions.cjs --gestes=superposes,calques sur collections/flyer-essentials (EN, 1440) et l'accueil (FR, 1440), au commit 980b2e2 envoyé sur la démo : recherche ouverte puis aperçu rapide (dialog modal) ouvert au-dessus → 20 Tab, 7 arrêts distincts, 17 dans l'aperçu, focus_fige false (avant, 049c97e : 1 seul arrêt, focus figé) ; 1er Échap ferme l'aperçu et rend le focus au champ #FlSearchOverlayInput (focus_dans_a true ; à 393d9c8 il partait sur button.fl-card__qv sous la recherche, superposes-focus-perdu, corrigé en 980b2e2) ; 2e Échap ferme la recherche et rend le focus au bouton Search ; defauts null ; geste voisin : chaque calque de l'en-tête et chaque aperçu ouvert, piège et Échap sans défaut. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "sections/cart-drawer.liquid:1107"
+      ]
+    },
+    {
+      "id": "audit-theme-parcours-tester-calques-fermes@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "pas_un_defaut",
+      "ou": "sections/header.liquid:107",
+      "commit": "980b2e2",
+      "raison": "La mesure du cas ne relève aucun défaut : calques fermés sans point bloqué. Le déroulant « Shop » n'est pas un méga-menu au survol : c'est un <details> natif ouvert au CLIC (sections/header.liquid:107), fermé au clic hors de lui (_onDocClick, :1258-1262), à la sortie du focus, sur Échap et au clic sur un lien ; la sous-partie « ouvert au survol, fermé après 600 px de défilement souris sortie » est sans objet."
+    },
+    {
+      "id": "audit-theme-perf-auditor-resume@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/collection-list.liquid:47",
+      "commit": "a2c85ad",
+      "raison": "A1 : sizes de la carte du rail, calc((100vw - marges) * 0.46) avec swipe_on_mobile. Mesure ciblée perf.cjs --sonde-seule, mobile 412 px (densité 1,75), EN et FR, sur pages/showcase : sur_livraison 0 (avant, 049c97e : 1 image, fichier 450×563 pour une carte de rail de 167 px, rapport 1,54, 17 Kio gaspillés) ; hors_ecran.eager 0. A2 : première rangée eager limitée aux 2 colonnes du téléphone (search.liquid:148 et :193, featured-collection.liquid:115). Même sonde sur search?q=shirt et search?q=zzzqqxx, EN et FR, à 412 px : hors_ecran.eager 0 sur les deux (avant, 049c97e : 1 et 2 images eager sous le premier écran), sur_livraison 0. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "sections/search.liquid:193",
+        "sections/featured-collection.liquid:115"
+      ]
+    },
+    {
+      "id": "audit-theme-perf-auditor-images-responsives@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/collection-list.liquid:47",
+      "commit": "a2c85ad",
+      "raison": "A1 : Mesure ciblée perf.cjs --sonde-seule, mobile 412 px (densité 1,75), EN et FR, sur pages/showcase : sur_livraison 0 (avant, 049c97e : 1 image, fichier 450×563 pour une carte de rail de 167 px, rapport 1,54, 17 Kio gaspillés) ; hors_ecran.eager 0. A2 : Même sonde sur search?q=shirt et search?q=zzzqqxx, EN et FR, à 412 px : hors_ecran.eager 0 sur les deux (avant, 049c97e : 1 et 2 images eager sous le premier écran), sur_livraison 0. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json.",
+      "mesure_sur": [
+        "sections/search.liquid:193",
+        "sections/featured-collection.liquid:115"
+      ]
+    },
+    {
+      "id": "audit-theme-perf-auditor-options-activees@1.11.0-049c97e-20261128",
+      "version": "1.11.1",
+      "etat": "corrige",
+      "ou": "sections/collection-list.liquid:47",
+      "commit": "a2c85ad",
+      "raison": "L'option swipe_on_mobile de la collection-list portait l'A1 (sizes de grille sur une carte de rail). Mesure ciblée perf.cjs --sonde-seule, mobile 412 px (densité 1,75), EN et FR, sur pages/showcase : sur_livraison 0 (avant, 049c97e : 1 image, fichier 450×563 pour une carte de rail de 167 px, rapport 1,54, 17 Kio gaspillés) ; hors_ecran.eager 0. Mesure entière non-regression.py du thème d'essai 195174072646 au commit 393d9c8 (dossier 1.11.0-393d9c8-essai-195174072646, 39 étapes en code 0) : « AUCUNE RÉGRESSION contre flyer. », regressions [] et absolus [], verdict copié dans .kiosk/mesure-essai.json."
     }
   ]
 }

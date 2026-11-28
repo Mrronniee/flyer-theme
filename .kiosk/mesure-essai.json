@@ -1,10 +1,10 @@
 {
  "slug": "flyer",
- "version": "1.10.11",
- "commit": "fdbf126",
+ "version": "1.11.0",
+ "commit": "393d9c8",
  "demo": "195174072646",
  "essai": true,
- "date": "2026-11-27T19:41:52",
+ "date": "2026-11-28T09:44:41",
  "pages": [
   "accueil",
   "collections/all",
