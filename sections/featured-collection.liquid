@@ -107,7 +107,8 @@
             page may have it); the rest of the first row stays eager without
             stealing priority. Liquid cannot know the screen width, so the
             first row is the shortest one: the desktop columns or the two of a
-            phone (--grid-cols-mobile: 2 above), whichever is fewer — a phone
+            phone (the grid's phone column count, set on the list above),
+            whichever is fewer — a phone
             would otherwise fetch the 3rd and 4th cards eagerly below its
             first screen.
           {%- endcomment -%}

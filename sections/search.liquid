@@ -178,8 +178,8 @@
                 {%- comment -%}
                   First row eager: it holds the LCP image on the results page.
                   Liquid cannot know the screen width, so the first row is the
-                  shortest one: two cards on a phone (.fl-product-grid,
-                  --grid-cols-mobile 2 in critical.css), not the four of a
+                  shortest one: two cards on a phone (the phone column count of
+                  .fl-product-grid in critical.css), not the four of a
                   desktop, which a phone would fetch eagerly below its first
                   screen. Only the first card loads at high priority.
                 {%- endcomment -%}
