@@ -25,19 +25,18 @@ main {
 }
 
 /* The theme draws its own light and dark schemes: the browser must not darken
-   it again (Chrome Android auto dark, Samsung Internet night mode). The
-   scrollbar's place is kept, so locking the page under a drawer or a dialog
-   does not shift the content sideways. */
+   it again (Chrome Android auto dark, Samsung Internet night mode). */
 :root {
   color-scheme: only light;
 }
 
-html {
-  scrollbar-gutter: stable;
-}
-
+/* Locking the page under a drawer or a dialog keeps the scrollbar's place, so
+   the content does not shift sideways. The gutter is kept only while locked:
+   reserved all the time, it would take the room of a hidden scrollbar from
+   every page. */
 html:has(dialog[data-scroll-lock][open], details[data-scroll-lock][open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 img,
@@ -181,8 +180,14 @@ a {
   text-decoration: none;
   transform: translateY(-200%);
 }
+/* The skip link shows over the announcement bar, which can be dark: a
+   two-tone ring (background colour against the link, then ink) always has
+   one band that stands out (WCAG technique C40). The outline turns
+   transparent, so high contrast mode still draws it. */
 .skip-link:focus-visible {
   transform: none;
+  outline-color: transparent;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1563,7 +1568,6 @@ dialog {
   fl-cart-drawer,
   fl-search,
   .fl-search__overlay,
-  .fl-toolbar__float,
   .fl-load-more,
   .fl-pagination,
   video,

@@ -1412,8 +1412,16 @@
         // through data-added-text, so it follows the storefront locale.
         this.announce(this.dataset.addedText, false);
       } catch (error) {
+        // The request never reached the store (offline, connection lost):
+        // nothing changed in the cart. The message goes where the shopper
+        // acted, under the form's quantity, and is announced; the drawer stays
+        // closed. Without such a place (quick add on a card) the drawer opens
+        // with the message.
+        if (linesEvent) linesEvent.reject(error);
+        if (window.flEvents) window.flEvents.cartError(this, this.dataset.errorText);
+        const shownInForm = this.markQuantityError(form, this.dataset.errorText);
         this.showError(this.dataset.errorText);
-        this.open(button);
+        if (!shownInForm) this.open(button);
       } finally {
         restore(added);
         this.isBusy = false;
@@ -1496,15 +1504,17 @@
     }
 
     // A refused add: the message also goes under the form's quantity field.
+    // Writes the message under the form's quantity field; true when shown.
     markQuantityError(form, message) {
-      if (!form) return;
+      if (!form) return false;
       let input = form.querySelector('[name="quantity"]');
       if (!input && form.id) input = document.querySelector('[name="quantity"][form="' + CSS.escape(form.id) + '"]');
       const error = input && input.id ? document.getElementById(input.id + '-error') : null;
-      if (!error) return;
+      if (!error) return false;
       error.textContent = message;
       error.hidden = false;
       input.setAttribute('aria-invalid', 'true');
+      return true;
     }
 
     clearFieldErrors() {

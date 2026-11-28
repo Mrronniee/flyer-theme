@@ -222,6 +222,14 @@
     cursor: zoom-in;
   }
 
+  /* On a photo a one-colour ring can vanish: two tones, ink then background
+     colour, always leave one band that stands out (WCAG technique C40). The
+     outline turns transparent, so high contrast mode still draws it. */
+  .fl-gallery__zoom:focus-visible {
+    outline-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 5px var(--color-bg);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .fl-zoom__hint {
       transition: none;

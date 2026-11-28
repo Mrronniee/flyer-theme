@@ -55,6 +55,19 @@
     return response.json();
   }
 
+  // A failed cart request is reported in the result, as the library expects
+  // (cart null and userErrors), never by rejecting the promise: listeners on
+  // the page chain on it without a catch, and a rejection would surface as an
+  // uncaught error. A request that never reached the store (offline) is
+  // SERVICE_UNAVAILABLE.
+  function cartFailure(error) {
+    const offline = error instanceof TypeError || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    return {
+      cart: null,
+      userErrors: [{ code: offline ? 'SERVICE_UNAVAILABLE' : 'INVALID', message: String((error && error.message) || error || '') }]
+    };
+  }
+
   function summary(ajaxCart) {
     return StandardEvents.CartLinesUpdateEvent.createCartFromAjaxResponse(ajaxCart);
   }
@@ -65,7 +78,7 @@
     // Cart lines added, changed or removed by the theme. Resolves with the cart
     // as Shopify answers it (the /cart/change.js answer, else /cart.js).
     linesUpdate(target, action, context, lines) {
-      const { promise, resolve, reject } = deferred(StandardEvents.CartLinesUpdateEvent);
+      const { promise, resolve } = deferred(StandardEvents.CartLinesUpdateEvent);
       promise.catch(() => {});
       (target || document).dispatchEvent(new StandardEvents.CartLinesUpdateEvent({ action, context, lines, promise }));
       return {
@@ -73,22 +86,22 @@
           try {
             resolve({ cart: summary(ajaxCart || (await currentCart())) });
           } catch (error) {
-            reject(error);
+            resolve(cartFailure(error));
           }
         },
-        reject
+        reject: (error) => resolve(cartFailure(error))
       };
     },
 
     noteUpdate(target, context, note) {
-      const { promise, resolve, reject } = deferred(StandardEvents.CartNoteUpdateEvent);
+      const { promise, resolve } = deferred(StandardEvents.CartNoteUpdateEvent);
       promise.catch(() => {});
       (target || document).dispatchEvent(new StandardEvents.CartNoteUpdateEvent({ context, note, promise }));
       return {
         resolveWith(ajaxCart) {
           resolve({ cart: ajaxCart ? summary(ajaxCart) : null });
         },
-        reject
+        reject: (error) => resolve(cartFailure(error))
       };
     },
 
@@ -99,7 +112,7 @@
     // An option changed: product { id, title, handle }, selectedOptions
     // [{ name, value }]. Resolve with the variant JSON of Liquid, or null.
     productSelect(target, product, selectedOptions) {
-      const { promise, resolve, reject } = deferred(StandardEvents.ProductSelectEvent);
+      const { promise, resolve } = deferred(StandardEvents.ProductSelectEvent);
       promise.catch(() => {});
       (target || document).dispatchEvent(new StandardEvents.ProductSelectEvent({ product, selectedOptions, promise }));
       return {
@@ -121,13 +134,15 @@
             }
           });
         },
-        reject
+        // No variant could be read (request failed, or a newer choice took
+        // over): the result says so instead of rejecting.
+        reject: () => resolve({ variant: null })
       };
     },
 
     // Filters or sort sent from a collection's form.
     collectionUpdate(form, collection, params) {
-      const { promise, resolve, reject } = deferred(StandardEvents.CollectionUpdateEvent);
+      const { promise, resolve } = deferred(StandardEvents.CollectionUpdateEvent);
       promise.catch(() => {});
       const payload = { collection, promise };
       const filters = StandardEvents.CollectionUpdateEvent.parseProductFilters(params, { locale: document.documentElement.lang });
@@ -135,12 +150,14 @@
       if (filters) payload.productFilters = filters;
       if (sortKey) payload.sortKey = sortKey;
       form.dispatchEvent(new StandardEvents.CollectionUpdateEvent(payload));
-      return { resolveWith: (count) => resolve({ productsCount: Number(count) || 0 }), reject };
+      // A failed count is not guessed: the promise stays unsettled and the
+      // next page opens at once.
+      return { resolveWith: (count) => resolve({ productsCount: Number(count) || 0 }), reject: () => {} };
     },
 
     // A search sent, or its filters or sort changed.
     searchUpdate(form, query, params) {
-      const { promise, resolve, reject } = deferred(StandardEvents.SearchUpdateEvent);
+      const { promise, resolve } = deferred(StandardEvents.SearchUpdateEvent);
       promise.catch(() => {});
       const search = { query: query || '' };
       const filters = StandardEvents.SearchUpdateEvent.parseProductFilters(params, { locale: document.documentElement.lang });
@@ -148,7 +165,7 @@
       if (filters) search.productFilters = filters;
       if (sortKey) search.sortKey = sortKey;
       form.dispatchEvent(new StandardEvents.SearchUpdateEvent({ search, promise }));
-      return { resolveWith: (count) => resolve({ totalCount: Number(count) || 0 }), reject };
+      return { resolveWith: (count) => resolve({ totalCount: Number(count) || 0 }), reject: () => {} };
     },
 
     currentCart

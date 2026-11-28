@@ -318,10 +318,6 @@
     cursor: pointer;
   }
 
-  .fl-toolbar__float[hidden] {
-    display: none;
-  }
-
   .fl-facet__swatch {
     flex: none;
     width: 20px;
@@ -406,17 +402,9 @@
       display: none;
     }
 
-    .fl-toolbar__float {
-      position: fixed;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      left: 50%;
-      z-index: 150;
-      transform: translateX(-50%);
-      box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
-    }
-
     html.fl-facets-sheet-open {
       overflow: hidden;
+      scrollbar-gutter: stable;
     }
   }
 

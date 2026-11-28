@@ -58,20 +58,6 @@ class FlCollectionFilters extends HTMLElement {
     // Back from the next page (bfcache): the grid is shown at full strength.
     window.addEventListener('pageshow', this.onPageShow, { signal: this.flSignal });
 
-    // The Filters button stays in reach while the grid scrolls: once the
-    // toolbar has left the screen, a floating copy opens the same sheet.
-    this.floatButton = this.querySelector('[data-facets-float]');
-    if (this.floatButton && this.drawer && 'IntersectionObserver' in window) {
-      this.floatButton.addEventListener('click', () => {
-        this.drawer.setAttribute('open', '');
-      }, { signal: this.flSignal });
-      this.observer = new IntersectionObserver((entries) => {
-        this.toolbarVisible = entries[0].isIntersecting;
-        this.syncFloat();
-      });
-      this.observer.observe(this.form);
-    }
-
     this.syncLayout();
   }
 
@@ -84,7 +70,6 @@ class FlCollectionFilters extends HTMLElement {
     if (this.drawer) this.drawer.removeEventListener('toggle', this.onDrawerToggle);
     window.removeEventListener('pageshow', this.onPageShow);
     if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMqChange);
-    if (this.observer) this.observer.disconnect();
     if (this.countController) this.countController.abort();
     document.documentElement.classList.remove('fl-facets-sheet-open');
   }
@@ -93,17 +78,10 @@ class FlCollectionFilters extends HTMLElement {
     return Boolean(this.drawer) && !this.drawer.classList.contains('fl-toolbar__drawer--inline');
   }
 
-  syncFloat() {
-    if (!this.floatButton) return;
-    const show = !this.mq.matches && this.toolbarVisible === false && !(this.drawer && this.drawer.open);
-    this.floatButton.hidden = !show;
-  }
-
   handleDrawerToggle() {
     const open = this.isSheet() && this.drawer.open;
     // The page under the sheet does not scroll with it.
     document.documentElement.classList.toggle('fl-facets-sheet-open', open);
-    this.syncFloat();
     if (open) {
       const first = this.drawer.querySelector('.fl-facets__first, .fl-facet > summary');
       if (first) first.focus({ preventScroll: true });
@@ -181,7 +159,25 @@ class FlCollectionFilters extends HTMLElement {
       this.drawer.classList.remove('fl-toolbar__drawer--inline');
       this.drawer.removeAttribute('open');
     }
-    this.syncFloat();
+    this.syncSheetRole();
+  }
+
+  // On phones the facets cover the page, trap the focus and lock the scroll:
+  // they are announced as a modal dialog named by their title. As a column
+  // beside the grid they are plain content.
+  syncSheetRole() {
+    const sheet = this.drawer && this.drawer.querySelector('[data-facets-sheet]');
+    if (!sheet) return;
+    const title = sheet.querySelector('.fl-toolbar__sheet-title');
+    if (this.isSheet()) {
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      if (title && title.id) sheet.setAttribute('aria-labelledby', title.id);
+    } else {
+      sheet.removeAttribute('role');
+      sheet.removeAttribute('aria-modal');
+      sheet.removeAttribute('aria-labelledby');
+    }
   }
 
   handleSubmit(event) {

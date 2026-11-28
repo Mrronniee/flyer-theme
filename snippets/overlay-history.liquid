@@ -22,15 +22,41 @@
     var pendingBack = null;
     var skipPop = false;
 
+    var keepFocus = null;
+
+    // Going back to an address with a fragment (#MainContent, after the skip
+    // link) moves the focus to the fragment's target. The element that held
+    // the focus once the layer closed (its opener) gets it back, unless the
+    // visitor has moved on to something else.
+    function guardFocus(el) {
+      if (!el || el === document.body) return;
+      var restore = function () {
+        if (!document.contains(el)) return;
+        var active = document.activeElement;
+        if (active === el) return;
+        var hashTarget = location.hash && active && active.id && location.hash === '#' + active.id;
+        if (active && active !== document.body && active !== document.documentElement && !hashTarget) return;
+        el.focus({ preventScroll: true });
+      };
+      restore();
+      setTimeout(restore, 0);
+      requestAnimationFrame(restore);
+      setTimeout(restore, 120);
+    }
+
     window.addEventListener('popstate', function () {
       if (skipPop) {
         skipPop = false;
+        var kept = keepFocus;
+        keepFocus = null;
+        guardFocus(kept);
         return;
       }
       if (!owner) return;
       var name = owner;
       owner = null;
       if (handlers[name]) handlers[name]();
+      guardFocus(document.activeElement);
     });
 
     window.flHistory = {
@@ -56,6 +82,7 @@
         pendingBack = setTimeout(function () {
           pendingBack = null;
           skipPop = true;
+          keepFocus = document.activeElement;
           history.back();
         }, 60);
       }

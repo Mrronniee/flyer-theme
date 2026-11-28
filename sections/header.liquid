@@ -411,12 +411,27 @@
         </div>
       {%- endif -%}
 
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if shop.customer_accounts_enabled or wishlist_url != blank -%}
         <div class="fl-header__drawer-foot">
-          <a class="fl-header__drawer-account" href="{{ routes.account_login_url }}">
-            {{- account_icon }}
-            {{ 'customer.account.title' | t }}
-          </a>
+          {%- comment -%}
+            Small phones: the wishlist heart leaves the bar for this link, so
+            the shop name keeps its room beside the 48px icons. Shown under
+            420px only; above, the heart stays in the bar.
+          {%- endcomment -%}
+          {%- if wishlist_url != blank -%}
+            <a class="fl-header__drawer-account fl-header__drawer-wishlist" href="{{ wishlist_url }}">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              {{ 'wishlist.title' | t }}
+            </a>
+          {%- endif -%}
+          {%- if shop.customer_accounts_enabled -%}
+            <a class="fl-header__drawer-account" href="{{ routes.account_login_url }}">
+              {{- account_icon }}
+              {{ 'customer.account.title' | t }}
+            </a>
+          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -958,8 +973,16 @@
   }
 
   .fl-header__drawer-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
     padding: 12px var(--page-margin);
     border-top: 1px solid var(--color-line);
+  }
+
+  .fl-header__drawer-account.fl-header__drawer-wishlist {
+    display: none;
   }
 
   .fl-header__drawer-account {
@@ -1047,6 +1070,17 @@
     .fl-header__wordmark {
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Menu, search, account and cart stay in the bar at 48 x 48; the heart
+       moves to the menu drawer, or the shop name had no room left (0px at
+       320px). Without JavaScript the drawer does not open: the heart stays. */
+    .js .fl-header__wishlist {
+      display: none;
+    }
+
+    .js .fl-header__drawer-account.fl-header__drawer-wishlist {
+      display: inline-flex;
     }
   }
 
