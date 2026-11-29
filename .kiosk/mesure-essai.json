@@ -1,10 +1,10 @@
 {
  "slug": "flyer",
- "version": "1.11.1",
- "commit": "c41b190",
+ "version": "1.12.0",
+ "commit": "1d6cd07",
  "demo": "195174072646",
  "essai": true,
- "date": "2026-11-28T22:06:09",
+ "date": "2026-11-29T00:35:09",
  "pages": [
   "accueil",
   "collections/all",
@@ -102,15 +102,12 @@
   "a11y blogs/journal/the-two-minute-morning en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
   "a11y pages/flyer-contact en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
   "a11y pages/flyer-wishlist en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
-  "a11y pages/flyer-all-sections en 320 : anneau sous 3:1 (nouveau) : #Footer-news-newsletter-1-email",
   "a11y pages/flyer-all-sections en 320 : anneau sous 3:1 (nouveau) : a.fl-footer__link",
   "perf accueil mobile : images affichées 25 → 22",
   "perf accueil bureau : images affichées 25 → 22",
   "perf accueil large : images affichées 25 → 22"
  ],
- "absolus": [
-  "a11y pages/flyer-all-sections en 320 [servie] : BLOQUANT anneau 2.4.7 / 1.4.11 #Footer-news-newsletter-1-email (px 14738)"
- ],
+ "absolus": [],
  "variantes": {
   "mesurees": 190,
   "non_reproductibles": 0,

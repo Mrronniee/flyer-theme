@@ -1836,8 +1836,8 @@
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "locales/fr.json:51",
-      "commit": "90b5a2c",
-      "raison": "general.footer.about_text réécrit sans avalanche de possessifs : « Présentez la boutique, ses actualités ou l’univers de la marque à la clientèle. » (avant : votre boutique, vos annonces, votre univers, vos clients). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "commit": "1d6cd07",
+      "raison": "general.footer.about_text réécrit sans avalanche de possessifs : « Présentez la boutique, ses actualités ou l’univers de la marque à la clientèle. » (avant : votre boutique, vos annonces, votre univers, vos clients). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-2c1ad84a",
@@ -1845,7 +1845,7 @@
       "etat": "corrige",
       "ou": "sections/countdown.liquid:29",
       "commit": "90b5a2c",
-      "raison": "Sans date de fin, la section ne rend rien chez le client (ni « Limited time » ni « Sale ends soon ») ; dans l'éditeur seulement, la consigne sections.countdown.needs_end_date (EN/FR) dit de régler la date. Avec une date, le minuteur vise cette date et se masque à l'échéance (hide_when_expired). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Sans date de fin, la section ne rend rien chez le client (ni « Limited time » ni « Sale ends soon ») ; dans l'éditeur seulement, la consigne sections.countdown.needs_end_date (EN/FR) dit de régler la date. Avec une date, le minuteur vise cette date et se masque à l'échéance (hide_when_expired). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-f94e77c5",
@@ -1853,7 +1853,7 @@
       "etat": "corrige",
       "ou": "templates/index.json:48",
       "commit": "90b5a2c",
-      "raison": "Titre de la lettre d'information de l'accueil : « Stay in the loop » (idiome) remplacé par « New arrivals by email » (FR « Les nouveautés par courriel », .kiosk/contenu-fr.json) ; « A short paragraph goes a long way. » n'existe plus (texte authentique depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Titre de la lettre d'information de l'accueil : « Stay in the loop » (idiome) remplacé par « New arrivals by email » (FR « Les nouveautés par courriel », .kiosk/contenu-fr.json) ; « A short paragraph goes a long way. » n'existe plus (texte authentique depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-da339d63",
@@ -1861,15 +1861,15 @@
       "etat": "corrige",
       "ou": "templates/index.json:48",
       "commit": "90b5a2c",
-      "raison": "Source anglaise du titre de la lettre d'information sans idiome : « New arrivals by email » à la place de « Stay in the loop » ; langues.py --controler : LANGUES PURES, 124 textes de départ traduits. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Source anglaise du titre de la lettre d'information sans idiome : « New arrivals by email » à la place de « Stay in the loop » ; langues.py --controler : LANGUES PURES, 124 textes de départ traduits. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-5b7abdad",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "sections/collection.liquid:116",
-      "commit": "0e3fb82",
-      "raison": "Collection vide sans filtre : le message est suivi d'un lien « Voir tous les produits » vers routes.all_products_collection_url (depuis 052f54f) ; même défaut corrigé dans le blog vide (sections/blog.liquid, lien « Continuer les achats »). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "commit": "1d6cd07",
+      "raison": "Collection vide sans filtre : le message est suivi d'un lien « Voir tous les produits » vers routes.all_products_collection_url (depuis 052f54f) ; même défaut corrigé dans le blog vide (sections/blog.liquid, lien « Continuer les achats »). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/blog.liquid"
       ]
@@ -1880,23 +1880,23 @@
       "etat": "corrige",
       "ou": "snippets/search-overlay.liquid:619",
       "commit": "90b5a2c",
-      "raison": "La recherche prédictive est rendue par la section predictive-search (Section Rendering API, depuis 052f54f) : plus aucun prix formaté en JavaScript, plus de devise 'USD' ni de locale 'en' de repli dans search-overlay.liquid (grep : 0 Intl.NumberFormat, 0 'USD'). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "La recherche prédictive est rendue par la section predictive-search (Section Rendering API, depuis 052f54f) : plus aucun prix formaté en JavaScript, plus de devise 'USD' ni de locale 'en' de repli dans search-overlay.liquid (grep : 0 Intl.NumberFormat, 0 'USD'). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-693e1ce1",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "locales/fr.json:221",
-      "commit": "90b5a2c",
-      "raison": "products.product.adding vaut « Ajout au panier » (sans « en cours », depuis 052f54f), aligné sur l'anglais « Adding ». Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "commit": "1d6cd07",
+      "raison": "products.product.adding vaut « Ajout au panier » (sans « en cours », depuis 052f54f), aligné sur l'anglais « Adding ». Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-ba2f9e7b",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "locales/fr.json:305",
-      "commit": "90b5a2c",
-      "raison": "cart.checkout vaut « Procéder au paiement » (infinitif, depuis 052f54f) ; le bouton d'aperçu rapide dit « Ouvrir l’aperçu » (products.card.quick_view). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "commit": "1d6cd07",
+      "raison": "cart.checkout vaut « Procéder au paiement » (infinitif, depuis 052f54f) ; le bouton d'aperçu rapide dit « Ouvrir l’aperçu » (products.card.quick_view). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-ba7b9ba5",
@@ -1904,15 +1904,15 @@
       "etat": "corrige",
       "ou": "sections/footer.liquid:603",
       "commit": "90b5a2c",
-      "raison": "Le sélecteur de langue du pied de page est actif par défaut (default true, depuis 052f54f) et ne s'affiche que si la boutique a plus d'une langue (available_languages.size > 1) ; footer-group.json ne le coupe pas. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le sélecteur de langue du pied de page est actif par défaut (default true, depuis 052f54f) et ne s'affiche que si la boutique a plus d'une langue (available_languages.size > 1) ; footer-group.json ne le coupe pas. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-0075f915",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:241",
-      "commit": "90b5a2c",
-      "raison": "products.related.heading : « You may also like » (permission) remplacé par « You might also like » (possibilité). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "commit": "1d6cd07",
+      "raison": "products.related.heading : « You may also like » (permission) remplacé par « You might also like » (possibilité). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-475c01d0",
@@ -1920,7 +1920,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:45",
       "commit": "90b5a2c",
-      "raison": "Une balise og:locale:alternate par autre langue publiée (shop.published_locales, au format langue_PAYS, jamais la langue courante) ; lu sur la démo /en : og:locale:alternate = fr_FR. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Une balise og:locale:alternate par autre langue publiée (shop.published_locales, au format langue_PAYS, jamais la langue courante) ; lu sur la démo /en : og:locale:alternate = fr_FR. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-5640c74a",
@@ -1928,7 +1928,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:14",
       "commit": "90b5a2c",
-      "raison": "La page mot de passe ne remplace plus og:url par request.origin : og:url = canonical_url, comme le lien canonique, sur toutes les pages et dans chaque langue. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "La page mot de passe ne remplace plus og:url par request.origin : og:url = canonical_url, comme le lien canonique, sur toutes les pages et dans chaque langue. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-f7738904",
@@ -1936,7 +1936,7 @@
       "etat": "corrige",
       "ou": "sections/collection-list.liquid:163",
       "commit": "a2c85ad",
-      "raison": "Image de repli d'une collection sans image : alt du média du produit (vide s'il n'en a pas), plus jamais le titre de la collection déjà lu dans le lien (depuis 052f54f) ; même correction dans collections.liquid et collage.liquid. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Image de repli d'une collection sans image : alt du média du produit (vide s'il n'en a pas), plus jamais le titre de la collection déjà lu dans le lien (depuis 052f54f) ; même correction dans collections.liquid et collage.liquid. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/collections.liquid",
         "sections/collage.liquid"
@@ -1948,7 +1948,7 @@
       "etat": "corrige",
       "ou": "sections/collage.liquid:278",
       "commit": "90b5a2c",
-      "raison": "Le title du lecteur du collage dit le contenu : réglage description du bloc vidéo, sinon alt de la couverture, sinon titre de la section ; le lien de lecture dit « Lire la vidéo : <titre> » (accessibility.play_video_named). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le title du lecteur du collage dit le contenu : réglage description du bloc vidéo, sinon alt de la couverture, sinon titre de la section ; le lien de lecture dit « Lire la vidéo : <titre> » (accessibility.play_video_named). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-ca885249",
@@ -1956,7 +1956,7 @@
       "etat": "corrige",
       "ou": "sections/customer-addresses.liquid:94",
       "commit": "90b5a2c",
-      "raison": "Boutons Mettre à jour et Supprimer de chaque adresse nommés avec l'adresse (texte masqué « , <adresse>, <ville> ») ; lien de suivi de chaque envoi nommé avec l'article (customer-order.liquid). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Boutons Mettre à jour et Supprimer de chaque adresse nommés avec l'adresse (texte masqué « , <adresse>, <ville> ») ; lien de suivi de chaque envoi nommé avec l'article (customer-order.liquid). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/customer-order.liquid"
       ]
@@ -1967,7 +1967,7 @@
       "etat": "corrige",
       "ou": "snippets/social-icons.liquid:57",
       "commit": "90b5a2c",
-      "raison": "Les aria-label des 10 réseaux sont entre vrais guillemets (antislashs retirés depuis 052f54f) et portent l'avertissement de nouvel onglet traduit (clé *_new_tab). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Les aria-label des 10 réseaux sont entre vrais guillemets (antislashs retirés depuis 052f54f) et portent l'avertissement de nouvel onglet traduit (clé *_new_tab). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-e1622185",
@@ -1975,7 +1975,7 @@
       "etat": "corrige",
       "ou": "snippets/social-icons.liquid:57",
       "commit": "90b5a2c",
-      "raison": "Nom de chaque lien social : nom du réseau suivi de l'avertissement traduit « (s’ouvre dans un nouvel onglet) », sans antislash (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Nom de chaque lien social : nom du réseau suivi de l'avertissement traduit « (s’ouvre dans un nouvel onglet) », sans antislash (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-e825936d",
@@ -1983,7 +1983,7 @@
       "etat": "corrige",
       "ou": "sections/customer-order.liquid:97",
       "commit": "90b5a2c",
-      "raison": "Page de commande client : prix unitaire (unit_price) et plan d'abonnement (selling_plan_allocation) affichés par ligne, dans un tableau (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Page de commande client : prix unitaire (unit_price) et plan d'abonnement (selling_plan_allocation) affichés par ligne, dans un tableau (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-96b13412",
@@ -1991,7 +1991,7 @@
       "etat": "corrige",
       "ou": "sections/disclosures.liquid:96",
       "commit": "052f54f",
-      "raison": "Le champ de langue des formulaires localization s'appelle language_code (disclosures.liquid et snippets/localization-form.liquid:41, depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Le champ de langue des formulaires localization s'appelle language_code (disclosures.liquid et snippets/localization-form.liquid:41, depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/localization-form.liquid"
       ]
@@ -2002,7 +2002,7 @@
       "etat": "corrige",
       "ou": "sections/footer.liquid:596",
       "commit": "90b5a2c",
-      "raison": "Sélecteurs de pays et de langue du pied de page actifs par défaut (default true, depuis 052f54f), présents sur tous les gabarits dès que la boutique a plusieurs pays ou langues. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Sélecteurs de pays et de langue du pied de page actifs par défaut (default true, depuis 052f54f), présents sur tous les gabarits dès que la boutique a plusieurs pays ou langues. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-45e1f39f",
@@ -2010,7 +2010,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1057",
       "commit": "0e3fb82",
-      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-cbbd9300",
@@ -2018,7 +2018,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1057",
       "commit": "0e3fb82",
-      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-84ec8a72",
@@ -2026,7 +2026,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1057",
       "commit": "0e3fb82",
-      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-a650d792",
@@ -2034,7 +2034,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1057",
       "commit": "0e3fb82",
-      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-22b28b06",
@@ -2042,7 +2042,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1057",
       "commit": "0e3fb82",
-      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Icônes d'en-tête (menu, recherche, compte, liste d'envies, panier) en 48 × 48 px sous 750 px (--fl-header-icon-width et --fl-header-icon-height), 44 × 44 au bureau, et 48 × 48 au pointeur grossier (critical.css) ; plus de réduction à 40 ni 36 px sous 420 et 360 px ; écart de 8 px entre icônes ; sous 420 px le cœur de la liste d'envies passe dans le tiroir du menu pour laisser sa place au nom de la boutique. Lu sur la démo (header.cjs) : burger et icônes 48 × 48, nom de la boutique 64 px à 320, 80 px à 360 × 256 (400 %), 81 px à 390. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-6de9d4d5",
@@ -2050,7 +2050,7 @@
       "etat": "corrige",
       "ou": "sections/contact.liquid:59",
       "commit": "90b5a2c",
-      "raison": "Récapitulatif d'erreurs titré (« Corrigez les erreurs ci-dessous »), role=alert sur ce titre enfant et non sur la racine, focus sur le récapitulatif, liens vers les champs ; même chose dans les 10 formulaires ; les 3 lettres d'information ont un lien vers leur champ et prennent le focus. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Récapitulatif d'erreurs titré (« Corrigez les erreurs ci-dessous »), role=alert sur ce titre enfant et non sur la racine, focus sur le récapitulatif, liens vers les champs ; même chose dans les 10 formulaires ; les 3 lettres d'information ont un lien vers leur champ et prennent le focus. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-214b88c0",
@@ -2058,9 +2058,11 @@
       "etat": "corrige",
       "ou": "snippets/autofocus-fallback.liquid:102",
       "commit": "90b5a2c",
-      "raison": "Une page revenue avec des erreurs commence son titre par « Error: » / « Erreur : » (clé general.forms.error_title), rejoué au rechargement d'une section dans l'éditeur. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Une page revenue avec des erreurs commence son titre par « Error: » / « Erreur : », suivi du titre de la page et de la consigne « check the highlighted fields » / « vérifiez les champs signalés » (clé general.forms.error_title, locales EN et FR), rejoué au rechargement d'une section dans l'éditeur. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
-        "snippets/meta-tags.liquid"
+        "snippets/meta-tags.liquid",
+        "locales/en.default.json",
+        "locales/fr.json"
       ]
     },
     {
@@ -2069,7 +2071,7 @@
       "etat": "corrige",
       "ou": "snippets/form-helpers.liquid:56",
       "commit": "90b5a2c",
-      "raison": "Messages de validation traduits par setCustomValidity selon la règle en défaut (vide, e-mail, format, trop court, min, max, pas, nombre) dans la langue de la page, retirés dès la saisie et avant chaque envoi ; les contraintes natives restent. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Messages de validation traduits par setCustomValidity selon la règle en défaut (vide, e-mail, format, trop court, min, max, pas, nombre) dans la langue de la page, retirés dès la saisie et avant chaque envoi ; les contraintes natives restent. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-fb008d92",
@@ -2077,7 +2079,7 @@
       "etat": "corrige",
       "ou": "sections/cart.liquid:656",
       "commit": "90b5a2c",
-      "raison": "Champ de quantité de la page panier à 44 px de large (40 avant), 48 px au pointeur grossier ; même correction dans le tiroir. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Champ de quantité de la page panier à 44 px de large (40 avant), 48 px au pointeur grossier ; même correction dans le tiroir. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart-drawer.liquid"
       ]
@@ -2088,7 +2090,7 @@
       "etat": "corrige",
       "ou": "sections/customer-login.liquid:208",
       "commit": "90b5a2c",
-      "raison": "Bouton « Afficher le mot de passe » (type=button, aria-pressed, nom traduit) sous les 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe), snippets/password-toggle.liquid + form-helpers. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Bouton « Afficher le mot de passe » (type=button, aria-pressed, nom traduit) sous les 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe), snippets/password-toggle.liquid + form-helpers. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-63ed227c",
@@ -2096,7 +2098,7 @@
       "etat": "corrige",
       "ou": "sections/predictive-search.liquid:53",
       "commit": "90b5a2c",
-      "raison": "Suggestions de requête rendues par styled_text : la partie tapée (mark) en poids normal, la complétion en gras (.fl-search__query). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Suggestions de requête rendues par styled_text : la partie tapée (mark) en poids normal, la complétion en gras (.fl-search__query). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/search-overlay.liquid"
       ]
@@ -2107,7 +2109,7 @@
       "etat": "corrige",
       "ou": "sections/predictive-search.liquid:236",
       "commit": "90b5a2c",
-      "raison": "Option active surlignée par un fond (plus le contour, et Highlight en couleurs forcées) ; 4 résultats par type au lieu de 8 pour que la liste garde sa hauteur naturelle. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Option active surlignée par un fond (plus le contour, et Highlight en couleurs forcées) ; 4 résultats par type au lieu de 8 pour que la liste garde sa hauteur naturelle. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/search-overlay.liquid"
       ]
@@ -2118,7 +2120,7 @@
       "etat": "corrige",
       "ou": "snippets/search-overlay.liquid:588",
       "commit": "90b5a2c",
-      "raison": "La suggestion active (flèches) est recopiée dans le champ (data-text), le texte tapé revient quand plus aucune option n'est active ; Entrée suit la suggestion active. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "La suggestion active (flèches) est recopiée dans le champ (data-text), le texte tapé revient quand plus aucune option n'est active ; Entrée suit la suggestion active. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-59b4f780",
@@ -2126,7 +2128,7 @@
       "etat": "corrige",
       "ou": "sections/search.liquid:211",
       "commit": "90b5a2c",
-      "raison": "Dès 10 résultats, la page de recherche propose jusqu'à 4 collections dont viennent les produits trouvés (liens), avant la grille ; sous 10, rien. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Dès 10 résultats, la page de recherche propose jusqu'à 4 collections dont viennent les produits trouvés (liens), avant la grille ; sous 10, rien. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-0ed07b5f",
@@ -2134,15 +2136,15 @@
       "etat": "corrige",
       "ou": "assets/facets-toolbar.js:132",
       "commit": "0e3fb82",
-      "raison": "Plus d'application directe (bouton Appliquer, depuis 052f54f) ; à l'envoi, la grille s'atténue (opacity 0.45, aria-busy) et la barre passe en attente jusqu'à la page suivante. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Plus d'application directe (bouton Appliquer, depuis 052f54f) ; à l'envoi, la grille s'atténue (opacity 0.45, aria-busy) et la barre passe en attente jusqu'à la page suivante. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-18fd5492",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "sections/collection.liquid:351",
-      "commit": "0e3fb82",
-      "raison": "Sous 750 px, les filtres s'ouvrent en écran plein (titre, fermer, Tab qui boucle, Échap), avec un bouton collant « Afficher N résultats » recompté par la section après chaque choix ; le panneau ouvert est une fenêtre modale (role=dialog, aria-modal, nommée « Filters ») ; lu sur la démo à 390 : role=dialog, aria-modal=true, et aucun rôle à 1440 où les filtres sont une colonne. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "commit": "1d6cd07",
+      "raison": "Sous 750 px, les filtres s'ouvrent en écran plein (titre, fermer, Tab qui boucle, Échap), avec un bouton collant « Afficher N résultats » recompté par la section après chaque choix ; le panneau ouvert est une fenêtre modale (role=dialog, aria-modal, nommée « Filters ») ; lu sur la démo à 390 : role=dialog, aria-modal=true, et aucun rôle à 1440 où les filtres sont une colonne. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "assets/facets-toolbar.js",
         "snippets/facets-toolbar.liquid"
@@ -2154,7 +2156,7 @@
       "etat": "corrige",
       "ou": "assets/quick-view.js:153",
       "commit": "90b5a2c",
-      "raison": "L'aperçu rapide ajoute une entrée d'historique : Retour le ferme sans quitter la liste (snippets/overlay-history.liquid) ; bouton visible sans survol et lien « Voir tous les détails » déjà présents. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "L'aperçu rapide ajoute une entrée d'historique : Retour le ferme sans quitter la liste (snippets/overlay-history.liquid) ; bouton visible sans survol et lien « Voir tous les détails » déjà présents. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/overlay-history.liquid"
       ]
@@ -2165,7 +2167,7 @@
       "etat": "corrige",
       "ou": "snippets/media-player.liquid:35",
       "commit": "90b5a2c",
-      "raison": "Plus aucun <link rel=preload> écrit à la main pour le poster (depuis 052f54f) : l'image de repli de la vidéo à l'écran au chargement reçoit fetchpriority=high. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Plus aucun <link rel=preload> écrit à la main pour le poster (depuis 052f54f) : l'image de repli de la vidéo à l'écran au chargement reçoit fetchpriority=high. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-16dad6ab",
@@ -2173,7 +2175,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1325",
       "commit": "0e3fb82",
-      "raison": "Le menu n'est rendu qu'une fois (une seule boucle for link in menu.links) ; le menu du tiroir mobile est construit depuis celui de la barre à la première ouverture (mêmes liens, même page courante). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le menu n'est rendu qu'une fois (une seule boucle for link in menu.links) ; le menu du tiroir mobile est construit depuis celui de la barre à la première ouverture (mêmes liens, même page courante). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-71693438",
@@ -2181,7 +2183,7 @@
       "etat": "corrige",
       "ou": "sections/header.liquid:1325",
       "commit": "0e3fb82",
-      "raison": "Le menu n'est rendu qu'une fois (une seule boucle for link in menu.links) ; le menu du tiroir mobile est construit depuis celui de la barre à la première ouverture (mêmes liens, même page courante). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le menu n'est rendu qu'une fois (une seule boucle for link in menu.links) ; le menu du tiroir mobile est construit depuis celui de la barre à la première ouverture (mêmes liens, même page courante). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-3b6dc895",
@@ -2189,7 +2191,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:89",
       "commit": "90b5a2c",
-      "raison": "BreadcrumbList retiré du JSON-LD : FLYER n'affiche aucun fil d'Ariane, on ne balise que le contenu visible ; clé general.breadcrumbs.home retirée des deux langues. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "BreadcrumbList retiré du JSON-LD : FLYER n'affiche aucun fil d'Ariane, on ne balise que le contenu visible ; clé general.breadcrumbs.home retirée des deux langues. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-8f469aab",
@@ -2197,7 +2199,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:89",
       "commit": "90b5a2c",
-      "raison": "BreadcrumbList retiré du JSON-LD : FLYER n'affiche aucun fil d'Ariane, on ne balise que le contenu visible ; clé general.breadcrumbs.home retirée des deux langues. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "BreadcrumbList retiré du JSON-LD : FLYER n'affiche aucun fil d'Ariane, on ne balise que le contenu visible ; clé general.breadcrumbs.home retirée des deux langues. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-78f7ec28",
@@ -2205,7 +2207,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:41",
       "commit": "90b5a2c",
-      "raison": "og:locale au format langue_PAYS (depuis 052f54f) et og:locale:alternate pour chaque autre langue publiée ; lu sur la démo /en : fr_FR en alternate. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "og:locale au format langue_PAYS (depuis 052f54f) et og:locale:alternate pour chaque autre langue publiée ; lu sur la démo /en : fr_FR en alternate. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-48efced6",
@@ -2213,7 +2215,7 @@
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:66",
       "commit": "90b5a2c",
-      "raison": "product:price:amount et product:price:currency ajoutés, montant décimal avec point (product.price | divided_by: 100.0) ; lu sur la démo : product:price:amount = 24.0. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "product:price:amount et product:price:currency ajoutés, montant décimal avec point (product.price | divided_by: 100.0) ; lu sur la démo : product:price:amount = 24.0. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-fe12a235",
@@ -2221,7 +2223,7 @@
       "etat": "corrige",
       "ou": "assets/critical.css:39",
       "commit": "0e3fb82",
-      "raison": "Pendant le verrouillage du défilement (tiroir, menu, aperçu, zoom, panneau de filtres), html garde la gouttière de la barre de défilement (scrollbar-gutter: stable avec overflow: hidden) : la page ne se déplace plus latéralement ; hors verrouillage, aucune largeur n'est retirée à la page. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Pendant le verrouillage du défilement (tiroir, menu, aperçu, zoom, panneau de filtres), html garde la gouttière de la barre de défilement (scrollbar-gutter: stable avec overflow: hidden) : la page ne se déplace plus latéralement ; hors verrouillage, aucune largeur n'est retirée à la page. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/collection.liquid"
       ]
@@ -2232,7 +2234,7 @@
       "etat": "corrige",
       "ou": "assets/critical.css:236",
       "commit": "0e3fb82",
-      "raison": ".fl-btn a une largeur minimale de 90 px (gardée au pointeur grossier) : un libellé « OK » ne donne plus un bouton de 70 px. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": ".fl-btn a une largeur minimale de 90 px (gardée au pointeur grossier) : un libellé « OK » ne donne plus un bouton de 70 px. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-372659d5",
@@ -2240,7 +2242,7 @@
       "etat": "corrige",
       "ou": "assets/critical.css:1547",
       "commit": "0e3fb82",
-      "raison": "Bloc forced-colors : chaque bouton, champ et liste garde une bordure, l'option choisie (fiche, produit mis en avant, aperçu) un anneau Highlight ; nuanciers en forced-color-adjust: none. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Bloc forced-colors : chaque bouton, champ et liste garde une bordure, l'option choisie (fiche, produit mis en avant, aperçu) un anneau Highlight ; nuanciers en forced-color-adjust: none. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/product.liquid",
         "sections/featured-product.liquid"
@@ -2252,7 +2254,7 @@
       "etat": "corrige",
       "ou": "layout/theme.liquid:24",
       "commit": "90b5a2c",
-      "raison": "color-scheme: only light (meta dans les deux layouts et :root dans critical.css) : l'assombrissement automatique du navigateur ne touche plus le thème, qui a ses propres schémas. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "color-scheme: only light (meta dans les deux layouts et :root dans critical.css) : l'assombrissement automatique du navigateur ne touche plus le thème, qui a ses propres schémas. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "assets/critical.css",
         "layout/password.liquid"
@@ -2264,7 +2266,7 @@
       "etat": "corrige",
       "ou": "assets/critical.css:1563",
       "commit": "0e3fb82",
-      "raison": "Feuille d'impression : en-tête, pied, tiroirs, recherche, vidéos, filtres et boutons d'action masqués ; cartes, figures et lignes de panier non coupées entre deux pages. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Feuille d'impression : en-tête, pied, tiroirs, recherche, vidéos, filtres et boutons d'action masqués ; cartes, figures et lignes de panier non coupées entre deux pages. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-0bfe2406",
@@ -2272,7 +2274,7 @@
       "etat": "corrige",
       "ou": "assets/critical.css:1563",
       "commit": "0e3fb82",
-      "raison": "À l'impression, .fl-reveal est visible (opacity 1, transform none) : aucune section laissée vide par l'animation d'apparition. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "À l'impression, .fl-reveal est visible (opacity 1, transform none) : aucune section laissée vide par l'animation d'apparition. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-ab1594f5",
@@ -2280,7 +2282,7 @@
       "etat": "corrige",
       "ou": "sections/hero-split.liquid:501",
       "commit": "052f54f",
-      "raison": "Le défaut de button_label_2 commence par un verbe (« Read our story », depuis 052f54f), repris dans templates/index.json. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le défaut de button_label_2 commence par un verbe (« Read our story », depuis 052f54f), repris dans templates/index.json. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-1aca1556",
@@ -2288,7 +2290,7 @@
       "etat": "corrige",
       "ou": "snippets/media-player.liquid:91",
       "commit": "90b5a2c",
-      "raison": "Le lecteur YouTube ou Vimeo n'est jamais chargé avec la page : image, avis du fournisseur et bouton ; il n'est posé qu'au clic ou après acceptation des cookies marketing (Customer Privacy API), depuis 052f54f. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le lecteur YouTube ou Vimeo n'est jamais chargé avec la page : image, avis du fournisseur et bouton ; il n'est posé qu'au clic ou après acceptation des cookies marketing (Customer Privacy API), depuis 052f54f. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-f18cc172",
@@ -2296,7 +2298,7 @@
       "etat": "corrige",
       "ou": "sections/header-group.json:11",
       "commit": "90b5a2c",
-      "raison": "Barre d'annonce : « Welcome to our store » remplacé par un texte authentique ; consignes au marchand retirées de l'accueil (témoignages fictifs retirés) et de page.showcase.json (colonnes, rangées, accordéon avec de vrais textes, FR dans contenu-fr.json). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Barre d'annonce : « Welcome to our store » remplacé par un texte authentique ; consignes au marchand retirées de l'accueil (témoignages fictifs retirés) et de page.showcase.json (colonnes, rangées, accordéon avec de vrais textes, FR dans contenu-fr.json). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "templates/index.json",
         "templates/page.showcase.json"
@@ -2307,7 +2309,7 @@
       "version": "1.12.0",
       "etat": "pas_un_defaut",
       "ou": "locales/fr.json:158",
-      "commit": "90b5a2c",
+      "commit": "1d6cd07",
       "raison": "La règle T1262 liste les 35 fonctions communes aux thèmes premium payants (400 à 500 USD) ; FLYER est un thème gratuit vendu en anglais et en français (README.txt:4, langues.py ne construit que ces deux langues) : ajouter IT, DE, ES est une décision de gamme de Ronnie, pas un défaut du code. Le zoom produit, cité aussi, est ajouté dans cette version (point connu-1d1614c3)."
     },
     {
@@ -2316,7 +2318,7 @@
       "etat": "corrige",
       "ou": "layout/theme.liquid:12",
       "commit": "90b5a2c",
-      "raison": "Les langues de droite à gauche (ar, he, fa, ur…) posent dir=rtl sur <html> (theme.liquid, password.liquid, gift_card.liquid) ; les flèches de défilement se retournent sous [dir='rtl'] (critical.css) ; les propriétés logiques du thème suivent le sens. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Les langues de droite à gauche (ar, he, fa, ur…) posent dir=rtl sur <html> (theme.liquid, password.liquid, gift_card.liquid) ; les flèches de défilement se retournent sous [dir='rtl'] (critical.css) ; les propriétés logiques du thème suivent le sens. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "layout/password.liquid",
         "templates/gift_card.liquid",
@@ -2328,7 +2330,7 @@
       "version": "1.12.0",
       "etat": "pas_un_defaut",
       "ou": "locales/fr.json:158",
-      "commit": "90b5a2c",
+      "commit": "1d6cd07",
       "raison": "T1264 compare aux 1 379 fiches du Theme Store : la partie langues (IT, DE, ES) est une décision de gamme (thème gratuit EN/FR, README.txt:4) ; les filtres à nuancier, cités aussi, sont ajoutés dans cette version (snippets/facets-toolbar.liquid, point connu-971faaa6)."
     },
     {
@@ -2345,7 +2347,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:97",
       "commit": "90b5a2c",
-      "raison": "Zoom de la fiche : bouton sur chaque image, plein écran avec la photo jusqu'à 3000 px (image_tag, srcset 1200/2000/3000), double appui ou double clic pour agrandir à l'endroit touché, pincement natif, indication du geste qui s'efface, Retour et Échap ferment (snippets/media-zoom.liquid). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Zoom de la fiche : bouton sur chaque image, plein écran avec la photo jusqu'à 3000 px (image_tag, srcset 1200/2000/3000), double appui ou double clic pour agrandir à l'endroit touché, pincement natif, indication du geste qui s'efface, Retour et Échap ferment (snippets/media-zoom.liquid). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/media-zoom.liquid"
       ]
@@ -2356,7 +2358,7 @@
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:208",
       "commit": "90b5a2c",
-      "raison": "Carte produit : nuanciers de la première option qui a des pastilles Shopify (couleur ou image), tous affichés sur autant de lignes qu'il faut, valeur épuisée barrée et dite aux lecteurs d'écran. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Carte produit : nuanciers de la première option qui a des pastilles Shopify (couleur ou image), tous affichés sur autant de lignes qu'il faut, valeur épuisée barrée et dite aux lecteurs d'écran. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "assets/critical.css"
       ]
@@ -2367,7 +2369,7 @@
       "etat": "corrige",
       "ou": "assets/quick-view.js:153",
       "commit": "90b5a2c",
-      "raison": "Aperçu rapide : Retour le ferme (historique), options en pastilles (disponibilité visible, nuanciers) au lieu de la liste déroulante, vignettes des images (jusqu'à 4), vidéo ou 3D en premier média, lien vers la fiche. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Aperçu rapide : Retour le ferme (historique), options en pastilles (disponibilité visible, nuanciers) au lieu de la liste déroulante, vignettes des images (jusqu'à 4), vidéo ou 3D en premier média, lien vers la fiche. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/quick-view.liquid"
       ]
@@ -2378,15 +2380,15 @@
       "etat": "corrige",
       "ou": "snippets/facets-toolbar.liquid:203",
       "commit": "0e3fb82",
-      "raison": "Filtres de présentation swatch (ou image) : la pastille de couleur ou l'image s'affiche à côté du nom de la valeur, qui reste le nom accessible. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Filtres de présentation swatch (ou image) : la pastille de couleur ou l'image s'affiche à côté du nom de la valeur, qui reste le nom accessible. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-a2f435f9",
       "version": "1.12.0",
       "etat": "corrige",
       "ou": "sections/collection.liquid:175",
-      "commit": "0e3fb82",
-      "raison": "Bouton « Afficher plus » (lien vers la page suivante sans JavaScript ; avec, produits ajoutés sous la grille, adresse poussée dans l'historique, nombre annoncé) et réglages produits par page (12 à 48) et style de pagination. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "commit": "1d6cd07",
+      "raison": "Bouton « Afficher plus » (lien vers la page suivante sans JavaScript ; avec, produits ajoutés sous la grille, adresse poussée dans l'historique, nombre annoncé) et réglages produits par page (12 à 48) et style de pagination. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-ad25d789",
@@ -2394,7 +2396,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1232",
       "commit": "c41b190",
-      "raison": "Tiroir panier et aperçu rapide ajoutent une entrée d'historique : Retour les ferme sans quitter la page ; quand l'un remplace l'autre, l'entrée est reprise, jamais empilée (snippets/overlay-history.liquid). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Tiroir panier et aperçu rapide ajoutent une entrée d'historique : Retour les ferme sans quitter la page ; quand l'un remplace l'autre, l'entrée est reprise, jamais empilée (snippets/overlay-history.liquid). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/overlay-history.liquid",
         "assets/quick-view.js"
@@ -2406,7 +2408,7 @@
       "etat": "corrige",
       "ou": "snippets/b2b-location.liquid:4",
       "commit": "90b5a2c",
-      "raison": "Règles de quantité (min, max, pas) affichées et appliquées sur la fiche, l'aperçu, le panier (depuis 052f54f) ; sélecteur d'emplacement de l'entreprise pour un client B2B à plusieurs emplacements (pied de page, url_to_set_as_current) ; le thème n'a aucun contenu réservé au B2B à masquer. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Règles de quantité (min, max, pas) affichées et appliquées sur la fiche, l'aperçu, le panier (depuis 052f54f) ; sélecteur d'emplacement de l'entreprise pour un client B2B à plusieurs emplacements (pied de page, url_to_set_as_current) ; le thème n'a aucun contenu réservé au B2B à masquer. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/footer.liquid",
         "sections/product.liquid"
@@ -2418,7 +2420,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:1054",
       "commit": "90b5a2c",
-      "raison": "Au changement d'option, la fiche est rendue par la Section Rendering API avec option_values et le focus revient sur l'option changée (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Au changement d'option, la fiche est rendue par la Section Rendering API avec option_values et le focus revient sur l'option changée (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-6a814226",
@@ -2426,7 +2428,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:241",
       "commit": "90b5a2c",
-      "raison": "Les pastilles d'option affichent swatch.color ou swatch.image avec le nom de la valeur (repli texte sans swatch), aussi dans le produit mis en avant et l'aperçu rapide. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Les pastilles d'option affichent swatch.color ou swatch.image avec le nom de la valeur (repli texte sans swatch), aussi dans le produit mis en avant et l'aperçu rapide. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/featured-product.liquid",
         "sections/quick-view.liquid"
@@ -2438,7 +2440,7 @@
       "etat": "corrige",
       "ou": "snippets/gift-card-recipient.liquid:201",
       "commit": "90b5a2c",
-      "raison": "E-mail du destinataire requis quand l'envoi est coché ; un refus 422 du panier met chaque message sous son champ (aria-invalid, aria-describedby), le focus sur le premier, la saisie est gardée. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "E-mail du destinataire requis quand l'envoi est coché ; un refus 422 du panier met chaque message sous son champ (aria-invalid, aria-describedby), le focus sur le premier, la saisie est gardée. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart-drawer.liquid"
       ]
@@ -2449,7 +2451,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:402",
       "commit": "90b5a2c",
-      "raison": "Pas de boutons de paiement accéléré pour une carte-cadeau (unless product.gift_card?, fiche et produit mis en avant, depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Pas de boutons de paiement accéléré pour une carte-cadeau (unless product.gift_card?, fiche et produit mis en avant, depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/featured-product.liquid"
       ]
@@ -2460,7 +2462,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:363",
       "commit": "c41b190",
-      "raison": "Chaque champ de quantité (tiroir, page panier, fiche, produit mis en avant, aperçu, commande rapide) a un aria-describedby vers son message d'erreur ; un refus le marque aria-invalid. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Chaque champ de quantité (tiroir, page panier, fiche, produit mis en avant, aperçu, commande rapide) a un aria-describedby vers son message d'erreur ; un refus le marque aria-invalid. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart.liquid",
         "sections/product.liquid",
@@ -2475,7 +2477,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1502",
       "commit": "c41b190",
-      "raison": "Dans le tiroir, une quantité refusée revient à la valeur du panier, le message s'écrit sous le champ de la ligne et le focus reste sur ce champ. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Dans le tiroir, une quantité refusée revient à la valeur du panier, le message s'écrit sous le champ de la ligne et le focus reste sur ce champ. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-fe9c7bee",
@@ -2483,7 +2485,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:330",
       "commit": "90b5a2c",
-      "raison": "Le champ de quantité a min = règle min et step = incrément (depuis 052f54f) : les valeurs validées par le navigateur sont celles que Shopify accepte. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le champ de quantité a min = règle min et step = incrément (depuis 052f54f) : les valeurs validées par le navigateur sont celles que Shopify accepte. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-c4f4f772",
@@ -2491,7 +2493,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:306",
       "commit": "90b5a2c",
-      "raison": "« Dans le panier : N » sous la quantité (cart | item_count_for_variant) et maximum diminué de N quand la règle a un maximum. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "« Dans le panier : N » sous la quantité (cart | item_count_for_variant) et maximum diminué de N quand la règle a un maximum. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-0bedf2f3",
@@ -2499,7 +2501,7 @@
       "etat": "corrige",
       "ou": "snippets/media-player.liquid:123",
       "commit": "90b5a2c",
-      "raison": "Modèle 3D : bouton « View in AR » (data-shopify-xr, masqué sur les appareils sans réalité augmentée) et viewer shopify-xr chargé par Shopify.loadFeatures (snippets/model-xr.liquid). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Modèle 3D : bouton « View in AR » (data-shopify-xr, masqué sur les appareils sans réalité augmentée) et viewer shopify-xr chargé par Shopify.loadFeatures (snippets/model-xr.liquid). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/model-xr.liquid"
       ]
@@ -2510,7 +2512,7 @@
       "etat": "corrige",
       "ou": "sections/customer-order.liquid:97",
       "commit": "90b5a2c",
-      "raison": "Page de commande client : prix unitaire et plan de vente de chaque ligne (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Page de commande client : prix unitaire et plan de vente de chaque ligne (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-c4081611",
@@ -2518,7 +2520,7 @@
       "etat": "corrige",
       "ou": "templates/index.json:48",
       "commit": "90b5a2c",
-      "raison": "Accueil sans consignes au marchand : textes authentiques (052f54f), section des témoignages retirée (de faux avis livrés par défaut seraient une pratique trompeuse, directive 2005/29/CE annexe I) ; page.showcase.json avec de vrais textes ; démo habillée (4 gabarits poussés depuis la copie habillée, relus identiques). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Accueil sans consignes au marchand : textes authentiques (052f54f), section des témoignages retirée (de faux avis livrés par défaut seraient une pratique trompeuse, directive 2005/29/CE annexe I) ; page.showcase.json avec de vrais textes ; démo habillée (4 gabarits poussés depuis la copie habillée, relus identiques). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "templates/page.showcase.json"
       ]
@@ -2529,7 +2531,7 @@
       "etat": "corrige",
       "ou": "sections/rich-text.liquid:143",
       "commit": "90b5a2c",
-      "raison": "Le bouton du bloc rich-text a pour défaut « Read our story » (« Découvrir notre histoire »), plus « Learn more » (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Le bouton du bloc rich-text a pour défaut « Read our story » (« Découvrir notre histoire »), plus « Learn more » (depuis 052f54f). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-1a5dd0f5",
@@ -2537,7 +2539,7 @@
       "etat": "corrige",
       "ou": "sections/slideshow.liquid:537",
       "commit": "90b5a2c",
-      "raison": "connectedCallback idempotent : les écouteurs posés à la connexion le sont avec le signal d'un AbortController annulé au disconnectedCallback, dans le diaporama et les 18 autres composants (node --check : 41 blocs sans erreur). Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "connectedCallback idempotent : les écouteurs posés à la connexion le sont avec le signal d'un AbortController annulé au disconnectedCallback, dans le diaporama et les 18 autres composants (node --check : 41 blocs sans erreur). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-76ee8669",
@@ -2545,7 +2547,7 @@
       "etat": "corrige",
       "ou": "snippets/standard-events.liquid:224",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Shopify.actions.updateCart est configuré une fois par page : le gestionnaire appelle l'action puis rafraîchit le tiroir (ou la page panier). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Shopify.actions.updateCart est configuré une fois par page : le gestionnaire appelle l'action puis rafraîchit le tiroir (ou la page panier). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-bd489593",
@@ -2553,7 +2555,7 @@
       "etat": "corrige",
       "ou": "snippets/standard-events.liquid:218",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Shopify.actions.openCart est configuré une fois par page pour ouvrir le tiroir du thème. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Shopify.actions.openCart est configuré une fois par page pour ouvrir le tiroir du thème. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-266999d0",
@@ -2561,7 +2563,7 @@
       "etat": "corrige",
       "ou": "snippets/standard-events.liquid:224",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). updateCart configuré (eventTarget = tiroir) : plus de rechargement de page. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). updateCart configuré (eventTarget = tiroir) : plus de rechargement de page. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-bbfe6e24",
@@ -2569,7 +2571,7 @@
       "etat": "corrige",
       "ou": "snippets/standard-events.liquid:204",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). shopify:page:view une fois par chargement sur document (template, title, url). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). shopify:page:view une fois par chargement sur document (template, title, url). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-8128d068",
@@ -2577,7 +2579,7 @@
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:125",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view par carte vue à moitié (intersect), contexte collection, search ou recommendation. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view par carte vue à moitié (intersect), contexte collection, search ou recommendation. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-258364de",
@@ -2585,7 +2587,7 @@
       "etat": "corrige",
       "ou": "sections/quick-view.liquid:23",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view contexte dialog à chaque ouverture de l'aperçu rapide. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view contexte dialog à chaque ouverture de l'aperçu rapide. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-47b3c7f5",
@@ -2593,7 +2595,7 @@
       "etat": "corrige",
       "ou": "sections/product.liquid:1037",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:select à chaque changement d'option (fiche, produit mis en avant, aperçu), promesse résolue avec la variante du rendu de section ou null. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:select à chaque changement d'option (fiche, produit mis en avant, aperçu), promesse résolue avec la variante du rendu de section ou null. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/featured-product.liquid",
         "assets/quick-view.js"
@@ -2605,7 +2607,7 @@
       "etat": "corrige",
       "ou": "assets/facets-toolbar.js:210",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). collection:update depuis le formulaire de filtres (productFilters, sortKey), résolu avec le nombre de produits compté par la section avant la page suivante. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). collection:update depuis le formulaire de filtres (productFilters, sortKey), résolu avec le nombre de produits compté par la section avant la page suivante. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "snippets/facets-toolbar.liquid"
       ]
@@ -2616,7 +2618,7 @@
       "etat": "corrige",
       "ou": "sections/search.liquid:16",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). search:update à l'envoi de la recherche et à chaque filtre ou tri des résultats (query gardée), résolu avec le total. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). search:update à l'envoi de la recherche et à chaque filtre ou tri des résultats (query gardée), résolu avec le total. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "assets/facets-toolbar.js",
         "snippets/standard-events.liquid"
@@ -2628,7 +2630,7 @@
       "etat": "corrige",
       "ou": "sections/cart.liquid:23",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:view contexte page sur la page panier, contexte dialog à chaque ouverture du tiroir. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:view contexte page sur la page panier, contexte dialog à chaque ouverture du tiroir. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart-drawer.liquid"
       ]
@@ -2639,7 +2641,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1356",
       "commit": "c41b190",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:lines-update à l'ajout (fiche, carte, aperçu, commande rapide), au changement et au retrait (tiroir, page panier), promesse résolue avec le panier. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:lines-update à l'ajout (fiche, carte, aperçu, commande rapide), au changement et au retrait (tiroir, page panier), promesse résolue avec le panier. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart.liquid",
         "sections/quick-order-list.liquid"
@@ -2651,7 +2653,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1543",
       "commit": "c41b190",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:note-update à l'enregistrement de la note (tiroir et page panier), résolu avec le panier. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). cart:note-update à l'enregistrement de la note (tiroir et page panier), résolu avec le panier. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart.liquid"
       ]
@@ -2662,7 +2664,7 @@
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:890",
       "commit": "c41b190",
-      "raison": "Ligne enfant (parent_relationship) : retrait de 24 px, vignette réduite (52 px au tiroir, 64 px sur la page) et plus de filet entre le parent et son enfant. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 ».",
+      "raison": "Ligne enfant (parent_relationship) : retrait de 24 px, vignette réduite (52 px au tiroir, 64 px sur la page) et plus de filet entre le parent et son enfant. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
       "mesure_sur": [
         "sections/cart.liquid"
       ]
@@ -2673,7 +2675,7 @@
       "etat": "corrige",
       "ou": "snippets/standard-events.liquid:77",
       "commit": "0e3fb82",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Émis : page:view, product:view, product:select, collection:view, collection:update, search:update, cart:view, cart:lines-update, cart:note-update, cart:error ; cart:discount-update et cart:attributes-update n'ont pas de déclencheur (le thème n'a ni champ de code de réduction ni attributs de panier). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit c41b190 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; DÉFAUTS À CORRIGER (1) et RÉGRESSION (22), les 5 groupes restants jugés « accepte » au registre (kiosk-outils 8ba641f : 3 photos des témoignages fictifs retirés, anneau du pied de page sous l'en-tête collant non masqué par a11y.cjs, relevé non reproductible) ; la mesure entière de 90b5a2c en relevait 408 et 67, corrigés dans 0e3fb82 et c41b190 »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). Émis : page:view, product:view, product:select, collection:view, collection:update, search:update, cart:view, cart:lines-update, cart:note-update, cart:error ; cart:discount-update et cart:attributes-update n'ont pas de déclencheur (le thème n'a ni champ de code de réduction ni attributs de panier). Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
     },
     {
       "id": "connu-46e8528b",
@@ -2688,7 +2690,7 @@
       "version": "1.12.0",
       "etat": "pas_un_defaut",
       "ou": "locales/fr.json:52",
-      "commit": "90b5a2c",
+      "commit": "1d6cd07",
       "raison": "Pas de mélange de variantes : « infolettre » est recommandé en France (JO du 14/02/2024), avec la ponctuation de France ; fr.json suit une seule convention."
     },
     {
