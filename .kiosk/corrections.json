@@ -2050,7 +2050,16 @@
       "etat": "corrige",
       "ou": "sections/contact.liquid:59",
       "commit": "90b5a2c",
-      "raison": "Récapitulatif d'erreurs titré (« Corrigez les erreurs ci-dessous »), role=alert sur ce titre enfant et non sur la racine, focus sur le récapitulatif, liens vers les champs ; même chose dans les 10 formulaires ; les 3 lettres d'information ont un lien vers leur champ et prennent le focus. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
+      "raison": "Récapitulatif d'erreurs titré (« Corrigez les erreurs ci-dessous »), role=alert sur ce titre enfant et non sur la racine, focus sur le récapitulatif, liens vers les champs ; même chose dans les 10 formulaires ; les 3 lettres d'information ont un lien vers leur champ et prennent le focus. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». Même défaut corrigé dans sections/article.liquid, sections/customer-activate.liquid, sections/customer-register.liquid, sections/customer-reset.liquid, sections/password.liquid, sections/email-signup-banner.liquid et sections/newsletter.liquid (commit 90b5a2c), mesuré dans la balise du récapitulatif : 065365c, role=alert sur la racine qui reçoit le focus (7 sur 7) ; main, racine tabindex=-1 data-autofocus sans rôle et role=alert sur le titre ou le bloc des messages (7 sur 7), lien de l'erreur e-mail vers le champ dans les deux lettres d'information. Les gabarits de compte et la page mot de passe ne sont pas rendus sur la boutique de dev (nouveaux comptes clients : /account/register redirige vers shopify.com).",
+      "mesure_sur": [
+        "sections/article.liquid",
+        "sections/customer-activate.liquid",
+        "sections/customer-register.liquid",
+        "sections/customer-reset.liquid",
+        "sections/password.liquid",
+        "sections/email-signup-banner.liquid",
+        "sections/newsletter.liquid"
+      ]
     },
     {
       "id": "connu-214b88c0",
@@ -2090,7 +2099,13 @@
       "etat": "corrige",
       "ou": "sections/customer-login.liquid:208",
       "commit": "90b5a2c",
-      "raison": "Bouton « Afficher le mot de passe » (type=button, aria-pressed, nom traduit) sous les 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe), snippets/password-toggle.liquid + form-helpers. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
+      "raison": "Bouton « Afficher le mot de passe » (type=button, aria-pressed, nom traduit) sous les 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe), snippets/password-toggle.liquid + form-helpers. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». Boutons rendus sous les champs, lus dans le code de 065365c puis de main : sections/customer-activate.liquid 0 → 2, sections/customer-register.liquid 0 → 1, sections/customer-reset.liquid 0 → 2, sections/password.liquid 0 → 1 (commit 90b5a2c) ; ces gabarits ne sont pas rendus sur la boutique de dev, qui sert les nouveaux comptes clients.",
+      "mesure_sur": [
+        "sections/customer-activate.liquid",
+        "sections/customer-register.liquid",
+        "sections/customer-reset.liquid",
+        "sections/password.liquid"
+      ]
     },
     {
       "id": "connu-63ed227c",
@@ -2369,9 +2384,10 @@
       "etat": "corrige",
       "ou": "assets/quick-view.js:153",
       "commit": "90b5a2c",
-      "raison": "Aperçu rapide : Retour le ferme (historique), options en pastilles (disponibilité visible, nuanciers) au lieu de la liste déroulante, vignettes des images (jusqu'à 4), vidéo ou 3D en premier média, lien vers la fiche. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ».",
+      "raison": "Aperçu rapide : Retour le ferme (historique), options en pastilles (disponibilité visible, nuanciers) au lieu de la liste déroulante, vignettes des images (jusqu'à 4), vidéo ou 3D en premier média, lien vers la fiche. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». snippets/quick-view-dialog.liquid porte les libellés traduits du bouton (data-add-label, data-sold-out-label) que le script remet après un choix d'option (commit 90b5a2c) : absents en 065365c ; démo au code de main, collections/all à 1440 : « Add to cart » et « Sold out » sur /en, « Ajouter au panier » et « Épuisé » sur la racine française, bouton de l'aperçu libellé « Add to cart » / « Ajouter au panier ».",
       "mesure_sur": [
-        "sections/quick-view.liquid"
+        "sections/quick-view.liquid",
+        "snippets/quick-view-dialog.liquid"
       ]
     },
     {
@@ -2388,7 +2404,11 @@
       "etat": "corrige",
       "ou": "sections/collection.liquid:175",
       "commit": "1d6cd07",
-      "raison": "Bouton « Afficher plus » (lien vers la page suivante sans JavaScript ; avec, produits ajoutés sous la grille, adresse poussée dans l'historique, nombre annoncé) et réglages produits par page (12 à 48) et style de pagination. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
+      "raison": "Bouton « Afficher plus » (lien vers la page suivante sans JavaScript ; avec, produits ajoutés sous la grille, adresse poussée dans l'historique, nombre annoncé) et réglages produits par page (12 à 48) et style de pagination. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». Libellés d'éditeur des nouveaux réglages dans locales/en.default.schema.json et locales/fr.schema.json (products_per_page, pagination_style, load_more_button, page_numbers : 0 → 4 clés dans chaque langue de 065365c à main, commit 90b5a2c) ; langues.py --controler : 120 textes de départ traduits, 0 problème.",
+      "mesure_sur": [
+        "locales/en.default.schema.json",
+        "locales/fr.schema.json"
+      ]
     },
     {
       "id": "connu-ad25d789",
@@ -2539,7 +2559,15 @@
       "etat": "corrige",
       "ou": "sections/slideshow.liquid:537",
       "commit": "90b5a2c",
-      "raison": "connectedCallback idempotent : les écouteurs posés à la connexion le sont avec le signal d'un AbortController annulé au disconnectedCallback, dans le diaporama et les 18 autres composants (node --check : 41 blocs sans erreur). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
+      "raison": "connectedCallback idempotent : les écouteurs posés à la connexion le sont avec le signal d'un AbortController annulé au disconnectedCallback, dans le diaporama et les 18 autres composants (node --check : 41 blocs sans erreur). Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». Même défaut corrigé dans sections/announcement-bar.liquid, sections/size-guide.liquid, sections/testimonials.liquid, sections/video.liquid, sections/wishlist.liquid et snippets/scroll-row.liquid (commit 90b5a2c), mesuré dans le code, chaque appel addEventListener lu jusqu'à sa parenthèse : 065365c, 9, 1, 3, 1, 2 et 3 écouteurs posés à la connexion sans signal ni retrait ; main, 0 sans signal dans chacun, AbortController annulé au disconnectedCallback ; mesure entière de 1d6cd07 (accueil, all-sections, wishlist, fiches, 1440 et petits formats, EN et FR) : 0 défaut.",
+      "mesure_sur": [
+        "sections/announcement-bar.liquid",
+        "sections/size-guide.liquid",
+        "sections/testimonials.liquid",
+        "sections/video.liquid",
+        "sections/wishlist.liquid",
+        "snippets/scroll-row.liquid"
+      ]
     },
     {
       "id": "connu-76ee8669",
@@ -2579,7 +2607,10 @@
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:125",
       "commit": "90b5a2c",
-      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view par carte vue à moitié (intersect), contexte collection, search ou recommendation. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions »."
+      "raison": "Événements standard émis par le thème avec la bibliothèque de Shopify (snippets/standard-events.liquid, window.flEvents) ; un échec est rendu dans le résultat (cart null et userErrors, variant null), jamais par un rejet que les écouteurs de la page laisseraient non traité (note hors ligne : 0 exception, lu sur la démo). product:view par carte vue à moitié (intersect), contexte collection, search ou recommendation. Lu sur la démo au commit c41b190 (Playwright, /en, 1440) : 0 erreur Liquid, 0 erreur JS du thème ; shopify:page:view (index, collection, product, cart, search), collection:view (all), product:view collection (4 cartes à l'écran, 8 après défilement), product:view page, product:view search (3), cart:lines-update add résolu (totalQuantity 1), cart:view dialog puis page ; Shopify.actions.updateCart.isDefault() false et openCart.isDefault() false. Mesure entière du thème d'essai 195174072646 au commit 1d6cd07 (non-regression.py, 49 étapes, EN et FR, 1440 et petits formats) : « 49 étapes faites ; aucun défaut à corriger ; RÉGRESSION (21) : les 3 mêmes groupes que pour c41b190 (photos des témoignages fictifs retirés, anneau du lien du pied de page sous l'en-tête collant non masqué par a11y.cjs), jugés « accepte » pour le relevé de c41b190 ; la mesure de 90b5a2c relevait 408 défauts et 67 régressions ». sections/related-products.liquid passe view_context: 'recommendation' à la carte (commit 90b5a2c) : 065365c, aucun contexte ; démo au code de main, /en/products/field-jacket à 1440 (Playwright) : 4 shopify:product:view de contexte recommendation pour les 4 cartes recommandées, et 1 de contexte page.",
+      "mesure_sur": [
+        "sections/related-products.liquid"
+      ]
     },
     {
       "id": "connu-258364de",
@@ -2740,6 +2771,61 @@
       "ou": "sections/header.liquid:355",
       "commit": "0e3fb82",
       "raison": "Après chaque changement, fl:cart:change met à jour la région role=status aria-live=polite de l'en-tête (« N articles dans le panier ») : le nombre est annoncé sans déplacer le focus."
+    },
+    {
+      "id": "correction-1.12.0-virgules-de-serie",
+      "version": "1.12.0",
+      "etat": "corrige",
+      "ou": "templates/page.toutes-sections.json:25",
+      "commit": "90b5a2c",
+      "raison": "Énumérations sans virgule de série dans la base anglaise (en-US). Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : L0538 à templates/page.toutes-sections.json:25 (« cut, sewn and finished ») et L0367/L0828 à locales/en.default.schema.json:40 et 77 (« image, collection and video blocks », « product pages and the header »). Après, « cut, sewn, and finished », « HTML, Liquid, or an app embed », « image, collection, and video », « product pages, and the header » ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE.",
+      "mesure_sur": [
+        "locales/en.default.schema.json"
+      ]
+    },
+    {
+      "id": "correction-1.12.0-libelles-editeur",
+      "version": "1.12.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:397",
+      "commit": "90b5a2c",
+      "raison": "Libellés d'éditeur. Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : L0435 « X URL » en capitales à locales/en.default.schema.json:397 et L0129 « cookies » dans un texte français de l'éditeur à locales/fr.schema.json:402. Après, « Link to your X profile » et « Afficher le lien Gérer les témoins de connexion » ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE.",
+      "mesure_sur": [
+        "locales/fr.schema.json"
+      ]
+    },
+    {
+      "id": "correction-1.12.0-ecart-unites-guide-tailles",
+      "version": "1.12.0",
+      "etat": "corrige",
+      "ou": "sections/size-guide.liquid:136",
+      "commit": "90b5a2c",
+      "raison": "Boutons de choix d'unité du guide des tailles collés à 4 px. Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : T0487 « cibles voisines d'actions différentes dans .fl-size-guide__units séparées de 4 px » à sections/size-guide.liquid:136. Après, gap: 8px ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE (T0487 : 11 relevés avant, 0 après dans tout le thème)."
+    },
+    {
+      "id": "correction-1.12.0-cles-submit",
+      "version": "1.12.0",
+      "etat": "corrige",
+      "ou": "sections/newsletter.liquid:82",
+      "commit": "90b5a2c",
+      "raison": "Clés vagues « submit » des boutons d'envoi. Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : L0643 relevé 9 fois (general.newsletter.submit, search.submit, blog.comment_form.submit, contact.form.submit, customer.login.submit, customer.recover_password.submit, customer.register.submit, customer.reset_password.submit, customer.activate_account.submit). Après, clés submit_button en EN et FR, appels des sections renommés ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE (L0643 : 0).",
+      "mesure_sur": [
+        "sections/article.liquid",
+        "sections/customer-activate.liquid",
+        "sections/customer-register.liquid",
+        "sections/customer-reset.liquid",
+        "sections/email-signup-banner.liquid",
+        "locales/en.default.json",
+        "locales/fr.json"
+      ]
+    },
+    {
+      "id": "correction-1.12.0-lien-admin-mot-de-passe",
+      "version": "1.12.0",
+      "etat": "corrige",
+      "ou": "sections/password.liquid:103",
+      "commit": "90b5a2c",
+      "raison": "Lien écrit en dur dans la traduction password.admin_html (href=\"/admin\"). Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : L0569 « lien interne écrit en dur dans la traduction password.admin_html ». Après, la valeur porte href=\"{{ link }}\" et la page mot de passe passe le lien à l'appel t ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE (L0569 : 0)."
     }
   ]
 }
