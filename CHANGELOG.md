@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.1 - 2026-11-29
+
+### Changed
+- No change to the theme's files: this release only updates the demo store,
+  which now also shows the testimonials section.
+
 ## 1.12.0 - 2026-11-28
 
 ### Added

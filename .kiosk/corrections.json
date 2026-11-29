@@ -2826,6 +2826,35 @@
       "ou": "sections/password.liquid:103",
       "commit": "90b5a2c",
       "raison": "Lien écrit en dur dans la traduction password.admin_html (href=\"/admin\"). Avant, verifier-theme.py --referentiel-complet sur 065365c (extrait dans le scratchpad) : L0569 « lien interne écrit en dur dans la traduction password.admin_html ». Après, la valeur porte href=\"{{ link }}\" et la page mot de passe passe le lien à l'appel t ; le même contrôle sur main : plus aucun relevé à ces lignes, contrôle complet 0 ÉCHEC 0 ALERTE (L0569 : 0)."
+    },
+    {
+      "id": "code-sections-hors-demo",
+      "version": "1.12.1",
+      "etat": "corrige",
+      "ou": "templates/page.toutes-sections.json:48",
+      "commit": "7d2fb60",
+      "raison": "Avant : la section testimonials n'était placée dans aucun gabarit (retirée de templates/index.json en 90b5a2c) et la démo ne la montrait pas. Après (7d2fb60) : placée dans templates/page.toutes-sections.json avec les 3 blocs testimonial de son preset (notes 5, 5, 4), fond par défaut, portraits vides ; citation et auteur laissés aux valeurs par défaut du schéma, qui sont le texte du preset (écrite dans le gabarit, la consigne lève T1503 ; un avis réaliste lève L0153, L0289 et L0920). Mesure ciblée sur la démo 195174072646, gabarit habillé poussé depuis une copie hors du dépôt et relu identique par theme pull : /en/pages/flyer-all-sections et /pages/flyer-all-sections, à 1440 et 390 : section rendue entre disclosures et apps, 3 blockquote, 18 éléments d'étoiles, 324 px de haut à 1440 et 808 px à 390, schema_version 1.12.0, aucune erreur du thème (2 erreurs de shop-js, télémétrie coupée par le proxy). Mesure entière non-regression.py au commit 7d2fb60 : 49 étapes, complète, 0 défaut, 21 régressions dans les 3 groupes déjà jugés pour c41b190 et 1d6cd07 (mesure-0e5b485e, mesure-a2e00042, mesure-9f8f19d0)."
+    },
+    {
+      "id": "mesure-0e5b485e@1.12.0-7d2fb60-202611290411",
+      "version": "1.12.0",
+      "etat": "pas_un_defaut",
+      "ou": "templates/index.json:214",
+      "raison": "Même groupe, même identifiant et mêmes 9 lignes « imgRendues 25 → 22 » (accueil en 1440, 390, 320, 200 %, 400 %, et en français à 390, 320, 200 %, 400 %) que mesure-0e5b485e@1.11.1-c41b190-202611282206 et @1.12.0-1d6cd07-202611290035, jugés « accepte ». La référence references/flyer/a11y.json.gz a encore la section des témoignages sur l'accueil ; templates/index.json ne l'a plus depuis 90b5a2c (avis fictifs livrés par défaut, point connu-c4081611) : dans order, image-with-text est suivi de faq (l. 214-215). Les 3 images en moins sont les photos de ses 3 blocs sur la démo habillée. templates/index.json est inchangé entre 1d6cd07 et 7d2fb60 (git diff vide)."
+    },
+    {
+      "id": "mesure-9f8f19d0@1.12.0-7d2fb60-202611290411",
+      "version": "1.12.0",
+      "etat": "pas_un_defaut",
+      "ou": "templates/index.json:214",
+      "raison": "Même groupe, même identifiant et mêmes 3 lignes « images affichées 25 → 22 » (perf de l'accueil en mobile, bureau et large) que mesure-9f8f19d0@1.11.1-c41b190-202611282206 et @1.12.0-1d6cd07-202611290035, jugés « accepte ». Même cause que mesure-0e5b485e : la référence de mesure garde la section des témoignages de l'accueil, retirée de templates/index.json en 90b5a2c (order : image-with-text puis faq, l. 214-215). templates/index.json est inchangé entre 1d6cd07 et 7d2fb60."
+    },
+    {
+      "id": "mesure-a2e00042@1.12.0-7d2fb60-202611290411",
+      "version": "1.12.0",
+      "etat": "defaut_outil",
+      "ou": "assets/critical.css:142",
+      "raison": "Même groupe, même identifiant et mêmes 9 lignes « anneau sous 3:1 (nouveau) : a.fl-footer__link » à 320 px que mesure-a2e00042@1.11.1-c41b190-202611282206 et @1.12.0-1d6cd07-202611290035, jugés « accepte » (défaut d'outil : captureSansFocus de a11y.cjs compare les pixels de l'en-tête collant quand c'est le navigateur qui défile). Remesuré sur les pixels rendus par la session FLYER au commit 7d2fb60, démo 195174072646, 320 px, bandeau de cookies refusé, lien centré hors de l'en-tête, focus clavier (Tab) puis blur : /en/, /en/pages/flyer-all-sections et /pages/flyer-all-sections (FR), lien « Search » / « Rechercher » : 440 à 580 pixels d'anneau, contraste 17,4:1 au 5e centile ; style calculé : outline rgb(26, 26, 26) solid 2px, décalage 2px, sur fond rgb(255, 255, 255) (:focus-visible global, l. 142). assets/critical.css et sections/footer.liquid sont inchangés entre 1d6cd07 et 7d2fb60."
     }
   ]
 }

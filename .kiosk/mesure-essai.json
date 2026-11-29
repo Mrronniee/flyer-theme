@@ -1,10 +1,10 @@
 {
  "slug": "flyer",
  "version": "1.12.0",
- "commit": "1d6cd07",
+ "commit": "7d2fb60",
  "demo": "195174072646",
  "essai": true,
- "date": "2026-11-29T00:35:09",
+ "date": "2026-11-29T04:11:36",
  "pages": [
   "accueil",
   "collections/all",
@@ -109,7 +109,7 @@
  ],
  "absolus": [],
  "variantes": {
-  "mesurees": 190,
+  "mesurees": 194,
   "non_reproductibles": 0,
   "refusees": 9
  }
