@@ -44,6 +44,35 @@
     "apps": {
       "type": "apps",
       "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonials-1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5
+          }
+        },
+        "testimonials-2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5
+          }
+        },
+        "testimonials-3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "testimonials-1",
+        "testimonials-2",
+        "testimonials-3"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -55,6 +84,7 @@
     "countdown",
     "custom_liquid",
     "disclosures",
+    "testimonials",
     "apps"
   ]
 }
